@@ -183,20 +183,12 @@ class Conterfactual:
                 iteration+=1
                 clear_output(wait=True)
 
-<<<<<<< HEAD
             return r,loss[4:]
-=======
-            return r,loss
->>>>>>> b36bae58c2b1a82528db8bbe3e295566179560fd
         except KeyboardInterrupt:
             print("Function was stopped manually.")
         finally:
             r=self.filtering(r)
-<<<<<<< HEAD
             return r,loss[4:]
-=======
-            return r,loss
->>>>>>> b36bae58c2b1a82528db8bbe3e295566179560fd
         
     def Explane(self, population, weights=[0.5, 0.5, 0.1],method="GENO-TOPSIS",max_itera=5000):
         if(self.permitted_features):
@@ -424,20 +416,12 @@ class Conterfactual:
                     iteration+=1
                     clear_output(wait=True)
 
-<<<<<<< HEAD
             return r,loss[4:]
-=======
-            return r,loss
->>>>>>> b36bae58c2b1a82528db8bbe3e295566179560fd
         except KeyboardInterrupt:
             print("Function was stopped manually.")
         finally:
             r=self.filtering(r)
-<<<<<<< HEAD
             return r,loss[4:]
-=======
-            return r,loss
->>>>>>> b36bae58c2b1a82528db8bbe3e295566179560fd
         
 
     
