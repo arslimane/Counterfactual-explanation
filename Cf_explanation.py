@@ -33,8 +33,11 @@ class Condidate:
         else:
             valid_target = False  # Invalid direction
                 
-                
-
+        k=[np.sum(np.abs(query_instance[:,i]-data[:,i]))/np.shape(data)[0] for i in range(np.shape(data)[1])]
+        sparcity=0
+        for i in k:
+            if(i>1e-6):
+                sparcity=sparcity+1        
         validity = (np.linalg.norm(pr1 - pr2))+flip  if valid_target else 0
         diversity = (np.linalg.norm(population[0].data-data)/n) if(len(population)!=0) else 3
         for i in range(len(population)):
@@ -49,6 +52,7 @@ class Condidate:
         self.prox=prox
         self.validity=validity
         self.diversity=diversity
+        self.sparcity=sparcity
         self.rank=np.inf
         
         
@@ -72,12 +76,14 @@ class Conterfactual:
             pro=[]
             validity=[]
             diversity=[]
+            sparcity=[]
             for i in tqdm(range(len(data)), desc="selection..."):
                 pro.append(data[i].prox)
                 validity.append(data[i].validity)
                 diversity.append(data[i].diversity)
+                sparcity.append(data[i].sparcity)
                 f.append(data[i].fitness)
-            matrix=np.transpose([validity,pro,diversity])   #validity(maximize),proximity(minimize),diversity(maximize)
+            matrix=np.transpose([validity,pro,diversity,sparcity])   #validity(maximize),proximity(minimize),diversity(maximize),sparcity(maximize)
             rank=tp.topsis(matrix, weights, sign)
             df=pd.DataFrame({"data":data,"f":rank[1]})
             df=df.sort_values(by=['f'],ascending=False,ignore_index=True)
@@ -157,13 +163,13 @@ class Conterfactual:
        
 
 
-    def GENO_TOPSIS(self, population, weights=[0.5, 0.5, 0.1],max_itera=5000):
+    def GENO_TOPSIS(self, population, weights=[0.5, 0.5, 0.1,0.5],max_itera=5000):
         r=population
         loss=[1,2,3]
         iteration=0
         metric=0
         best_population=[]
-        sign = [1, -1, 1]
+        sign = [1, -1, 1,-1]
         try:
             while(not(self.is_convergent(loss)) and iteration< max_itera):
                 f=self.selection(r,sign,weights)
@@ -190,7 +196,7 @@ class Conterfactual:
             r=self.filtering(r)
             return r,loss[4:]
         
-    def Explane(self, population, weights=[0.5, 0.5, 0.1],method="GENO-TOPSIS",max_itera=5000):
+    def Explane(self, population, weights=[0.5, 0.5, 0.1,0.5],method="GENO-TOPSIS",max_itera=5000):
         if(self.permitted_features):
                     for i in range(len(population)):
                         for j  in range(self.number_of_features):
@@ -208,11 +214,6 @@ class Conterfactual:
                 return self.NSGA2(population=p,max_itera=max_itera)
         # Extend for other methods if needed
         return []
-    
-   
-
-# Example usage
-
     def Distribution(self,data:list[Condidate]):
         proximity_values = []
         validity_values = []
@@ -259,7 +260,7 @@ class Conterfactual:
             plt.show()   
         
         
-
+    
     def Visualization_series(self,counterfactual,feature_names,top_n=[]):
         if(not top_n ):
             top_n=self.number_of_features
@@ -279,8 +280,8 @@ class Conterfactual:
  
     
     def dominates(self,d1:Condidate, d2:Condidate):
-        fitness1=(d1.prox,(-1)*d1.validity,(-1)*d1.diversity)
-        fitness2=(d2.prox,(-1)*d2.validity,(-1)*d2.diversity)
+        fitness1=(d1.prox,(-1)*d1.validity,(-1)*d1.diversity,d1.sparcity)
+        fitness2=(d2.prox,(-1)*d2.validity,(-1)*d2.diversity,d1.sparcity)
         return all(f1 <= f2 for f1, f2 in zip(fitness1, fitness2)) and any(f1 < f2 for f1, f2 in zip(fitness1, fitness2))
    
     def sortNondominated(self,individuals:list[Condidate]):
@@ -390,13 +391,12 @@ class Conterfactual:
         for i in selected:
             p.append(individuals[i])
         return p
-    def NSGA2(self,population,max_itera,weights=[0.5,0.5,0.1]):
+    def NSGA2(self,population,max_itera,weights=[0.5,0.5,0.1,0.5]):
         r=population
         loss=[1,2,3]
         iteration=0
         metric=0
         best_population=[]
-        sign = [1, -1, 1]
         try:
             while(not(self.is_convergent(loss)) and iteration<max_itera):
                     f=self.customSelectNSGA2(r,self.total_CFs)
