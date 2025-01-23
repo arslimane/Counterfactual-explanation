@@ -11,6 +11,8 @@ from sklearn.metrics import pairwise_distances
 from sklearn.linear_model import LogisticRegression
 from sklearn.datasets import make_classification
 from functools import cmp_to_key
+from matplotlib.colors import Normalize
+import matplotlib.cm as cm
 class Condidate:
     def __init__(self,query_instance,pr1,data,population,problem,model,direction="greater"):
         pr2 = np.array(model.predict(np.reshape(data,(1,np.shape(data)[0],np.shape(data)[1])), verbose=0)).flatten()
@@ -214,30 +216,64 @@ class Conterfactual:
                 return self.NSGA2(population=p,max_itera=max_itera)
         # Extend for other methods if needed
         return []
-    def Distribution(self,data:list[Condidate]):
+    def Distribution(self, data: list[Condidate]):
         proximity_values = []
         validity_values = []
         diversity_values = []
+        sparsity_values = []
+
         for i in tqdm(range(len(data)), desc="analysing..."):
             proximity_values.append(data[i].prox)
             validity_values.append(data[i].validity)
             diversity_values.append(data[i].diversity)
+            sparsity_values.append(data[i].sparcity)
+      
+        unique_sparsity_values = np.unique(sparsity_values)
+        num_unique_sparsity = len(unique_sparsity_values)
+        colormap = cm.viridis  # Or any other colormap
+        color_map = colormap(np.linspace(0, 1, num_unique_sparsity))
 
+        # Create a dictionary to map each unique sparsity value to a color
+        sparsity_to_color = {sparsity_value: color_map[i] for i, sparsity_value in enumerate(unique_sparsity_values)}
+
+        # Get colors for each point based on sparsity
+        colors = [sparsity_to_color[value] for value in sparsity_values]
 
         fig = plt.figure()
-        ax :Axes3D = fig.add_subplot(111, projection='3d')
+        ax: Axes3D = fig.add_subplot(111, projection='3d')
 
-        # Plot the point (x, y, z)
-        ax.scatter(proximity_values, validity_values,  diversity_values, color='darkblue', s=30)  # s is the size of the point
+        # Plot the points with colors corresponding to sparsity
+        scatter = ax.scatter(
+            proximity_values, 
+            validity_values, 
+            diversity_values, 
+            c=colors, 
+            s=30
+        )
 
+        # Annotate each point
         for i in range(len(proximity_values)):
-            ax.text(proximity_values[i], validity_values[i],  diversity_values[i], '%d' % i, color='black', fontsize=10)
+            ax.text(
+                proximity_values[i], 
+                validity_values[i], 
+                diversity_values[i], 
+                '%d' % i, 
+                color='black', 
+                fontsize=8
+            )
+
+        # Add a color bar to represent sparsity values (as discrete categories)
+        colorbar = fig.colorbar(scatter, ax=ax, shrink=0.5, aspect=40, orientation='horizontal', fraction=0.02, pad=0.1)
+        colorbar.set_ticks(np.linspace(0, 1, num_unique_sparsity))  # Adjust tick positions for discrete values
+        colorbar.set_ticklabels([str(value) for value in unique_sparsity_values])  # Display the actual sparsity values
+        colorbar.set_label('Sparsity Values')
+
         # Set labels for axes
         ax.set_xlabel('Proximity')
         ax.set_ylabel('Validity')
         ax.set_zlabel('Diversity')
         fig.set_facecolor('white')
-        ax.set_title('Proximity vs Validity vs Diversity')
+        ax.set_title('Proximity vs Validity vs Diversity (Color: Sparsity)')
         plt.show()
 
 
@@ -247,7 +283,7 @@ class Conterfactual:
        
         
         for i in range(top_n):  # Iterate through each feature
-            plt.figure(figsize=(25, 10), dpi=80)
+            plt.figure(figsize=(15, 6), dpi=200)
             plt.plot(self.query_instance.shape[1], 1, i + 1)
             plt.plot(time_steps, self.query_instance[:, i], label='Original', color='blue', alpha=0.5)
             plt.plot(time_steps, counterfactual[:, i], label='Counterfactual', color='red', linestyle='--')
@@ -422,6 +458,3 @@ class Conterfactual:
         finally:
             r=self.filtering(r)
             return r,loss[4:]
-        
-
-    
