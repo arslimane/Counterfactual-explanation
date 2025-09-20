@@ -5,7 +5,7 @@ import pandas as pd
 from sklearn import preprocessing
 from sklearn import metrics, linear_model, neighbors, model_selection
 class Generate_model:
-    def __init__(self,data,input_features,output,test_size,problem,n_steps_in,n_steps_out,dType,categorical_features,normalize_method=preprocessing.MinMaxScaler()):
+    def __init__(self,data,input_features,output,test_size,problem,n_steps_in,n_steps_out,dType,normalize_method=preprocessing.MinMaxScaler()):
         self.data=pd.DataFrame(data)
         self.input_features=input_features
         self.output=output
@@ -15,7 +15,7 @@ class Generate_model:
         self.n_steps_in=n_steps_in
         self.n_steps_out=n_steps_out
         self.dType=dType
-        self.categorical_features=categorical_features
+        self.categorical_features=self.data.select_dtypes(include=["object", "category"]).columns.tolist()
     
 
 
@@ -59,7 +59,7 @@ class Generate_model:
         if(self.dType=="sequence"):
             y_train=np.reshape(y_train,(len(y_train),self.n_steps_out))
             y_test=np.reshape(y_test,(len(y_test),self.n_steps_out))
-        model.fit(np.float32(x_train), np.float32(y_train),epochs=epochs)
+        model.fit(np.float32(x_train), np.float32(y_train),epochs=epochs,validation_data=(x_test,y_test))
         return model,x_train,y_train,x_test,y_test,l,(x_normalize,y_normalize)
    
 

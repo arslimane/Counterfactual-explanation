@@ -13,62 +13,17 @@ from sklearn.datasets import make_classification
 from functools import cmp_to_key
 from matplotlib.colors import Normalize
 import matplotlib.cm as cm
-class Condidate:
-    def __init__(self,query_instance,pr1,data,population,problem,model,direction="greater"):
-        pr2 = np.array(model.predict(np.reshape(data,(1,np.shape(data)[0],np.shape(data)[1])), verbose=0)).flatten()
-        flip=0
-        if(problem=="binary-classification"):
-            c1=int(np.array(pr1).flatten()[0]>0.5)
-            c2=int(np.array(pr2).flatten()[0]>0.5)
-            flip=int(c1!=c2)
-        if problem == "multi-classification":
-            c1 = np.argmax(np.array(pr1).flatten())
-            c2 = np.argmax(np.array(pr2).flatten())
-            flip = int(c1 != c2)
-        n=np.sqrt(np.shape(data)[0]*np.shape(data)[1])
-        prox = (np.linalg.norm(query_instance - data)/n)
-         # Enforce the target bound
-        if direction == "greater":
-            valid_target = np.all([a > b for a, b in zip([pr2], [pr1])])
-        elif direction == "less":
-            valid_target = np.all([a < b for a, b in zip([pr2], [pr1])])
-        else:
-            valid_target = False  # Invalid direction
-                
-        k=[np.sum(np.abs(query_instance[:,i]-data[:,i]))/np.shape(data)[0] for i in range(np.shape(data)[1])]
-        sparcity=0
-        for i in k:
-            if(i>1e-6):
-                sparcity=sparcity+1        
-        validity = (np.linalg.norm(pr1 - pr2))+flip  if valid_target else 0
-        diversity = (np.linalg.norm(population[0].data-data)/n) if(len(population)!=0) else 3
-        for i in range(len(population)):
-                d =  (np.linalg.norm(population[i].data-data)/n)
-                if(diversity>d):
-                    diversity=d
-
-        fitness =  np.inf if(validity ==0) else (prox/validity)
-        prox= prox
-        self.data=data
-        self.fitness=fitness
-        self.prox=prox
-        self.validity=validity
-        self.diversity=diversity
-        self.sparcity=sparcity
-        self.rank=np.inf
-        
-        
-
+from Methods.Cf_data import Condidate
 
 class Conterfactual:
-    def __init__(self,model,query_instance,problem,total_CFs,number_of_features,length,direction="greater",permitted_features=[],correlated_feature=[]):
+    def __init__(self,model,query_instance,problem,total_CFs,direction="greater",permitted_features=[],correlated_feature=[]):
         self.model = model
         self.query_instance=query_instance
         self.prediction_QI=np.array(self.model.predict(np.reshape(query_instance,(1,np.shape(query_instance)[0],np.shape(query_instance)[1])), verbose=0)).flatten()[0]
         self.problem=problem
         self.total_CFs=total_CFs
-        self.number_of_features=number_of_features
-        self.length=length
+        self.number_of_features=np.shape(query_instance)[-1]
+        self.length=np.shape(query_instance)[-1]
         self.correlated_feature=correlated_feature
         self.permitted_features=permitted_features if(permitted_features) else range(self.number_of_features)
         self.list_Cf=[]
@@ -78,14 +33,14 @@ class Conterfactual:
             pro=[]
             validity=[]
             diversity=[]
-            sparcity=[]
+            sparsity=[]
             for i in tqdm(range(len(data)), desc="selection..."):
                 pro.append(data[i].prox)
                 validity.append(data[i].validity)
                 diversity.append(data[i].diversity)
-                sparcity.append(data[i].sparcity)
+                sparsity.append(data[i].sparsity)
                 f.append(data[i].fitness)
-            matrix=np.transpose([validity,pro,diversity,sparcity])   #validity(maximize),proximity(minimize),diversity(maximize),sparcity(maximize)
+            matrix=np.transpose([validity,pro,diversity,sparsity])   #validity(maximize),proximity(minimize),diversity(maximize),sparsity(maximize)
             rank=tp.topsis(matrix, weights, sign)
             df=pd.DataFrame({"data":data,"f":rank[1]})
             df=df.sort_values(by=['f'],ascending=False,ignore_index=True)
@@ -226,7 +181,7 @@ class Conterfactual:
             proximity_values.append(data[i].prox)
             validity_values.append(data[i].validity)
             diversity_values.append(data[i].diversity)
-            sparsity_values.append(data[i].sparcity)
+            sparsity_values.append(data[i].sparsity)
       
         unique_sparsity_values = np.unique(sparsity_values)
         num_unique_sparsity = len(unique_sparsity_values)
@@ -316,8 +271,8 @@ class Conterfactual:
  
     
     def dominates(self,d1:Condidate, d2:Condidate):
-        fitness1=(d1.prox,(-1)*d1.validity,(-1)*d1.diversity,d1.sparcity)
-        fitness2=(d2.prox,(-1)*d2.validity,(-1)*d2.diversity,d1.sparcity)
+        fitness1=(d1.prox,(-1)*d1.validity,(-1)*d1.diversity,d1.sparsity)
+        fitness2=(d2.prox,(-1)*d2.validity,(-1)*d2.diversity,d1.sparsity)
         return all(f1 <= f2 for f1, f2 in zip(fitness1, fitness2)) and any(f1 < f2 for f1, f2 in zip(fitness1, fitness2))
    
     def sortNondominated(self,individuals:list[Condidate]):
