@@ -1,0 +1,2618 @@
+{
+  "metadata": {
+    "use_case": "battery_soc",
+    "target_kind": "SOC",
+    "direction": "greater",
+    "method": "nsga2",
+    "model": "SOC LSTM Model (soc_simple_prediction1.h5)",
+    "run_id": "qi0_greater_20260602_144814",
+    "generated": "2026-06-02T14:48:16.115194",
+    "owl_file": "E:\\Counterfactual-explanation\\Data\\Ontologies\\Energetic\\battery_xai_ontology.owl"
+  },
+  "cell": {
+    "name": "A123 LFP 18650 (300749-006)",
+    "individual": "Cell_A123_LFP_18650__300749_006__qi0_greater_20260602_144814",
+    "spec_iri": "http://www.semanticweb.org/battery-xai-ontology#Spec_A123_LFP_18650__300749_006__qi0_greater_20260602_144814",
+    "nominal_v": 3.3,
+    "nominal_capacity_ah": 1.2,
+    "charge_cutoff_v": 3.6,
+    "discharge_cutoff_v": 2.0,
+    "max_operating_temp": 55.0,
+    "min_operating_temp": -30.0,
+    "max_continuous_current": 30.0,
+    "max_charge_current": 4.0,
+    "part_number": "300749-006"
+  },
+  "prediction": {
+    "original_value": 0.06759795546531677,
+    "target_kind": "SOC",
+    "direction": "greater"
+  },
+  "query_statistics": {
+    "Current": {
+      "min": -6.607652380807849e-07,
+      "max": 3.601135015487671,
+      "mean": 2.877739178338169,
+      "std": 1.0582361096786117,
+      "p95": 3.600453996658325,
+      "p05": 0.6784415990114212,
+      "unit": "A"
+    },
+    "Voltage": {
+      "min": 2.0264158248901367,
+      "max": 3.2033491134643555,
+      "mean": 2.6785143280029295,
+      "std": 0.3455404880601331,
+      "p95": 3.163612127304077,
+      "p05": 2.094233512878418,
+      "unit": "V"
+    },
+    "Temperature": {
+      "min": 31.266918182373047,
+      "max": 31.632495880126953,
+      "mean": 31.549653606414793,
+      "std": 0.10177946639835414,
+      "p95": 31.632495880126953,
+      "p05": 31.34860610961914,
+      "unit": "C"
+    }
+  },
+  "query_aggregates": {
+    "hasMaxVoltage": 3.2033491134643555,
+    "hasMinVoltage": 2.0264158248901367,
+    "hasMeanVoltage": 2.6785143280029295,
+    "hasMaxTemperature": 31.632495880126953,
+    "hasMinTemperature": 31.266918182373047,
+    "hasMeanTemperature": 31.549653606414793,
+    "hasMaxChargeCurrentInSeries": 3.601135015487671,
+    "hasMaxDischargeCurrent": 6.607652380807849e-07,
+    "hasMeanDischargeCurrent": 6.607652380807849e-07,
+    "hasMeanCurrentSigned": 2.877739178338169,
+    "hasTimeAboveChargeCutoff": 0
+  },
+  "thresholds": {
+    "validity": 0.01,
+    "proximity": 5.0,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.2
+  },
+  "operating_episodes": [
+    {
+      "class": "SOCTemperatureEffectEpisode",
+      "label": "Temperature Effect on V<->SOC",
+      "narrative": "The cell operated hot (mean T = 31.55 C, 6.55 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+      "start_step": 0,
+      "end_step": 99,
+      "duration_steps": 100,
+      "magnitude": 31.549653606414793,
+      "magnitude_unit": "C",
+      "severity": "low",
+      "phenomena": [
+        "Phenomenon_SOC_TemperatureEffect"
+      ],
+      "detector_id": "soc_temperature_effect",
+      "observed_signal": "mean(T) = 31.55 C, min(T) = 31.27 C, max(T) = 31.63 C; reference OCV-table window is 20-25 C, deviation = 6.55 C (hot)",
+      "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_0"
+    },
+    {
+      "class": "SOCPolarizationOverpotentialEpisode",
+      "label": "Polarization Overpotential / IR Drop (sustained)",
+      "narrative": "Across 91 steps of sustained load (|I| ~ 3.109 A), the terminal voltage drifted across a 1.0566 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+      "start_step": 9,
+      "end_step": 99,
+      "duration_steps": 91,
+      "magnitude": 1.056574821472168,
+      "magnitude_unit": "V",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOC_PolarizationOverpotential"
+      ],
+      "detector_id": "soc_polarization",
+      "observed_signal": "Sustained |I| ~ 3.109 A over 91 steps; V drifted across 1.0566 V range (threshold 0.0500 V)",
+      "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_1"
+    }
+  ],
+  "counterfactuals": [
+    {
+      "id": "CF_qi0_greater_20260602_144814_0",
+      "prediction": 0.17949792742729187,
+      "delta_pred": 0.1118999719619751,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.1118999719619751,
+        "proximity": 0.055403018862807706,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.3661391735076904,
+        "hasMinVoltage": 2.27173113822937,
+        "hasMeanVoltage": 2.914988646507263,
+        "hasMaxTemperature": 32.68486785888672,
+        "hasMinTemperature": 32.27830505371094,
+        "hasMeanTemperature": 32.56815196990967,
+        "hasMaxChargeCurrentInSeries": 3.695840835571289,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.2314454317092896,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.6476483345031738,
+            "max": 3.695840835571289,
+            "mean": 3.2314454317092896,
+            "p95": 3.608127403259277
+          },
+          "delta_mean": 0.3537062533711204,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.27173113822937,
+            "max": 3.3661391735076904,
+            "mean": 2.914988646507263,
+            "p95": 3.3613037943840025
+          },
+          "delta_mean": 0.23647431850433343,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.27830505371094,
+            "max": 32.68486785888672,
+            "mean": 32.56815196990967,
+            "p95": 32.67258205413818
+          },
+          "delta_mean": 1.0184983634948779,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.57 C, 7.57 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.56815196990967,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.57 C, min(T) = 32.28 C, max(T) = 32.68 C; reference OCV-table window is 20-25 C, deviation = 7.57 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_0_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.231 A), the terminal voltage drifted across a 1.0944 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0944080352783203,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.231 A over 100 steps; V drifted across 1.0944 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_0_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_1",
+      "prediction": 0.17777401208877563,
+      "delta_pred": 0.11017605662345886,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.11017605662345886,
+        "proximity": 0.05523525666899084,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.372396469116211,
+        "hasMinVoltage": 2.271730899810791,
+        "hasMeanVoltage": 2.9154380226135252,
+        "hasMaxTemperature": 32.68354797363281,
+        "hasMinTemperature": 32.26144027709961,
+        "hasMeanTemperature": 32.562936325073245,
+        "hasMaxChargeCurrentInSeries": 3.6958930492401123,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.248107171058655,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.6476538181304932,
+            "max": 3.6958930492401123,
+            "mean": 3.248107171058655,
+            "p95": 3.6081398844718935
+          },
+          "delta_mean": 0.3703679927204857,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.271730899810791,
+            "max": 3.372396469116211,
+            "mean": 2.9154380226135252,
+            "p95": 3.3659801959991453
+          },
+          "delta_mean": 0.2369236946105957,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.26144027709961,
+            "max": 32.68354797363281,
+            "mean": 32.562936325073245,
+            "p95": 32.669882202148436
+          },
+          "delta_mean": 1.013282718658452,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.56 C, 7.56 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.562936325073245,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.56 C, min(T) = 32.26 C, max(T) = 32.68 C; reference OCV-table window is 20-25 C, deviation = 7.56 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_1_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.248 A), the terminal voltage drifted across a 1.1007 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.10066556930542,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.248 A over 100 steps; V drifted across 1.1007 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_1_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_2",
+      "prediction": 0.17576216161251068,
+      "delta_pred": 0.10816420614719391,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.10816420614719391,
+        "proximity": 0.05506521635061383,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.3797426223754883,
+        "hasMinVoltage": 2.271730899810791,
+        "hasMeanVoltage": 2.915868384838104,
+        "hasMaxTemperature": 32.679718017578125,
+        "hasMinTemperature": 32.2543830871582,
+        "hasMeanTemperature": 32.55778427124024,
+        "hasMaxChargeCurrentInSeries": 3.6959354877471924,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.264772256612778,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.647660732269287,
+            "max": 3.6959354877471924,
+            "mean": 3.264772256612778,
+            "p95": 3.6081835865974425
+          },
+          "delta_mean": 0.38703307827460876,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.271730899810791,
+            "max": 3.3797426223754883,
+            "mean": 2.915868384838104,
+            "p95": 3.3724148511886596
+          },
+          "delta_mean": 0.23735405683517463,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.2543830871582,
+            "max": 32.679718017578125,
+            "mean": 32.55778427124024,
+            "p95": 32.66624145507812
+          },
+          "delta_mean": 1.008130664825444,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.56 C, 7.56 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.55778427124024,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.56 C, min(T) = 32.25 C, max(T) = 32.68 C; reference OCV-table window is 20-25 C, deviation = 7.56 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_2_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.265 A), the terminal voltage drifted across a 1.1080 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.1080117225646973,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.265 A over 100 steps; V drifted across 1.1080 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_2_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_3",
+      "prediction": 0.17375408113002777,
+      "delta_pred": 0.106156125664711,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.106156125664711,
+        "proximity": 0.054888933557988955,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.38745379447937,
+        "hasMinVoltage": 2.271730661392212,
+        "hasMeanVoltage": 2.9162660813331605,
+        "hasMaxTemperature": 32.67445373535156,
+        "hasMinTemperature": 32.25135803222656,
+        "hasMeanTemperature": 32.55247673034668,
+        "hasMaxChargeCurrentInSeries": 3.695969820022583,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.2814392030239103,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.6476620435714722,
+            "max": 3.695969820022583,
+            "mean": 3.2814392030239103,
+            "p95": 3.608244848251343
+          },
+          "delta_mean": 0.4037000246857412,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.271730661392212,
+            "max": 3.38745379447937,
+            "mean": 2.9162660813331605,
+            "p95": 3.3775290846824646
+          },
+          "delta_mean": 0.2377517533302309,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.25135803222656,
+            "max": 32.67445373535156,
+            "mean": 32.55247673034668,
+            "p95": 32.66535987854004
+          },
+          "delta_mean": 1.0028231239318899,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.55 C, 7.55 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.55247673034668,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.55 C, min(T) = 32.25 C, max(T) = 32.67 C; reference OCV-table window is 20-25 C, deviation = 7.55 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_3_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.281 A), the terminal voltage drifted across a 1.1157 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.1157231330871582,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.281 A over 100 steps; V drifted across 1.1157 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_3_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_4",
+      "prediction": 0.17160455882549286,
+      "delta_pred": 0.10400660336017609,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.10400660336017609,
+        "proximity": 0.05470290507238173,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.3954732418060303,
+        "hasMinVoltage": 2.271730422973633,
+        "hasMeanVoltage": 2.9166104793548584,
+        "hasMaxTemperature": 32.67140579223633,
+        "hasMinTemperature": 32.24739456176758,
+        "hasMeanTemperature": 32.5469320678711,
+        "hasMaxChargeCurrentInSeries": 3.695995807647705,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.298203536272049,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.647660732269287,
+            "max": 3.695995807647705,
+            "mean": 3.298203536272049,
+            "p95": 3.6083106279373167
+          },
+          "delta_mean": 0.4204643579338798,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.271730422973633,
+            "max": 3.3954732418060303,
+            "mean": 2.9166104793548584,
+            "p95": 3.379736304283142
+          },
+          "delta_mean": 0.23809615135192885,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.24739456176758,
+            "max": 32.67140579223633,
+            "mean": 32.5469320678711,
+            "p95": 32.66098518371582
+          },
+          "delta_mean": 0.9972784614563039,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.55 C, 7.55 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.5469320678711,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.55 C, min(T) = 32.25 C, max(T) = 32.67 C; reference OCV-table window is 20-25 C, deviation = 7.55 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_4_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.298 A), the terminal voltage drifted across a 1.1237 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.1237428188323975,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.298 A over 100 steps; V drifted across 1.1237 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_4_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_5",
+      "prediction": 0.16954436898231506,
+      "delta_pred": 0.10194641351699829,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.10194641351699829,
+        "proximity": 0.05450945031366155,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.404505729675293,
+        "hasMinVoltage": 2.2717301845550537,
+        "hasMeanVoltage": 2.916885073184967,
+        "hasMaxTemperature": 32.67008590698242,
+        "hasMinTemperature": 32.24040603637695,
+        "hasMeanTemperature": 32.541363830566404,
+        "hasMaxChargeCurrentInSeries": 3.6960136890411377,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.3154393362998964,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.6476168632507324,
+            "max": 3.6960136890411377,
+            "mean": 3.3154393362998964,
+            "p95": 3.6083723664283753
+          },
+          "delta_mean": 0.43770015796172723,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.2717301845550537,
+            "max": 3.404505729675293,
+            "mean": 2.916885073184967,
+            "p95": 3.380751669406891
+          },
+          "delta_mean": 0.2383707451820376,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.24040603637695,
+            "max": 32.67008590698242,
+            "mean": 32.541363830566404,
+            "p95": 32.65624809265137
+          },
+          "delta_mean": 0.9917102241516105,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.54 C, 7.54 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.541363830566404,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.54 C, min(T) = 32.24 C, max(T) = 32.67 C; reference OCV-table window is 20-25 C, deviation = 7.54 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_5_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.315 A), the terminal voltage drifted across a 1.1328 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.1327755451202393,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.315 A over 100 steps; V drifted across 1.1328 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_5_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_6",
+      "prediction": 0.19229505956172943,
+      "delta_pred": 0.12469710409641266,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.12469710409641266,
+        "proximity": 0.06991147880697658,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.3717963695526123,
+        "hasMinVoltage": 2.3484933376312256,
+        "hasMeanVoltage": 2.9756847500801085,
+        "hasMaxTemperature": 32.87395477294922,
+        "hasMinTemperature": 32.400360107421875,
+        "hasMeanTemperature": 32.70087776184082,
+        "hasMaxChargeCurrentInSeries": 3.6011338233947754,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.074224430322647,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.4907349348068237,
+            "max": 3.6011338233947754,
+            "mean": 3.074224430322647,
+            "p95": 3.600336790084839
+          },
+          "delta_mean": 0.19648525198447775,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3484933376312256,
+            "max": 3.3717963695526123,
+            "mean": 2.9756847500801085,
+            "p95": 3.3446852922439576
+          },
+          "delta_mean": 0.2971704220771789,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.400360107421875,
+            "max": 32.87395477294922,
+            "mean": 32.70087776184082,
+            "p95": 32.87288188934326
+          },
+          "delta_mean": 1.1512241554260285,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.70 C, 7.70 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.70087776184082,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.70 C, min(T) = 32.40 C, max(T) = 32.87 C; reference OCV-table window is 20-25 C, deviation = 7.70 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_6_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.074 A), the terminal voltage drifted across a 1.0233 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0233030319213867,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.074 A over 100 steps; V drifted across 1.0233 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_6_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_7",
+      "prediction": 0.19012269377708435,
+      "delta_pred": 0.12252473831176758,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.12252473831176758,
+        "proximity": 0.07002587369614295,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.3717963695526123,
+        "hasMinVoltage": 2.3484933376312256,
+        "hasMeanVoltage": 2.9753158473968506,
+        "hasMaxTemperature": 32.89442825317383,
+        "hasMinTemperature": 32.40817642211914,
+        "hasMeanTemperature": 32.70231822967529,
+        "hasMaxChargeCurrentInSeries": 3.6011338233947754,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.0555652379989624,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.4907349348068237,
+            "max": 3.6011338233947754,
+            "mean": 3.0555652379989624,
+            "p95": 3.600336790084839
+          },
+          "delta_mean": 0.17782605966079323,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3484933376312256,
+            "max": 3.3717963695526123,
+            "mean": 2.9753158473968506,
+            "p95": 3.341445744037628
+          },
+          "delta_mean": 0.2968015193939211,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.40817642211914,
+            "max": 32.89442825317383,
+            "mean": 32.70231822967529,
+            "p95": 32.872965049743655
+          },
+          "delta_mean": 1.152664623260499,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.70 C, 7.70 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.70231822967529,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.70 C, min(T) = 32.41 C, max(T) = 32.89 C; reference OCV-table window is 20-25 C, deviation = 7.70 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_7_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.056 A), the terminal voltage drifted across a 1.0233 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0233030319213867,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.056 A over 100 steps; V drifted across 1.0233 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_7_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_8",
+      "prediction": 0.18942716717720032,
+      "delta_pred": 0.12182921171188354,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.12182921171188354,
+        "proximity": 0.07036033817083934,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.376190185546875,
+        "hasMinVoltage": 2.348494529724121,
+        "hasMeanVoltage": 2.974472508430481,
+        "hasMaxTemperature": 32.89442825317383,
+        "hasMinTemperature": 32.37362289428711,
+        "hasMeanTemperature": 32.70414165496826,
+        "hasMaxChargeCurrentInSeries": 3.6011338233947754,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.999585919380188,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.4907349348068237,
+            "max": 3.6011338233947754,
+            "mean": 2.999585919380188,
+            "p95": 3.600336790084839
+          },
+          "delta_mean": 0.12184674104201898,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.348494529724121,
+            "max": 3.376190185546875,
+            "mean": 2.974472508430481,
+            "p95": 3.340020906925201
+          },
+          "delta_mean": 0.2959581804275513,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.37362289428711,
+            "max": 32.89442825317383,
+            "mean": 32.70414165496826,
+            "p95": 32.879519653320315
+          },
+          "delta_mean": 1.1544880485534676,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.70 C, 7.70 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.70414165496826,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.70 C, min(T) = 32.37 C, max(T) = 32.89 C; reference OCV-table window is 20-25 C, deviation = 7.70 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_8_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.000 A), the terminal voltage drifted across a 1.0277 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.027695655822754,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.000 A over 100 steps; V drifted across 1.0277 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_8_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_9",
+      "prediction": 0.18554262816905975,
+      "delta_pred": 0.11794467270374298,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.11794467270374298,
+        "proximity": 0.07131799015738564,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.383432388305664,
+        "hasMinVoltage": 2.348496913909912,
+        "hasMeanVoltage": 2.973162043094635,
+        "hasMaxTemperature": 32.92251205444336,
+        "hasMinTemperature": 32.13274002075195,
+        "hasMeanTemperature": 32.68914779663086,
+        "hasMaxChargeCurrentInSeries": 3.6011338233947754,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.8316590094566347,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.4915249347686768,
+            "max": 3.6011338233947754,
+            "mean": 2.8316590094566347,
+            "p95": 3.600336790084839
+          },
+          "delta_mean": -0.04608016888153443,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.348496913909912,
+            "max": 3.383432388305664,
+            "mean": 2.973162043094635,
+            "p95": 3.36708083152771
+          },
+          "delta_mean": 0.2946477150917053,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.13274002075195,
+            "max": 32.92251205444336,
+            "mean": 32.68914779663086,
+            "p95": 32.89388847351074
+          },
+          "delta_mean": 1.1394941902160696,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.69 C, 7.69 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.68914779663086,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.69 C, min(T) = 32.13 C, max(T) = 32.92 C; reference OCV-table window is 20-25 C, deviation = 7.69 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_9_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 2.832 A), the terminal voltage drifted across a 1.0349 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.034935474395752,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 2.832 A over 100 steps; V drifted across 1.0349 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_9_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_10",
+      "prediction": 0.18745264410972595,
+      "delta_pred": 0.11985468864440918,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.11985468864440918,
+        "proximity": 0.07161393987365745,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.384019613265991,
+        "hasMinVoltage": 2.3484981060028076,
+        "hasMeanVoltage": 2.9729551029205323,
+        "hasMaxTemperature": 32.92491912841797,
+        "hasMinTemperature": 32.030147552490234,
+        "hasMeanTemperature": 32.67690158843994,
+        "hasMaxChargeCurrentInSeries": 3.6011338233947754,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.775681812763214,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.4918513298034668,
+            "max": 3.6011338233947754,
+            "mean": 2.775681812763214,
+            "p95": 3.600336790084839
+          },
+          "delta_mean": -0.10205736557495504,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3484981060028076,
+            "max": 3.384019613265991,
+            "mean": 2.9729551029205323,
+            "p95": 3.3684335350990295
+          },
+          "delta_mean": 0.2944407749176028,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.030147552490234,
+            "max": 32.92491912841797,
+            "mean": 32.67690158843994,
+            "p95": 32.903419494628906
+          },
+          "delta_mean": 1.1272479820251462,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.68 C, 7.68 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.67690158843994,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.68 C, min(T) = 32.03 C, max(T) = 32.92 C; reference OCV-table window is 20-25 C, deviation = 7.68 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_10_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 2.776 A), the terminal voltage drifted across a 1.0355 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0355215072631836,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 2.776 A over 100 steps; V drifted across 1.0355 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_10_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_11",
+      "prediction": 0.1922522336244583,
+      "delta_pred": 0.12465427815914154,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.12465427815914154,
+        "proximity": 0.06979418636361137,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.353151321411133,
+        "hasMinVoltage": 2.3484928607940674,
+        "hasMeanVoltage": 2.976061005592346,
+        "hasMaxTemperature": 32.87395477294922,
+        "hasMinTemperature": 32.400360107421875,
+        "hasMeanTemperature": 32.698873329162595,
+        "hasMaxChargeCurrentInSeries": 3.6011338233947754,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.0928830111026766,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.4907349348068237,
+            "max": 3.6011338233947754,
+            "mean": 3.0928830111026766,
+            "p95": 3.600336790084839
+          },
+          "delta_mean": 0.21514383276450744,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3484928607940674,
+            "max": 3.353151321411133,
+            "mean": 2.976061005592346,
+            "p95": 3.3465327978134156
+          },
+          "delta_mean": 0.29754667758941666,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.400360107421875,
+            "max": 32.87395477294922,
+            "mean": 32.698873329162595,
+            "p95": 32.865431785583496
+          },
+          "delta_mean": 1.1492197227478016,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.70 C, 7.70 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.698873329162595,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.70 C, min(T) = 32.40 C, max(T) = 32.87 C; reference OCV-table window is 20-25 C, deviation = 7.70 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_11_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.093 A), the terminal voltage drifted across a 1.0047 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0046584606170654,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.093 A over 100 steps; V drifted across 1.0047 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_11_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_12",
+      "prediction": 0.18319880962371826,
+      "delta_pred": 0.11560085415840149,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.11560085415840149,
+        "proximity": 0.07227569720434429,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.386859655380249,
+        "hasMinVoltage": 2.3484995365142822,
+        "hasMeanVoltage": 2.97283429145813,
+        "hasMaxTemperature": 32.94117736816406,
+        "hasMinTemperature": 31.8719425201416,
+        "hasMeanTemperature": 32.63680749893189,
+        "hasMaxChargeCurrentInSeries": 3.601130962371826,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.645068738460541,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.4917924404144287,
+            "max": 3.601130962371826,
+            "mean": 2.645068738460541,
+            "p95": 3.600236701965332
+          },
+          "delta_mean": -0.23267043987762825,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3484995365142822,
+            "max": 3.386859655380249,
+            "mean": 2.97283429145813,
+            "p95": 3.3706885099411013
+          },
+          "delta_mean": 0.2943199634552003,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 31.8719425201416,
+            "max": 32.94117736816406,
+            "mean": 32.63680749893189,
+            "p95": 32.90930118560791
+          },
+          "delta_mean": 1.0871538925170938,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.64 C, 7.64 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.63680749893189,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.64 C, min(T) = 31.87 C, max(T) = 32.94 C; reference OCV-table window is 20-25 C, deviation = 7.64 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_12_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 2.645 A), the terminal voltage drifted across a 1.0384 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0383601188659668,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 2.645 A over 100 steps; V drifted across 1.0384 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_12_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_13",
+      "prediction": 0.17316485941410065,
+      "delta_pred": 0.10556690394878387,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.10556690394878387,
+        "proximity": 0.07338857137579939,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.3920083045959473,
+        "hasMinVoltage": 2.3485043048858643,
+        "hasMeanVoltage": 2.973293988704681,
+        "hasMaxTemperature": 32.95343017578125,
+        "hasMinTemperature": 31.47833251953125,
+        "hasMeanTemperature": 32.51473440170288,
+        "hasMaxChargeCurrentInSeries": 3.6003382205963135,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4024599301815033,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.491472840309143,
+            "max": 3.6003382205963135,
+            "mean": 2.4024599301815033,
+            "p95": 3.5999585509300234
+          },
+          "delta_mean": -0.4752792481566659,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3485043048858643,
+            "max": 3.3920083045959473,
+            "mean": 2.973293988704681,
+            "p95": 3.374945604801178
+          },
+          "delta_mean": 0.29477966070175166,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 31.47833251953125,
+            "max": 32.95343017578125,
+            "mean": 32.51473440170288,
+            "p95": 32.93682861328125
+          },
+          "delta_mean": 0.9650807952880882,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.51 C, 7.51 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.51473440170288,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.51 C, min(T) = 31.48 C, max(T) = 32.95 C; reference OCV-table window is 20-25 C, deviation = 7.51 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_13_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 2.402 A), the terminal voltage drifted across a 1.0435 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.043503999710083,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 2.402 A over 100 steps; V drifted across 1.0435 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_13_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_14",
+      "prediction": 0.1943952590227127,
+      "delta_pred": 0.12679730355739594,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.12679730355739594,
+        "proximity": 0.06953672387555798,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.3613269329071045,
+        "hasMinVoltage": 2.3484926223754883,
+        "hasMeanVoltage": 2.97786473274231,
+        "hasMaxTemperature": 32.87395477294922,
+        "hasMinTemperature": 32.400360107421875,
+        "hasMeanTemperature": 32.695350914001466,
+        "hasMaxChargeCurrentInSeries": 3.6011338233947754,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.1350450217723846,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.4907349348068237,
+            "max": 3.6011338233947754,
+            "mean": 3.1350450217723846,
+            "p95": 3.600336790084839
+          },
+          "delta_mean": 0.2573058434342155,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3484926223754883,
+            "max": 3.3613269329071045,
+            "mean": 2.97786473274231,
+            "p95": 3.3526906251907347
+          },
+          "delta_mean": 0.29935040473938024,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.400360107421875,
+            "max": 32.87395477294922,
+            "mean": 32.695350914001466,
+            "p95": 32.85769081115723
+          },
+          "delta_mean": 1.1456973075866728,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.70 C, 7.70 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.695350914001466,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.70 C, min(T) = 32.40 C, max(T) = 32.87 C; reference OCV-table window is 20-25 C, deviation = 7.70 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_14_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.135 A), the terminal voltage drifted across a 1.0128 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0128343105316162,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.135 A over 100 steps; V drifted across 1.0128 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_14_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_15",
+      "prediction": 0.21125108003616333,
+      "delta_pred": 0.14365312457084656,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.14365312457084656,
+        "proximity": 0.06703752487736417,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.448895215988159,
+        "hasMinVoltage": 2.3484885692596436,
+        "hasMeanVoltage": 2.985824007987976,
+        "hasMaxTemperature": 32.83430862426758,
+        "hasMinTemperature": 32.201515197753906,
+        "hasMeanTemperature": 32.62679439544678,
+        "hasMaxChargeCurrentInSeries": 3.6011338233947754,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.409100396633148,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 1.4923794269561768,
+            "max": 3.6011338233947754,
+            "mean": 3.409100396633148,
+            "p95": 3.60033700466156
+          },
+          "delta_mean": 0.531361218294979,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3484885692596436,
+            "max": 3.448895215988159,
+            "mean": 2.985824007987976,
+            "p95": 3.426415538787842
+          },
+          "delta_mean": 0.30730967998504655,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 32.201515197753906,
+            "max": 32.83430862426758,
+            "mean": 32.62679439544678,
+            "p95": 32.81105003356934
+          },
+          "delta_mean": 1.0771407890319864,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 32.63 C, 7.63 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 32.62679439544678,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 32.63 C, min(T) = 32.20 C, max(T) = 32.83 C; reference OCV-table window is 20-25 C, deviation = 7.63 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_15_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.409 A), the terminal voltage drifted across a 1.1004 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.1004066467285156,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.409 A over 100 steps; V drifted across 1.1004 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_15_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_16",
+      "prediction": 0.19013923406600952,
+      "delta_pred": 0.12254127860069275,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.12254127860069275,
+        "proximity": 0.05954890272999246,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.412060022354126,
+        "hasMinVoltage": 2.348114252090454,
+        "hasMeanVoltage": 2.977141580581665,
+        "hasMaxTemperature": 31.937847137451172,
+        "hasMinTemperature": 31.057308197021484,
+        "hasMeanTemperature": 31.4270982170105,
+        "hasMaxChargeCurrentInSeries": 3.600952625274658,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.4301894235610964,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 2.108098030090332,
+            "max": 3.600952625274658,
+            "mean": 3.4301894235610964,
+            "p95": 3.600205934047699
+          },
+          "delta_mean": 0.5524502452229272,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.348114252090454,
+            "max": 3.412060022354126,
+            "mean": 2.977141580581665,
+            "p95": 3.392420494556427
+          },
+          "delta_mean": 0.29862725257873546,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 31.057308197021484,
+            "max": 31.937847137451172,
+            "mean": 31.4270982170105,
+            "p95": 31.87109441757202
+          },
+          "delta_mean": -0.12255538940429389,
+          "direction": "-"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 31.43 C, 6.43 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 31.4270982170105,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 31.43 C, min(T) = 31.06 C, max(T) = 31.94 C; reference OCV-table window is 20-25 C, deviation = 6.43 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_16_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.430 A), the terminal voltage drifted across a 1.0639 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0639457702636719,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.430 A over 100 steps; V drifted across 1.0639 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_16_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_17",
+      "prediction": 0.1899694800376892,
+      "delta_pred": 0.12237152457237244,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.12237152457237244,
+        "proximity": 0.05952027131558105,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.4116132259368896,
+        "hasMinVoltage": 2.3480844497680664,
+        "hasMeanVoltage": 2.977032322883606,
+        "hasMaxTemperature": 31.937847137451172,
+        "hasMinTemperature": 31.057308197021484,
+        "hasMeanTemperature": 31.421216773986817,
+        "hasMaxChargeCurrentInSeries": 3.600952625274658,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.4301916193962096,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 2.108018636703491,
+            "max": 3.600952625274658,
+            "mean": 3.4301916193962096,
+            "p95": 3.600205934047699
+          },
+          "delta_mean": 0.5524524410580405,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3480844497680664,
+            "max": 3.4116132259368896,
+            "mean": 2.977032322883606,
+            "p95": 3.3919167637825014
+          },
+          "delta_mean": 0.29851799488067643,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 31.057308197021484,
+            "max": 31.937847137451172,
+            "mean": 31.421216773986817,
+            "p95": 31.87073516845703
+          },
+          "delta_mean": -0.1284368324279761,
+          "direction": "-"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 31.42 C, 6.42 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 31.421216773986817,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 31.42 C, min(T) = 31.06 C, max(T) = 31.94 C; reference OCV-table window is 20-25 C, deviation = 6.42 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_17_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.430 A), the terminal voltage drifted across a 1.0635 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0635287761688232,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.430 A over 100 steps; V drifted across 1.0635 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_17_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_18",
+      "prediction": 0.19821631908416748,
+      "delta_pred": 0.1306183636188507,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.1306183636188507,
+        "proximity": 0.06128724942040917,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.427760362625122,
+        "hasMinVoltage": 2.348454713821411,
+        "hasMeanVoltage": 2.981022365093231,
+        "hasMaxTemperature": 32.47704315185547,
+        "hasMinTemperature": 31.360490798950195,
+        "hasMeanTemperature": 31.95488187789917,
+        "hasMaxChargeCurrentInSeries": 3.6005563735961914,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.430168433189392,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 2.108098030090332,
+            "max": 3.6005563735961914,
+            "mean": 3.430168433189392,
+            "p95": 3.600287342071533
+          },
+          "delta_mean": 0.5524292548512229,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.348454713821411,
+            "max": 3.427760362625122,
+            "mean": 2.981022365093231,
+            "p95": 3.405669069290161
+          },
+          "delta_mean": 0.3025080370903015,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 31.360490798950195,
+            "max": 32.47704315185547,
+            "mean": 31.95488187789917,
+            "p95": 32.420125579833986
+          },
+          "delta_mean": 0.40522827148437557,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 31.95 C, 6.95 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 31.95488187789917,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 31.95 C, min(T) = 31.36 C, max(T) = 32.48 C; reference OCV-table window is 20-25 C, deviation = 6.95 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_18_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.430 A), the terminal voltage drifted across a 1.0793 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.079305648803711,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.430 A over 100 steps; V drifted across 1.0793 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_18_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi0_greater_20260602_144814_19",
+      "prediction": 0.19829170405864716,
+      "delta_pred": 0.13069374859333038,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.13069374859333038,
+        "proximity": 0.061345448276241596,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.428152322769165,
+        "hasMinVoltage": 2.3484561443328857,
+        "hasMeanVoltage": 2.9810866379737853,
+        "hasMaxTemperature": 32.4700927734375,
+        "hasMinTemperature": 31.360490798950195,
+        "hasMeanTemperature": 31.966396617889405,
+        "hasMaxChargeCurrentInSeries": 3.6005563735961914,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 3.4301682925224304,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -6.607652380807849e-07,
+            "max": 3.601135015487671,
+            "mean": 2.877739178338169,
+            "p95": 3.600453996658325
+          },
+          "cf": {
+            "min": 2.108229875564575,
+            "max": 3.6005563735961914,
+            "mean": 3.4301682925224304,
+            "p95": 3.600287342071533
+          },
+          "delta_mean": 0.5524291141842612,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 2.0264158248901367,
+            "max": 3.2033491134643555,
+            "mean": 2.6785143280029295,
+            "p95": 3.163612127304077
+          },
+          "cf": {
+            "min": 2.3484561443328857,
+            "max": 3.428152322769165,
+            "mean": 2.9810866379737853,
+            "p95": 3.4056897521018983
+          },
+          "delta_mean": 0.3025723099708557,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 31.266918182373047,
+            "max": 31.632495880126953,
+            "mean": 31.549653606414793,
+            "p95": 31.632495880126953
+          },
+          "cf": {
+            "min": 31.360490798950195,
+            "max": 32.4700927734375,
+            "mean": 31.966396617889405,
+            "p95": 32.42490997314453
+          },
+          "delta_mean": 0.4167430114746118,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 31.97 C, 6.97 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 31.966396617889405,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 31.97 C, min(T) = 31.36 C, max(T) = 32.47 C; reference OCV-table window is 20-25 C, deviation = 6.97 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_19_0"
+        },
+        {
+          "class": "SOCPolarizationOverpotentialEpisode",
+          "label": "Polarization Overpotential / IR Drop (sustained)",
+          "narrative": "Across 100 steps of sustained load (|I| ~ 3.430 A), the terminal voltage drifted across a 1.0797 V range. Under near-constant current, that drift is dominated by IR + polarization overpotential build-up; a V-based SOC estimator that ignores eta accumulates error proportional to it.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 1.0796961784362793,
+          "magnitude_unit": "V",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOC_PolarizationOverpotential"
+          ],
+          "detector_id": "soc_polarization",
+          "observed_signal": "Sustained |I| ~ 3.430 A over 100 steps; V drifted across 1.0797 V range (threshold 0.0500 V)",
+          "individual": "SOCPolarizationOverpotentialEpisode_qi0_greater_20260602_144814_CF_qi0_greater_20260602_144814_19_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    }
+  ]
+}

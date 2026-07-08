@@ -1,0 +1,976 @@
+{
+  "query_id": "qi690_less",
+  "method": "nsga2",
+  "target_kind": "SOC",
+  "datasheet_name": "A123 LFP 18650 (300749-006)",
+  "original_pred": 0.5285754203796387,
+  "thresholds": {
+    "validity": 0.01,
+    "proximity": 5.0,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.2
+  },
+  "total_seconds": 85.60654990002513,
+  "n_iter_run": 2,
+  "converged": false,
+  "final_realistic_count": 20,
+  "topup_stopped_reason": "reached_target",
+  "iterations": [
+    {
+      "iteration": 1,
+      "generator_seconds": 38.243790900101885,
+      "n_generated": 20,
+      "n_valid": 20,
+      "n_realistic": 17,
+      "converged": false,
+      "validation": {
+        "n_candidates": 20,
+        "n_realistic": 17,
+        "n_unrealistic": 3,
+        "injection_seconds": 0.21786309988237917,
+        "reasoner_seconds": 1.5558093001600355,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 0,
+          "ViolatesPhysicalLaw": 3
+        },
+        "violations_by_rule": {
+          "isCoulombCountingLawRespected": 3
+        },
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000060",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000061",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000062",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000063",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000064",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000065",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000066",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000067",
+            "realistic": false,
+            "unrealistic_tags": [
+              "ViolatesPhysicalLaw"
+            ],
+            "violations": [
+              {
+                "rule": "isCoulombCountingLawRespected",
+                "family": "C",
+                "description": "SOC change direction not matched by net signed current (Coulomb counting).",
+                "property": "hasMeanCurrentSigned",
+                "cf_value": -1.7137048840522766,
+                "query_value": -3.9999236965179445
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000068",
+            "realistic": false,
+            "unrealistic_tags": [
+              "ViolatesPhysicalLaw"
+            ],
+            "violations": [
+              {
+                "rule": "isCoulombCountingLawRespected",
+                "family": "C",
+                "description": "SOC change direction not matched by net signed current (Coulomb counting).",
+                "property": "hasMeanCurrentSigned",
+                "cf_value": -1.714489130973816,
+                "query_value": -3.9999236965179445
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000069",
+            "realistic": false,
+            "unrealistic_tags": [
+              "ViolatesPhysicalLaw"
+            ],
+            "violations": [
+              {
+                "rule": "isCoulombCountingLawRespected",
+                "family": "C",
+                "description": "SOC change direction not matched by net signed current (Coulomb counting).",
+                "property": "hasMeanCurrentSigned",
+                "cf_value": -1.7153550946712495,
+                "query_value": -3.9999236965179445
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000070",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000071",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000072",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000073",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000074",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000075",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000076",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000077",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000078",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000079",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "applied_hints": null
+    },
+    {
+      "iteration": 2,
+      "generator_seconds": 43.74263130011968,
+      "n_generated": 20,
+      "n_valid": 20,
+      "n_realistic": 17,
+      "converged": false,
+      "validation": {
+        "n_candidates": 20,
+        "n_realistic": 17,
+        "n_unrealistic": 3,
+        "injection_seconds": 0.19211850012652576,
+        "reasoner_seconds": 1.6032827999442816,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 0,
+          "ViolatesPhysicalLaw": 3
+        },
+        "violations_by_rule": {
+          "isCoulombCountingLawRespected": 3
+        },
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000080",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000081",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000082",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000083",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000084",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000085",
+            "realistic": false,
+            "unrealistic_tags": [
+              "ViolatesPhysicalLaw"
+            ],
+            "violations": [
+              {
+                "rule": "isCoulombCountingLawRespected",
+                "family": "C",
+                "description": "SOC change direction not matched by net signed current (Coulomb counting).",
+                "property": "hasMeanCurrentSigned",
+                "cf_value": -1.7137048840522766,
+                "query_value": -3.9999236965179445
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000086",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000087",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000088",
+            "realistic": false,
+            "unrealistic_tags": [
+              "ViolatesPhysicalLaw"
+            ],
+            "violations": [
+              {
+                "rule": "isCoulombCountingLawRespected",
+                "family": "C",
+                "description": "SOC change direction not matched by net signed current (Coulomb counting).",
+                "property": "hasMeanCurrentSigned",
+                "cf_value": -1.714489130973816,
+                "query_value": -3.9999236965179445
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000089",
+            "realistic": false,
+            "unrealistic_tags": [
+              "ViolatesPhysicalLaw"
+            ],
+            "violations": [
+              {
+                "rule": "isCoulombCountingLawRespected",
+                "family": "C",
+                "description": "SOC change direction not matched by net signed current (Coulomb counting).",
+                "property": "hasMeanCurrentSigned",
+                "cf_value": -1.7153550946712495,
+                "query_value": -3.9999236965179445
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000090",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000091",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000092",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000093",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000094",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000095",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000096",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000097",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000098",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000099",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "applied_hints": {
+        "noise_scale_mult": 1.0,
+        "sparsity_lambda_mult": 1.0,
+        "shape_blend_mult": 1.03,
+        "trend_align_mult": 1.075,
+        "freq_cutoff_mult": 0.9775,
+        "mutation_prob_mult": 1.0,
+        "feature_bounds": {},
+        "n_refine_seeds": 0,
+        "reason": {
+          "isCoulombCountingLawRespected": 0.15,
+          "family_C_any": 0.15
+        }
+      }
+    }
+  ]
+}

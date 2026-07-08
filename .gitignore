@@ -1,1 +1,50 @@
-/__pycache__
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local environments / tooling
+.claude/
+.myvenvUp/
+.venv/
+venv/
+
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.vrb
+
+# Large SOH model binaries (~3 GB) — request from the authors or retrain
+use_cases/battery_soh/models/
+
+# Oversized duplicated run logs (68 MB each, same log copied per method)
+use_cases/battery_soh/results/*/*/config25_25/*.log
+
+# Out of scope for this battery-focused release
+use_cases/adult/
+use_cases/drilling/
+use_cases/power_consumption/
+use_cases/xquality/
+app/
+docs/
+benchmarks/results/xquality/
+benchmarks/results/_xq*.log
+benchmarks/results/_xquality_launch.log
+benchmarks/results/_soh_xq*.log
+benchmarks/_run_xquality_one.py
+benchmarks/run_xquality_ops.py
+benchmarks/summarize_xquality.py
+Documentation/xquality_swrl_rules.md
+data/xquality_loader.py
+data/Ontologies/Xquality/
+generation/xquality_wrapper.py
+ontology/code/xquality_*.py
+ontology/code/mqpom_ontology_builder.py
+ontology/owlFiles/mqpom.owl
+ontology/PdfFiles/
+tests/test_adult.py
+tests/test_drilling.py
+tests/test_power_consumption.py
+tests/test_xquality.py

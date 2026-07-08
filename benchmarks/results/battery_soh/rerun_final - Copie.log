@@ -1,0 +1,23 @@
+
+Launching 4 SOH sweeps (max_workers=2, total_cf=1,5,10,20,30)
+  - cell25 × config 1_1  (cell4-25_charge.h5)
+  - cell25 × config 25_25  (cell4-25_charge.h5)
+  - cell45 × config 1_1  (cell6-45_charge.h5)
+  - cell45 × config 25_25  (cell6-45_charge.h5)
+Per-(cell, config) logs: benchmarks/results/battery_soh/cell*/parallel.log
+
+  [start] cell25_1_1  log=E:\Counterfactual-explanation\benchmarks\results\battery_soh\cell25_1_1\parallel.log
+  [start] cell25_25_25  log=E:\Counterfactual-explanation\benchmarks\results\battery_soh\cell25_25_25\parallel.log
+  [done ] cell25_1_1  ok  (7.7 min)
+  [start] cell45_1_1  log=E:\Counterfactual-explanation\benchmarks\results\battery_soh\cell45_1_1\parallel.log
+  [done ] cell25_25_25  ok  (17.8 min)
+  [start] cell45_25_25  log=E:\Counterfactual-explanation\benchmarks\results\battery_soh\cell45_25_25\parallel.log
+  [done ] cell45_1_1  ok  (10.5 min)
+  [done ] cell45_25_25  ok  (18.3 min)
+
+All 4 (cell, config) sweeps finished in 36.1 min (0.60 h)
+Status:
+  cell25_1_1: OK  (7.7 min)
+  cell25_25_25: OK  (17.8 min)
+  cell45_1_1: OK  (10.5 min)
+  cell45_25_25: OK  (18.3 min)

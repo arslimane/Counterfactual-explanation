@@ -1,0 +1,2481 @@
+{
+  "metadata": {
+    "use_case": "battery_soc",
+    "target_kind": "SOC",
+    "direction": "less",
+    "method": "gradient",
+    "model": "SOC LSTM Model (soc_simple_prediction1.h5)",
+    "run_id": "qi477_less_20260602_153905",
+    "generated": "2026-06-02T15:39:07.109482",
+    "owl_file": "E:\\Counterfactual-explanation\\Data\\Ontologies\\Energetic\\battery_xai_ontology.owl"
+  },
+  "cell": {
+    "name": "A123 LFP 18650 (300749-006)",
+    "individual": "Cell_A123_LFP_18650__300749_006__qi477_less_20260602_153905",
+    "spec_iri": "http://www.semanticweb.org/battery-xai-ontology#Spec_A123_LFP_18650__300749_006__qi477_less_20260602_153905",
+    "nominal_v": 3.3,
+    "nominal_capacity_ah": 1.2,
+    "charge_cutoff_v": 3.6,
+    "discharge_cutoff_v": 2.0,
+    "max_operating_temp": 55.0,
+    "min_operating_temp": -30.0,
+    "max_continuous_current": 30.0,
+    "max_charge_current": 4.0,
+    "part_number": "300749-006"
+  },
+  "prediction": {
+    "original_value": 0.9975957274436951,
+    "target_kind": "SOC",
+    "direction": "less"
+  },
+  "query_statistics": {
+    "Current": {
+      "min": 0.09166165441274643,
+      "max": 0.7996954917907715,
+      "mean": 0.24059669062495231,
+      "std": 0.1575543963018349,
+      "p95": 0.5604229658842086,
+      "p05": 0.09699100852012635,
+      "unit": "A"
+    },
+    "Voltage": {
+      "min": 3.6000165939331055,
+      "max": 3.600374221801758,
+      "mean": 3.6002175331115724,
+      "std": 8.494240674157997e-05,
+      "p95": 3.6003536224365233,
+      "p05": 3.6000726222991943,
+      "unit": "V"
+    },
+    "Temperature": {
+      "min": 29.940521240234375,
+      "max": 30.580251693725586,
+      "mean": 30.297743587493898,
+      "std": 0.18973578749013303,
+      "p95": 30.57035312652588,
+      "p05": 29.995724773406984,
+      "unit": "C"
+    }
+  },
+  "query_aggregates": {
+    "hasMaxVoltage": 3.600374221801758,
+    "hasMinVoltage": 3.6000165939331055,
+    "hasMeanVoltage": 3.6002175331115724,
+    "hasMaxTemperature": 30.580251693725586,
+    "hasMinTemperature": 29.940521240234375,
+    "hasMeanTemperature": 30.297743587493898,
+    "hasMaxChargeCurrentInSeries": 0.7996954917907715,
+    "hasMaxDischargeCurrent": 0.0,
+    "hasMeanDischargeCurrent": 0.0,
+    "hasMeanCurrentSigned": 0.24059669062495231,
+    "hasTimeAboveChargeCutoff": 100
+  },
+  "thresholds": {
+    "validity": 0.01,
+    "proximity": 5.0,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.2
+  },
+  "operating_episodes": [
+    {
+      "class": "SOCTemperatureEffectEpisode",
+      "label": "Temperature Effect on V<->SOC",
+      "narrative": "The cell operated hot (mean T = 30.30 C, 5.30 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+      "start_step": 0,
+      "end_step": 99,
+      "duration_steps": 100,
+      "magnitude": 30.297743587493898,
+      "magnitude_unit": "C",
+      "severity": "low",
+      "phenomena": [
+        "Phenomenon_SOC_TemperatureEffect"
+      ],
+      "detector_id": "soc_temperature_effect",
+      "observed_signal": "mean(T) = 30.30 C, min(T) = 29.94 C, max(T) = 30.58 C; reference OCV-table window is 20-25 C, deviation = 5.30 C (hot)",
+      "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_0"
+    }
+  ],
+  "counterfactuals": [
+    {
+      "id": "CF_qi477_less_20260602_153905_0",
+      "prediction": 0.8928669691085815,
+      "delta_pred": -0.10472875833511353,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.10472869873046875,
+        "proximity": 0.016075663387324107,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5994277000427246,
+        "hasMeanVoltage": 3.599952368736267,
+        "hasMaxTemperature": 31.2213191986084,
+        "hasMinTemperature": 29.865009307861328,
+        "hasMeanTemperature": 30.342353534698486,
+        "hasMaxChargeCurrentInSeries": 2.0718064308166504,
+        "hasMaxDischargeCurrent": 0.03373027220368385,
+        "hasMeanDischargeCurrent": 0.020926059417737026,
+        "hasMeanCurrentSigned": 0.5273717218521051,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": -0.03373027220368385,
+            "max": 2.0718064308166504,
+            "mean": 0.5273717218521051,
+            "p95": 1.683400839567184
+          },
+          "delta_mean": 0.2867750312271528,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5994277000427246,
+            "max": 3.5999996662139893,
+            "mean": 3.599952368736267,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0002651643753055488,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.865009307861328,
+            "max": 31.2213191986084,
+            "mean": 30.342353534698486,
+            "p95": 30.923997974395753
+          },
+          "delta_mean": 0.044609947204587996,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.34 C, 5.34 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.342353534698486,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.34 C, min(T) = 29.87 C, max(T) = 31.22 C; reference OCV-table window is 20-25 C, deviation = 5.34 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_0_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_1",
+      "prediction": 0.894853949546814,
+      "delta_pred": -0.1027417778968811,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.10274171829223633,
+        "proximity": 0.019440212473345136,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5995054244995117,
+        "hasMeanVoltage": 3.599947419166565,
+        "hasMaxTemperature": 31.351980209350586,
+        "hasMinTemperature": 29.82611846923828,
+        "hasMeanTemperature": 30.354232177734374,
+        "hasMaxChargeCurrentInSeries": 2.4506773948669434,
+        "hasMaxDischargeCurrent": 0.05022682994604111,
+        "hasMeanDischargeCurrent": 0.03588594915345311,
+        "hasMeanCurrentSigned": 0.5280998870357871,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": -0.05022682994604111,
+            "max": 2.4506773948669434,
+            "mean": 0.5280998870357871,
+            "p95": 1.7168207228183745
+          },
+          "delta_mean": 0.2875031964108348,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5995054244995117,
+            "max": 3.5999996662139893,
+            "mean": 3.599947419166565,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.00027011394500764396,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.82611846923828,
+            "max": 31.351980209350586,
+            "mean": 30.354232177734374,
+            "p95": 31.224298095703126
+          },
+          "delta_mean": 0.05648859024047681,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.35 C, 5.35 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.354232177734374,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.35 C, min(T) = 29.83 C, max(T) = 31.35 C; reference OCV-table window is 20-25 C, deviation = 5.35 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_1_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_2",
+      "prediction": 0.8231337666511536,
+      "delta_pred": -0.1744619607925415,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.17446190118789673,
+        "proximity": 0.030583584771834885,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5990819931030273,
+        "hasMeanVoltage": 3.5998375821113586,
+        "hasMaxTemperature": 32.694374084472656,
+        "hasMinTemperature": 29.73797035217285,
+        "hasMeanTemperature": 30.79965669631958,
+        "hasMaxChargeCurrentInSeries": 1.92157781124115,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.5467175950855017,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.10734352469444275,
+            "max": 1.92157781124115,
+            "mean": 0.5467175950855017,
+            "p95": 1.3687255501747129
+          },
+          "delta_mean": 0.30612090446054935,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5990819931030273,
+            "max": 3.5999996662139893,
+            "mean": 3.5998375821113586,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.00037995100021381845,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.73797035217285,
+            "max": 32.694374084472656,
+            "mean": 30.79965669631958,
+            "p95": 32.50125846862793
+          },
+          "delta_mean": 0.5019131088256827,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.80 C, 5.80 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.79965669631958,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.80 C, min(T) = 29.74 C, max(T) = 32.69 C; reference OCV-table window is 20-25 C, deviation = 5.80 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_2_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_3",
+      "prediction": 0.854971706867218,
+      "delta_pred": -0.14262402057647705,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.14262396097183228,
+        "proximity": 0.02363032877864733,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.59914231300354,
+        "hasMeanVoltage": 3.59985093832016,
+        "hasMaxTemperature": 31.98383331298828,
+        "hasMinTemperature": 29.84256935119629,
+        "hasMeanTemperature": 30.724080200195313,
+        "hasMaxChargeCurrentInSeries": 1.91778564453125,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.5330680850148201,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.10240059345960617,
+            "max": 1.91778564453125,
+            "mean": 0.5330680850148201,
+            "p95": 1.413615149259567
+          },
+          "delta_mean": 0.29247139438986774,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.59914231300354,
+            "max": 3.5999996662139893,
+            "mean": 3.59985093832016,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0003665947914126555,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.84256935119629,
+            "max": 31.98383331298828,
+            "mean": 30.724080200195313,
+            "p95": 31.848441791534423
+          },
+          "delta_mean": 0.4263366127014159,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.72 C, 5.72 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.724080200195313,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.72 C, min(T) = 29.84 C, max(T) = 31.98 C; reference OCV-table window is 20-25 C, deviation = 5.72 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_3_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_4",
+      "prediction": 0.893149733543396,
+      "delta_pred": -0.10444599390029907,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.1044459342956543,
+        "proximity": 0.020870403242331713,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.599368095397949,
+        "hasMeanVoltage": 3.5999103689193728,
+        "hasMaxTemperature": 31.729209899902344,
+        "hasMinTemperature": 29.721235275268555,
+        "hasMeanTemperature": 30.54143274307251,
+        "hasMaxChargeCurrentInSeries": 1.888701319694519,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.49729158014059066,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.15866965055465698,
+            "max": 1.888701319694519,
+            "mean": 0.49729158014059066,
+            "p95": 1.3814132690429684
+          },
+          "delta_mean": 0.25669488951563835,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.599368095397949,
+            "max": 3.5999996662139893,
+            "mean": 3.5999103689193728,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0003071641921996715,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.721235275268555,
+            "max": 31.729209899902344,
+            "mean": 30.54143274307251,
+            "p95": 31.62106771469116
+          },
+          "delta_mean": 0.24368915557861115,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.54 C, 5.54 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.54143274307251,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.54 C, min(T) = 29.72 C, max(T) = 31.73 C; reference OCV-table window is 20-25 C, deviation = 5.54 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_4_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_5",
+      "prediction": 0.8027848601341248,
+      "delta_pred": -0.1948108673095703,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.19481080770492554,
+        "proximity": 0.027031264194028824,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.599114418029785,
+        "hasMeanVoltage": 3.5998222923278806,
+        "hasMaxTemperature": 32.01235580444336,
+        "hasMinTemperature": 29.849140167236328,
+        "hasMeanTemperature": 30.58181879043579,
+        "hasMaxChargeCurrentInSeries": 2.4542131423950195,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.6705534696299583,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.014963914640247822,
+            "max": 2.4542131423950195,
+            "mean": 0.6705534696299583,
+            "p95": 1.8199252009391782
+          },
+          "delta_mean": 0.429956779005006,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.599114418029785,
+            "max": 3.5999996662139893,
+            "mean": 3.5998222923278806,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.00039524078369179705,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.849140167236328,
+            "max": 32.01235580444336,
+            "mean": 30.58181879043579,
+            "p95": 31.842118167877196
+          },
+          "delta_mean": 0.28407520294189226,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.58 C, 5.58 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.58181879043579,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.58 C, min(T) = 29.85 C, max(T) = 32.01 C; reference OCV-table window is 20-25 C, deviation = 5.58 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_5_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_6",
+      "prediction": 0.6055120825767517,
+      "delta_pred": -0.39208364486694336,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.3920835852622986,
+        "proximity": 0.03264525308600277,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5988688468933105,
+        "hasMeanVoltage": 3.599760637283325,
+        "hasMaxTemperature": 32.495182037353516,
+        "hasMinTemperature": 29.646438598632812,
+        "hasMeanTemperature": 30.76381883621216,
+        "hasMaxChargeCurrentInSeries": 1.5261350870132446,
+        "hasMaxDischargeCurrent": 0.05181778594851494,
+        "hasMeanDischargeCurrent": 0.038856989393631615,
+        "hasMeanCurrentSigned": 0.73648646581918,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": -0.05181778594851494,
+            "max": 1.5261350870132446,
+            "mean": 0.73648646581918,
+            "p95": 1.395960623025894
+          },
+          "delta_mean": 0.49588977519422767,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5988688468933105,
+            "max": 3.5999996662139893,
+            "mean": 3.599760637283325,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0004568958282473723,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.646438598632812,
+            "max": 32.495182037353516,
+            "mean": 30.76381883621216,
+            "p95": 32.34684181213379
+          },
+          "delta_mean": 0.466075248718262,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.76 C, 5.76 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.76381883621216,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.76 C, min(T) = 29.65 C, max(T) = 32.50 C; reference OCV-table window is 20-25 C, deviation = 5.76 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_6_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_7",
+      "prediction": 0.8297891020774841,
+      "delta_pred": -0.16780662536621094,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.16780656576156616,
+        "proximity": 0.024053660758843753,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5993058681488037,
+        "hasMeanVoltage": 3.5998857641220092,
+        "hasMaxTemperature": 31.526832580566406,
+        "hasMinTemperature": 29.522207260131836,
+        "hasMeanTemperature": 30.40253894805908,
+        "hasMaxChargeCurrentInSeries": 2.429126739501953,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.6382812108844519,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.09625896066427231,
+            "max": 2.429126739501953,
+            "mean": 0.6382812108844519,
+            "p95": 1.7363831400871272
+          },
+          "delta_mean": 0.3976845202594996,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5993058681488037,
+            "max": 3.5999996662139893,
+            "mean": 3.5998857641220092,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0003317689895632192,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.522207260131836,
+            "max": 31.526832580566406,
+            "mean": 30.40253894805908,
+            "p95": 31.323477458953857
+          },
+          "delta_mean": 0.10479536056518413,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.40 C, 5.40 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.40253894805908,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.40 C, min(T) = 29.52 C, max(T) = 31.53 C; reference OCV-table window is 20-25 C, deviation = 5.40 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_7_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_8",
+      "prediction": 0.7942553758621216,
+      "delta_pred": -0.2033403515815735,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.2033402919769287,
+        "proximity": 0.02799725267112942,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.599064826965332,
+        "hasMeanVoltage": 3.599794616699219,
+        "hasMaxTemperature": 32.26470947265625,
+        "hasMinTemperature": 29.351314544677734,
+        "hasMeanTemperature": 30.48278793334961,
+        "hasMaxChargeCurrentInSeries": 2.110084056854248,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.706507772654295,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.1766241192817688,
+            "max": 2.110084056854248,
+            "mean": 0.706507772654295,
+            "p95": 1.5966839194297788
+          },
+          "delta_mean": 0.46591108202934267,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.599064826965332,
+            "max": 3.5999996662139893,
+            "mean": 3.599794616699219,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0004229164123534801,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.351314544677734,
+            "max": 32.26470947265625,
+            "mean": 30.48278793334961,
+            "p95": 31.97429504394531
+          },
+          "delta_mean": 0.1850443458557116,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.48 C, 5.48 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.48278793334961,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.48 C, min(T) = 29.35 C, max(T) = 32.26 C; reference OCV-table window is 20-25 C, deviation = 5.48 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_8_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_9",
+      "prediction": 0.8254379034042358,
+      "delta_pred": -0.17215782403945923,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.17215776443481445,
+        "proximity": 0.024716772231546322,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5992391109466553,
+        "hasMeanVoltage": 3.599836871623993,
+        "hasMaxTemperature": 31.872529983520508,
+        "hasMinTemperature": 29.683090209960938,
+        "hasMeanTemperature": 30.448544330596924,
+        "hasMaxChargeCurrentInSeries": 2.2026419639587402,
+        "hasMaxDischargeCurrent": 0.04077436402440071,
+        "hasMeanDischargeCurrent": 0.025167234183754772,
+        "hasMeanCurrentSigned": 0.6521569293295033,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": -0.04077436402440071,
+            "max": 2.2026419639587402,
+            "mean": 0.6521569293295033,
+            "p95": 1.7265493690967557
+          },
+          "delta_mean": 0.411560238704551,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5992391109466553,
+            "max": 3.5999996662139893,
+            "mean": 3.599836871623993,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0003806614875796477,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.683090209960938,
+            "max": 31.872529983520508,
+            "mean": 30.448544330596924,
+            "p95": 31.66461877822876
+          },
+          "delta_mean": 0.1508007431030265,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.45 C, 5.45 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.448544330596924,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.45 C, min(T) = 29.68 C, max(T) = 31.87 C; reference OCV-table window is 20-25 C, deviation = 5.45 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_9_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_10",
+      "prediction": 0.7063093781471252,
+      "delta_pred": -0.2912863492965698,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.29128628969192505,
+        "proximity": 0.029887937757359154,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.599217653274536,
+        "hasMeanVoltage": 3.5998255443572997,
+        "hasMaxTemperature": 32.60514831542969,
+        "hasMinTemperature": 29.798847198486328,
+        "hasMeanTemperature": 30.825702514648437,
+        "hasMaxChargeCurrentInSeries": 1.379298210144043,
+        "hasMaxDischargeCurrent": 0.11582079529762268,
+        "hasMeanDischargeCurrent": 0.07310731883626431,
+        "hasMeanCurrentSigned": 0.5794684188324026,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": -0.11582079529762268,
+            "max": 1.379298210144043,
+            "mean": 0.5794684188324026,
+            "p95": 1.2227960884571074
+          },
+          "delta_mean": 0.3388717282074503,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.599217653274536,
+            "max": 3.5999996662139893,
+            "mean": 3.5998255443572997,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.00039198875427270963,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.798847198486328,
+            "max": 32.60514831542969,
+            "mean": 30.825702514648437,
+            "p95": 32.45640754699707
+          },
+          "delta_mean": 0.5279589271545397,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.83 C, 5.83 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.825702514648437,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.83 C, min(T) = 29.80 C, max(T) = 32.61 C; reference OCV-table window is 20-25 C, deviation = 5.83 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_10_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_11",
+      "prediction": 0.6161609292030334,
+      "delta_pred": -0.3814347982406616,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.38143473863601685,
+        "proximity": 0.0307139058852676,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5990171432495117,
+        "hasMeanVoltage": 3.5997757863998414,
+        "hasMaxTemperature": 32.38233184814453,
+        "hasMinTemperature": 29.609081268310547,
+        "hasMeanTemperature": 30.582863140106202,
+        "hasMaxChargeCurrentInSeries": 2.096677541732788,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.7869707914441824,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.08894743025302887,
+            "max": 2.096677541732788,
+            "mean": 0.7869707914441824,
+            "p95": 1.5884649991989133
+          },
+          "delta_mean": 0.54637410081923,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5990171432495117,
+            "max": 3.5999996662139893,
+            "mean": 3.5997757863998414,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0004417467117310281,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.609081268310547,
+            "max": 32.38233184814453,
+            "mean": 30.582863140106202,
+            "p95": 32.164720344543454
+          },
+          "delta_mean": 0.28511955261230426,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.58 C, 5.58 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.582863140106202,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.58 C, min(T) = 29.61 C, max(T) = 32.38 C; reference OCV-table window is 20-25 C, deviation = 5.58 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_11_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_12",
+      "prediction": 0.668262243270874,
+      "delta_pred": -0.32933348417282104,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.32933342456817627,
+        "proximity": 0.028128262039716252,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5992696285247803,
+        "hasMeanVoltage": 3.5998495197296143,
+        "hasMaxTemperature": 31.912578582763672,
+        "hasMinTemperature": 29.751510620117188,
+        "hasMeanTemperature": 30.66844467163086,
+        "hasMaxChargeCurrentInSeries": 2.0599279403686523,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.7742778839264065,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.00552790705114603,
+            "max": 2.0599279403686523,
+            "mean": 0.7742778839264065,
+            "p95": 1.5661396503448484
+          },
+          "delta_mean": 0.5336811933014542,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5992696285247803,
+            "max": 3.5999996662139893,
+            "mean": 3.5998495197296143,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.00036801338195813216,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.751510620117188,
+            "max": 31.912578582763672,
+            "mean": 30.66844467163086,
+            "p95": 31.748551654815675
+          },
+          "delta_mean": 0.3707010841369609,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.67 C, 5.67 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.66844467163086,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.67 C, min(T) = 29.75 C, max(T) = 31.91 C; reference OCV-table window is 20-25 C, deviation = 5.67 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_12_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_13",
+      "prediction": 0.6704676747322083,
+      "delta_pred": -0.3271280527114868,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.32712799310684204,
+        "proximity": 0.030682480154930455,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.599001169204712,
+        "hasMeanVoltage": 3.599774441719055,
+        "hasMaxTemperature": 32.312076568603516,
+        "hasMinTemperature": 29.799938201904297,
+        "hasMeanTemperature": 30.702246685028076,
+        "hasMaxChargeCurrentInSeries": 1.8887685537338257,
+        "hasMaxDischargeCurrent": 0.2232925444841385,
+        "hasMeanDischargeCurrent": 0.1458565858192742,
+        "hasMeanCurrentSigned": 0.733703236952424,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": -0.2232925444841385,
+            "max": 1.8887685537338257,
+            "mean": 0.733703236952424,
+            "p95": 1.4410586714744567
+          },
+          "delta_mean": 0.4931065463274717,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.599001169204712,
+            "max": 3.5999996662139893,
+            "mean": 3.599774441719055,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.000443091392517303,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.799938201904297,
+            "max": 32.312076568603516,
+            "mean": 30.702246685028076,
+            "p95": 32.16820640563965
+          },
+          "delta_mean": 0.4045030975341781,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.70 C, 5.70 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.702246685028076,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.70 C, min(T) = 29.80 C, max(T) = 32.31 C; reference OCV-table window is 20-25 C, deviation = 5.70 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_13_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_14",
+      "prediction": 0.7353701591491699,
+      "delta_pred": -0.26222556829452515,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.26222550868988037,
+        "proximity": 0.029372868247670016,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5992462635040283,
+        "hasMeanVoltage": 3.5998427200317384,
+        "hasMaxTemperature": 32.37040710449219,
+        "hasMinTemperature": 29.594865798950195,
+        "hasMeanTemperature": 30.69709222793579,
+        "hasMaxChargeCurrentInSeries": 1.5720794200897217,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.6629409163445235,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.06554941833019257,
+            "max": 1.5720794200897217,
+            "mean": 0.6629409163445235,
+            "p95": 1.3936049342155457
+          },
+          "delta_mean": 0.42234422571957114,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5992462635040283,
+            "max": 3.5999996662139893,
+            "mean": 3.5998427200317384,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.00037481307983400214,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.594865798950195,
+            "max": 32.37040710449219,
+            "mean": 30.69709222793579,
+            "p95": 32.236969757080075
+          },
+          "delta_mean": 0.3993486404418931,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.70 C, 5.70 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.69709222793579,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.70 C, min(T) = 29.59 C, max(T) = 32.37 C; reference OCV-table window is 20-25 C, deviation = 5.70 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_14_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_15",
+      "prediction": 0.6582802534103394,
+      "delta_pred": -0.3393154740333557,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.33931541442871094,
+        "proximity": 0.026707426378912057,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5989861488342285,
+        "hasMeanVoltage": 3.5998176860809328,
+        "hasMaxTemperature": 31.993764877319336,
+        "hasMinTemperature": 29.724611282348633,
+        "hasMeanTemperature": 30.605083751678468,
+        "hasMaxChargeCurrentInSeries": 1.6957541704177856,
+        "hasMaxDischargeCurrent": 0.1869337409734726,
+        "hasMeanDischargeCurrent": 0.11990771016904286,
+        "hasMeanCurrentSigned": 0.7125431688129902,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": -0.1869337409734726,
+            "max": 1.6957541704177856,
+            "mean": 0.7125431688129902,
+            "p95": 1.4373527050018309
+          },
+          "delta_mean": 0.47194647818803787,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5989861488342285,
+            "max": 3.5999996662139893,
+            "mean": 3.5998176860809328,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0003998470306396662,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.724611282348633,
+            "max": 31.993764877319336,
+            "mean": 30.605083751678468,
+            "p95": 31.833862209320067
+          },
+          "delta_mean": 0.3073401641845699,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.61 C, 5.61 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.605083751678468,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.61 C, min(T) = 29.72 C, max(T) = 31.99 C; reference OCV-table window is 20-25 C, deviation = 5.61 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_15_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_16",
+      "prediction": 0.7493727207183838,
+      "delta_pred": -0.24822300672531128,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.2482229471206665,
+        "proximity": 0.02595146412400498,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.598796844482422,
+        "hasMeanVoltage": 3.5997652506828306,
+        "hasMaxTemperature": 31.908090591430664,
+        "hasMinTemperature": 29.77919578552246,
+        "hasMeanTemperature": 30.636480293273927,
+        "hasMaxChargeCurrentInSeries": 1.2709802389144897,
+        "hasMaxDischargeCurrent": 0.33739417791366577,
+        "hasMeanDischargeCurrent": 0.22799065569415689,
+        "hasMeanCurrentSigned": 0.6646881953906267,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": -0.33739417791366577,
+            "max": 1.2709802389144897,
+            "mean": 0.6646881953906267,
+            "p95": 1.2519785583019256
+          },
+          "delta_mean": 0.4240915047656744,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.598796844482422,
+            "max": 3.5999996662139893,
+            "mean": 3.5997652506828306,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0004522824287418459,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.77919578552246,
+            "max": 31.908090591430664,
+            "mean": 30.636480293273927,
+            "p95": 31.803485774993895
+          },
+          "delta_mean": 0.338736705780029,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.64 C, 5.64 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.636480293273927,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.64 C, min(T) = 29.78 C, max(T) = 31.91 C; reference OCV-table window is 20-25 C, deviation = 5.64 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_16_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_17",
+      "prediction": 0.7347378730773926,
+      "delta_pred": -0.2628578543663025,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.2628577947616577,
+        "proximity": 0.031714993654590455,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5989012718200684,
+        "hasMeanVoltage": 3.599792380332947,
+        "hasMaxTemperature": 32.90430450439453,
+        "hasMinTemperature": 29.692726135253906,
+        "hasMeanTemperature": 30.704538497924805,
+        "hasMaxChargeCurrentInSeries": 1.8362998962402344,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.6819287995994091,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.17223802208900452,
+            "max": 1.8362998962402344,
+            "mean": 0.6819287995994091,
+            "p95": 1.3320196330547331
+          },
+          "delta_mean": 0.4413321089744568,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5989012718200684,
+            "max": 3.5999996662139893,
+            "mean": 3.599792380332947,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.00042515277862564815,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.692726135253906,
+            "max": 32.90430450439453,
+            "mean": 30.704538497924805,
+            "p95": 32.64767322540283
+          },
+          "delta_mean": 0.4067949104309072,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.70 C, 5.70 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.704538497924805,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.70 C, min(T) = 29.69 C, max(T) = 32.90 C; reference OCV-table window is 20-25 C, deviation = 5.70 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_17_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_18",
+      "prediction": 0.6573597192764282,
+      "delta_pred": -0.34023600816726685,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.34023594856262207,
+        "proximity": 0.030661915090925338,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.5990285873413086,
+        "hasMeanVoltage": 3.5998245668411255,
+        "hasMaxTemperature": 32.45561981201172,
+        "hasMinTemperature": 29.615032196044922,
+        "hasMeanTemperature": 30.621547603607176,
+        "hasMaxChargeCurrentInSeries": 1.8754771947860718,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.694869814440608,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.10216881334781647,
+            "max": 1.8754771947860718,
+            "mean": 0.694869814440608,
+            "p95": 1.538501399755478
+          },
+          "delta_mean": 0.4542731238156557,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.5990285873413086,
+            "max": 3.5999996662139893,
+            "mean": 3.5998245668411255,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.0003929662704469372,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.615032196044922,
+            "max": 32.45561981201172,
+            "mean": 30.621547603607176,
+            "p95": 32.24591064453125
+          },
+          "delta_mean": 0.3238040161132787,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.62 C, 5.62 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.621547603607176,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.62 C, min(T) = 29.62 C, max(T) = 32.46 C; reference OCV-table window is 20-25 C, deviation = 5.62 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_18_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_qi477_less_20260602_153905_19",
+      "prediction": 0.8203288912773132,
+      "delta_pred": -0.17726683616638184,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.17726677656173706,
+        "proximity": 0.02788896432581799,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.2
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5999996662139893,
+        "hasMinVoltage": 3.599208354949951,
+        "hasMeanVoltage": 3.59981103181839,
+        "hasMaxTemperature": 32.351158142089844,
+        "hasMinTemperature": 29.637086868286133,
+        "hasMeanTemperature": 30.641218147277833,
+        "hasMaxChargeCurrentInSeries": 1.7229169607162476,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 0.6440828345716,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_SEI_Growth",
+          "label": "SEI Growth",
+          "evidence": "Time above charge cutoff dropped 100 -> 0 steps, reducing the high-voltage residence time that Vetter et al. (2005) identify as a primary SEI-growth driver.",
+          "change": {
+            "query": 100.0,
+            "cf": 0.0,
+            "delta": -100.0
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": 0.09166165441274643,
+            "max": 0.7996954917907715,
+            "mean": 0.24059669062495231,
+            "p95": 0.5604229658842086
+          },
+          "cf": {
+            "min": 0.1294344812631607,
+            "max": 1.7229169607162476,
+            "mean": 0.6440828345716,
+            "p95": 1.30568967461586
+          },
+          "delta_mean": 0.40348614394664767,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": 3.6000165939331055,
+            "max": 3.600374221801758,
+            "mean": 3.6002175331115724,
+            "p95": 3.6003536224365233
+          },
+          "cf": {
+            "min": 3.599208354949951,
+            "max": 3.5999996662139893,
+            "mean": 3.59981103181839,
+            "p95": 3.5999996662139893
+          },
+          "delta_mean": -0.00040650129318242634,
+          "direction": "-"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 29.940521240234375,
+            "max": 30.580251693725586,
+            "mean": 30.297743587493898,
+            "p95": 30.57035312652588
+          },
+          "cf": {
+            "min": 29.637086868286133,
+            "max": 32.351158142089844,
+            "mean": 30.641218147277833,
+            "p95": 32.17182674407959
+          },
+          "delta_mean": 0.34347455978393526,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOCTemperatureEffectEpisode",
+          "label": "Temperature Effect on V<->SOC",
+          "narrative": "The cell operated hot (mean T = 30.64 C, 5.64 C outside the 20-25 C OCV-table reference). The same true SOC reads at a upward-shifted voltage, so a voltage-only SOC estimator using the room-temperature OCV table is biased upward.",
+          "start_step": 0,
+          "end_step": 99,
+          "duration_steps": 100,
+          "magnitude": 30.641218147277833,
+          "magnitude_unit": "C",
+          "severity": "low",
+          "phenomena": [
+            "Phenomenon_SOC_TemperatureEffect"
+          ],
+          "detector_id": "soc_temperature_effect",
+          "observed_signal": "mean(T) = 30.64 C, min(T) = 29.64 C, max(T) = 32.35 C; reference OCV-table window is 20-25 C, deviation = 5.64 C (hot)",
+          "individual": "SOCTemperatureEffectEpisode_qi477_less_20260602_153905_CF_qi477_less_20260602_153905_19_0"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    }
+  ]
+}

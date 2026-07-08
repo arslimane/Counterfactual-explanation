@@ -1,0 +1,48 @@
+# Cell datasheet for the Battery SOC use case.
+# Values follow the A123-style LFP 18650 cell (part 300749-006).
+# Consumed by ontology/code/cell_datasheet.py via CellDatasheet.from_yaml().
+name: "A123 LFP 18650 (300749-006)"
+
+# --- Core electrochemistry (used by SWRL Family-B rules) -----------
+charge_cutoff_v: 3.6                # Recommended charge voltage (upper limit)
+discharge_cutoff_v: 2.0             # Min cell voltage
+nominal_v: 3.3
+nominal_capacity_ah: 1.2            # 1.1 min
+
+# Widest discharge-side temperature range — SWRL rule B compares against
+# per-CF hasMaxTemperature / hasMinTemperature aggregates.
+max_operating_temp: 55.0            # degC
+min_operating_temp: -30.0           # degC
+
+max_continuous_current: 30.0        # A (continuous discharge)
+max_peak_discharge_current: 50.0    # A (pulse ≤10s)
+max_charge_current: 4.0             # A (continuous charge)
+
+# --- Informational (not attached to the ontology) ------------------
+energy_wh: 3.63                     # @ 23 degC
+impedance_mohm: 12.6
+
+min_pulse_voltage: 1.6              # V, HPPC low-end
+hppc_pulse_voltage: 3.8             # V, HPPC high-end
+float_voltage: 3.5
+
+recommended_charge_voltage: 3.6
+recommended_charge_current: 1.5     # A
+max_pulse_charge_current: 10.0      # A (pulse ≤10s)
+terminate_charge_current_ma: 50.0
+
+charge_temp_min: 0.0                # degC (reduce current <40mA below 0 degC)
+charge_temp_max: 55.0
+storage_temp_min: -40.0
+storage_temp_max: 60.0
+
+diameter_mm: 18.3                   # ±0.2
+length_mm: 64.95                    # ±0.2
+mass_g: 39.5                        # ±1.0
+
+part_number: "300749-006"
+certifications:
+  - "UN3480 (UN38.3)"
+  - "CIQ"
+  - "UL 1642"
+  - "IEC 62133-2"

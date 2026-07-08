@@ -1,0 +1,3038 @@
+{
+  "metadata": {
+    "use_case": "battery_soh",
+    "target_kind": "SOH",
+    "direction": "greater",
+    "method": "nsga2",
+    "model": "SOH ENCODERLSTM Model (1_1)",
+    "run_id": "encoderlstm_1_1_qi0_20260605_223203",
+    "generated": "2026-06-05T22:32:05.209046",
+    "owl_file": "E:\\Counterfactual-explanation\\Data\\Ontologies\\Energetic\\battery_xai_ontology.owl"
+  },
+  "cell": {
+    "name": "A123 LFP 18650 (300749-006)",
+    "individual": "Cell_A123_LFP_18650__300749_006__encoderlstm_1_1_qi0_20260605_223203",
+    "spec_iri": "http://www.semanticweb.org/battery-xai-ontology#Spec_A123_LFP_18650__300749_006__encoderlstm_1_1_qi0_20260605_223203",
+    "nominal_v": 3.3,
+    "nominal_capacity_ah": 1.2,
+    "charge_cutoff_v": 3.65,
+    "discharge_cutoff_v": 1.95,
+    "max_operating_temp": 55.0,
+    "min_operating_temp": -30.0,
+    "max_continuous_current": 30.0,
+    "max_charge_current": 10.0,
+    "part_number": "300749-006"
+  },
+  "prediction": {
+    "original_value": 0.8761191964149475,
+    "target_kind": "SOH",
+    "direction": "greater"
+  },
+  "query_statistics": {
+    "Current": {
+      "min": -5.927648771830718e-07,
+      "max": 4.000185012817383,
+      "mean": 2.4560417341342453,
+      "std": 1.9473558246002147,
+      "p95": 4.000125408172607,
+      "p05": -5.927648771830718e-07,
+      "unit": "A"
+    },
+    "Voltage": {
+      "min": -6.5548178440622e-08,
+      "max": 3.5932860374450684,
+      "mean": 2.0785380574569885,
+      "std": 1.6499158415719746,
+      "p95": 3.4673159599304197,
+      "p05": -6.5548178440622e-08,
+      "unit": "V"
+    },
+    "Temperature": {
+      "min": 2.6677966502575146e-07,
+      "max": 55.75505828857422,
+      "mean": 30.534501046478738,
+      "std": 24.256776068578315,
+      "p95": 53.37690620422363,
+      "p05": 2.6677966502575146e-07,
+      "unit": "C"
+    }
+  },
+  "query_aggregates": {
+    "hasMaxVoltage": 3.5932860374450684,
+    "hasMinVoltage": 2.752842903137207,
+    "hasMeanVoltage": 3.3852411771312467,
+    "hasMaxTemperature": 55.75505828857422,
+    "hasMinTemperature": 48.450130462646484,
+    "hasMeanTemperature": 49.7304575627065,
+    "hasMaxChargeCurrentInSeries": 4.000185012817383,
+    "hasMaxDischargeCurrent": 5.927648771830718e-07,
+    "hasMeanDischargeCurrent": 5.927648771830718e-07,
+    "hasMeanCurrentSigned": 2.4560417341342453,
+    "hasTimeAboveChargeCutoff": 0
+  },
+  "thresholds": {
+    "validity": 0.005,
+    "proximity": 0.5,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.5
+  },
+  "operating_episodes": [
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0326 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 0,
+      "end_step": 920,
+      "duration_steps": 921,
+      "magnitude": 0.03256106376647949,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0326 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_0"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 0,
+      "end_step": 920,
+      "duration_steps": 921,
+      "magnitude": -7.159069061279297,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -7.159 C, dT/dt = -0.0078 C/step over 921 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_1"
+    }
+  ],
+  "counterfactuals": [
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_0",
+      "prediction": 0.8940615653991699,
+      "delta_pred": 0.017942368984222412,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.017942309379577637,
+        "proximity": 0.11666296674868273,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 50.63139343261719,
+        "hasMinTemperature": 45.31976318359375,
+        "hasMeanTemperature": 46.19068488287745,
+        "hasMaxChargeCurrentInSeries": 3.5300447940826416,
+        "hasMaxDischargeCurrent": 0.41943418979644775,
+        "hasMeanDischargeCurrent": 0.21800821233126852,
+        "hasMeanCurrentSigned": 1.6337600489618878,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 50.63 C (-5.12 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 50.63139343261719,
+            "delta": -5.123664855957031
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.53 A (-0.47 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5300447940826416,
+            "delta": -0.4701402187347412
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.41943418979644775,
+            "max": 3.5300447940826416,
+            "mean": 1.6337600489618878,
+            "p95": 1.7790683090686796
+          },
+          "delta_mean": -0.8222816851723576,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 50.63139343261719,
+            "mean": 31.32666480668386,
+            "p95": 48.8338436126709
+          },
+          "delta_mean": 0.7921637602051206,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 929 steps of sustained ~1.791 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 928,
+          "duration_steps": 929,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 929 sustained steps at |I| ~ 1.791 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_0_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 927 steps of sustained ~1.795 A load, temperature shifted by -42.814 C (dT/dt = -0.0462 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 926,
+          "duration_steps": 927,
+          "magnitude": -42.81366014480591,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -42.814 C, dT/dt = -0.0462 C/step over 927 steps at |I| ~ 1.795 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_0_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_1",
+      "prediction": 0.8933344483375549,
+      "delta_pred": 0.017215251922607422,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.017215192317962646,
+        "proximity": 0.11297155753106643,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 51.931068420410156,
+        "hasMinTemperature": 45.737205505371094,
+        "hasMeanTemperature": 47.10032644696396,
+        "hasMaxChargeCurrentInSeries": 3.529981851577759,
+        "hasMaxDischargeCurrent": 0.419499009847641,
+        "hasMeanDischargeCurrent": 0.2180730195509063,
+        "hasMeanCurrentSigned": 1.6337341003579398,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 51.93 C (-3.82 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 51.931068420410156,
+            "delta": -3.8239898681640625
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.53 A (-0.47 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.529981851577759,
+            "delta": -0.470203161239624
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.419499009847641,
+            "max": 3.529981851577759,
+            "mean": 1.6337341003579398,
+            "p95": 1.779020982980728
+          },
+          "delta_mean": -0.8223076337763056,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 51.931068420410156,
+            "mean": 31.88518472703298,
+            "p95": 50.09538345336914
+          },
+          "delta_mean": 1.3506836805542406,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 929 steps of sustained ~1.791 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 928,
+          "duration_steps": 929,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 929 sustained steps at |I| ~ 1.791 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_1_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 927 steps of sustained ~1.795 A load, temperature shifted by -44.206 C (dT/dt = -0.0477 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 926,
+          "duration_steps": 927,
+          "magnitude": -44.20559740066528,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.206 C, dT/dt = -0.0477 C/step over 927 steps at |I| ~ 1.795 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_1_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_2",
+      "prediction": 0.8933355808258057,
+      "delta_pred": 0.017216384410858154,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.01721632480621338,
+        "proximity": 0.11305406320547579,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 51.8929328918457,
+        "hasMinTemperature": 45.724998474121094,
+        "hasMeanTemperature": 47.07610330985501,
+        "hasMaxChargeCurrentInSeries": 3.5302865505218506,
+        "hasMaxDischargeCurrent": 0.41919249296188354,
+        "hasMeanDischargeCurrent": 0.21776318322453234,
+        "hasMeanCurrentSigned": 1.6339676716911296,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 51.89 C (-3.86 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 51.8929328918457,
+            "delta": -3.8621253967285156
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.53 A (-0.47 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5302865505218506,
+            "delta": -0.4698984622955322
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.41919249296188354,
+            "max": 3.5302865505218506,
+            "mean": 1.6339676716911296,
+            "p95": 1.7792732298374174
+          },
+          "delta_mean": -0.8220740624431158,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 51.8929328918457,
+            "mean": 31.870311720848083,
+            "p95": 50.06056537628174
+          },
+          "delta_mean": 1.3358106743693448,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 929 steps of sustained ~1.792 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 928,
+          "duration_steps": 929,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 929 sustained steps at |I| ~ 1.792 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_2_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 927 steps of sustained ~1.795 A load, temperature shifted by -44.167 C (dT/dt = -0.0477 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 926,
+          "duration_steps": 927,
+          "magnitude": -44.1674542427063,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.167 C, dT/dt = -0.0477 C/step over 927 steps at |I| ~ 1.795 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_2_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_3",
+      "prediction": 0.8933361768722534,
+      "delta_pred": 0.017216980457305908,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.017216920852661133,
+        "proximity": 0.1130491300670214,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 51.905853271484375,
+        "hasMinTemperature": 45.72288513183594,
+        "hasMeanTemperature": 47.07696544800467,
+        "hasMaxChargeCurrentInSeries": 3.5302796363830566,
+        "hasMaxDischargeCurrent": 0.41920122504234314,
+        "hasMeanDischargeCurrent": 0.21777135444184145,
+        "hasMeanCurrentSigned": 1.6339577022728822,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 51.91 C (-3.85 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 51.905853271484375,
+            "delta": -3.8492050170898438
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.53 A (-0.47 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5302796363830566,
+            "delta": -0.46990537643432617
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.41920122504234314,
+            "max": 3.5302796363830566,
+            "mean": 1.6339577022728822,
+            "p95": 1.7792609512805937
+          },
+          "delta_mean": -0.8220840318613631,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 51.905853271484375,
+            "mean": 31.870841073671976,
+            "p95": 50.06618480682373
+          },
+          "delta_mean": 1.3363400271932377,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 929 steps of sustained ~1.792 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 928,
+          "duration_steps": 929,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 929 sustained steps at |I| ~ 1.792 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_3_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 927 steps of sustained ~1.795 A load, temperature shifted by -44.181 C (dT/dt = -0.0477 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 926,
+          "duration_steps": 927,
+          "magnitude": -44.18052339553833,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.181 C, dT/dt = -0.0477 C/step over 927 steps at |I| ~ 1.795 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_3_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_4",
+      "prediction": 0.8933414816856384,
+      "delta_pred": 0.017222285270690918,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.017222225666046143,
+        "proximity": 0.11303129542093773,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 51.97660827636719,
+        "hasMinTemperature": 45.69072341918945,
+        "hasMeanTemperature": 47.078201766122824,
+        "hasMaxChargeCurrentInSeries": 3.529888868331909,
+        "hasMaxDischargeCurrent": 0.41959360241889954,
+        "hasMeanDischargeCurrent": 0.2181670210427708,
+        "hasMeanCurrentSigned": 1.633619389311721,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 51.98 C (-3.78 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 51.97660827636719,
+            "delta": -3.7784500122070312
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.53 A (-0.47 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.529888868331909,
+            "delta": -0.47029614448547363
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.41959360241889954,
+            "max": 3.529888868331909,
+            "mean": 1.633619389311721,
+            "p95": 1.7789456427097319
+          },
+          "delta_mean": -0.8224223448225243,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 51.97660827636719,
+            "mean": 31.87160017299652,
+            "p95": 50.12489681243896
+          },
+          "delta_mean": 1.3370991265177814,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 929 steps of sustained ~1.791 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 928,
+          "duration_steps": 929,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 929 sustained steps at |I| ~ 1.791 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_4_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 927 steps of sustained ~1.795 A load, temperature shifted by -44.251 C (dT/dt = -0.0478 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 926,
+          "duration_steps": 927,
+          "magnitude": -44.251266956329346,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.251 C, dT/dt = -0.0478 C/step over 927 steps at |I| ~ 1.795 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_4_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_5",
+      "prediction": 0.8933316469192505,
+      "delta_pred": 0.01721245050430298,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.017212390899658203,
+        "proximity": 0.11311370157958577,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 51.91918182373047,
+        "hasMinTemperature": 45.68421936035156,
+        "hasMeanTemperature": 47.05512807889559,
+        "hasMaxChargeCurrentInSeries": 3.5299291610717773,
+        "hasMaxDischargeCurrent": 0.4195515513420105,
+        "hasMeanDischargeCurrent": 0.21812595737477145,
+        "hasMeanCurrentSigned": 1.6336573146966595,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 51.92 C (-3.84 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 51.91918182373047,
+            "delta": -3.83587646484375
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.53 A (-0.47 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5299291610717773,
+            "delta": -0.47025585174560547
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.4195515513420105,
+            "max": 3.5299291610717773,
+            "mean": 1.6336573146966595,
+            "p95": 1.7789858520030974
+          },
+          "delta_mean": -0.8223844194375858,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 51.91918182373047,
+            "mean": 31.857432929039,
+            "p95": 50.07897529602051
+          },
+          "delta_mean": 1.3229318825602618,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 929 steps of sustained ~1.791 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 928,
+          "duration_steps": 929,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 929 sustained steps at |I| ~ 1.791 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_5_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 927 steps of sustained ~1.795 A load, temperature shifted by -44.194 C (dT/dt = -0.0477 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 926,
+          "duration_steps": 927,
+          "magnitude": -44.19381761550903,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.194 C, dT/dt = -0.0477 C/step over 927 steps at |I| ~ 1.795 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_5_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_6",
+      "prediction": 0.8967667818069458,
+      "delta_pred": 0.02064758539199829,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.020647525787353516,
+        "proximity": 0.11345597182413518,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 51.86066436767578,
+        "hasMinTemperature": 45.6456184387207,
+        "hasMeanTemperature": 46.76574922410466,
+        "hasMaxChargeCurrentInSeries": 3.5682449340820312,
+        "hasMaxDischargeCurrent": 0.3979020118713379,
+        "hasMeanDischargeCurrent": 0.21134227886795998,
+        "hasMeanCurrentSigned": 1.7273414835001653,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 51.86 C (-3.89 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 51.86066436767578,
+            "delta": -3.8943939208984375
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.57 A (-0.43 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5682449340820312,
+            "delta": -0.43194007873535156
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.3979020118713379,
+            "max": 3.5682449340820312,
+            "mean": 1.7273414835001653,
+            "p95": 2.0544949293136594
+          },
+          "delta_mean": -0.7287002506340801,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 51.86066436767578,
+            "mean": 31.679754312197367,
+            "p95": 49.99806079864502
+          },
+          "delta_mean": 1.1452532657186296,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 931 steps of sustained ~1.989 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 931 sustained steps at |I| ~ 1.989 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_6_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 930 steps of sustained ~1.991 A load, temperature shifted by -43.981 C (dT/dt = -0.0473 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 929,
+          "duration_steps": 930,
+          "magnitude": -43.98101472854614,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -43.981 C, dT/dt = -0.0473 C/step over 930 steps at |I| ~ 1.991 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_6_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_7",
+      "prediction": 0.8960906267166138,
+      "delta_pred": 0.01997143030166626,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.019971370697021484,
+        "proximity": 0.1111981653394002,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.497474670410156,
+        "hasMinTemperature": 45.95784378051758,
+        "hasMeanTemperature": 47.402457987964475,
+        "hasMaxChargeCurrentInSeries": 3.568185567855835,
+        "hasMaxDischargeCurrent": 0.39795979857444763,
+        "hasMeanDischargeCurrent": 0.21140168498580655,
+        "hasMeanCurrentSigned": 1.7273190655130892,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.50 C (-3.26 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.497474670410156,
+            "delta": -3.2575836181640625
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.57 A (-0.43 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.568185567855835,
+            "delta": -0.43199944496154785
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.39795979857444763,
+            "max": 3.568185567855835,
+            "mean": 1.7273190655130892,
+            "p95": 2.0544546365737912
+          },
+          "delta_mean": -0.7287226686211561,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.497474670410156,
+            "mean": 32.070693493207294,
+            "p95": 50.695279121398926
+          },
+          "delta_mean": 1.5361924467285561,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 931 steps of sustained ~1.989 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 931 sustained steps at |I| ~ 1.989 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_7_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 930 steps of sustained ~1.991 A load, temperature shifted by -44.775 C (dT/dt = -0.0482 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 929,
+          "duration_steps": 930,
+          "magnitude": -44.77496385574341,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.775 C, dT/dt = -0.0482 C/step over 930 steps at |I| ~ 1.991 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_7_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_8",
+      "prediction": 0.8960904479026794,
+      "delta_pred": 0.019971251487731934,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.019971191883087158,
+        "proximity": 0.11125615459517961,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.47287368774414,
+        "hasMinTemperature": 45.94628143310547,
+        "hasMeanTemperature": 47.38375236519514,
+        "hasMaxChargeCurrentInSeries": 3.568469285964966,
+        "hasMaxDischargeCurrent": 0.3976760506629944,
+        "hasMeanDischargeCurrent": 0.21111281914636493,
+        "hasMeanCurrentSigned": 1.727513275151141,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.47 C (-3.28 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.47287368774414,
+            "delta": -3.282184600830078
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.57 A (-0.43 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.568469285964966,
+            "delta": -0.431715726852417
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.3976760506629944,
+            "max": 3.568469285964966,
+            "mean": 1.727513275151141,
+            "p95": 2.0546577692031858
+          },
+          "delta_mean": -0.7285284589831043,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.47287368774414,
+            "mean": 32.059208240826926,
+            "p95": 50.671604537963866
+          },
+          "delta_mean": 1.5247071943481885,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 931 steps of sustained ~1.989 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 931 sustained steps at |I| ~ 1.989 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_8_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 930 steps of sustained ~1.991 A load, temperature shifted by -44.750 C (dT/dt = -0.0482 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 929,
+          "duration_steps": 930,
+          "magnitude": -44.75036668777466,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.750 C, dT/dt = -0.0482 C/step over 930 steps at |I| ~ 1.991 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_8_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_9",
+      "prediction": 0.8960906267166138,
+      "delta_pred": 0.01997143030166626,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.019971370697021484,
+        "proximity": 0.11125297719908579,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.48016357421875,
+        "hasMinTemperature": 45.94601058959961,
+        "hasMeanTemperature": 47.38430300287004,
+        "hasMaxChargeCurrentInSeries": 3.5684621334075928,
+        "hasMaxDischargeCurrent": 0.3976830542087555,
+        "hasMeanDischargeCurrent": 0.21112026274204254,
+        "hasMeanCurrentSigned": 1.7275048897136003,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.48 C (-3.27 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.48016357421875,
+            "delta": -3.2748947143554688
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.57 A (-0.43 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5684621334075928,
+            "delta": -0.43172287940979004
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.3976830542087555,
+            "max": 3.5684621334075928,
+            "mean": 1.7275048897136003,
+            "p95": 2.054649174213409
+          },
+          "delta_mean": -0.728536844420645,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.48016357421875,
+            "mean": 32.05954633235931,
+            "p95": 50.675357818603516
+          },
+          "delta_mean": 1.525045285880573,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 931 steps of sustained ~1.989 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 931 sustained steps at |I| ~ 1.989 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_9_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 930 steps of sustained ~1.991 A load, temperature shifted by -44.758 C (dT/dt = -0.0482 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 929,
+          "duration_steps": 930,
+          "magnitude": -44.75770616531372,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.758 C, dT/dt = -0.0482 C/step over 930 steps at |I| ~ 1.991 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_9_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_10",
+      "prediction": 0.8960928320884705,
+      "delta_pred": 0.01997363567352295,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.019973576068878174,
+        "proximity": 0.11124407764671562,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.526161193847656,
+        "hasMinTemperature": 45.91912078857422,
+        "hasMeanTemperature": 47.3840691963055,
+        "hasMaxChargeCurrentInSeries": 3.568101406097412,
+        "hasMaxDischargeCurrent": 0.3980456292629242,
+        "hasMeanDischargeCurrent": 0.21148897210756937,
+        "hasMeanCurrentSigned": 1.727224981891612,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.53 C (-3.23 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.526161193847656,
+            "delta": -3.2288970947265625
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.57 A (-0.43 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.568101406097412,
+            "delta": -0.4320836067199707
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.3980456292629242,
+            "max": 3.568101406097412,
+            "mean": 1.727224981891612,
+            "p95": 2.0543985128402706
+          },
+          "delta_mean": -0.7288167522426332,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.526161193847656,
+            "mean": 32.05940277512868,
+            "p95": 50.7212007522583
+          },
+          "delta_mean": 1.5249017286499438,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 931 steps of sustained ~1.989 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 931 sustained steps at |I| ~ 1.989 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_10_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 930 steps of sustained ~1.991 A load, temperature shifted by -44.804 C (dT/dt = -0.0482 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 929,
+          "duration_steps": 930,
+          "magnitude": -44.80369234085083,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.804 C, dT/dt = -0.0482 C/step over 930 steps at |I| ~ 1.991 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_10_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_11",
+      "prediction": 0.8960889577865601,
+      "delta_pred": 0.01996976137161255,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.019969701766967773,
+        "proximity": 0.11130056705780644,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.48904037475586,
+        "hasMinTemperature": 45.914710998535156,
+        "hasMeanTemperature": 47.36661066889892,
+        "hasMaxChargeCurrentInSeries": 3.5681381225585938,
+        "hasMaxDischargeCurrent": 0.3980070948600769,
+        "hasMeanDischargeCurrent": 0.21145043630773822,
+        "hasMeanCurrentSigned": 1.7272568873157725,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.49 C (-3.27 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.48904037475586,
+            "delta": -3.2660179138183594
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.57 A (-0.43 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5681381225585938,
+            "delta": -0.43204689025878906
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.3980070948600769,
+            "max": 3.5681381225585938,
+            "mean": 1.7272568873157725,
+            "p95": 2.054426729679107
+          },
+          "delta_mean": -0.7287848468184728,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.48904037475586,
+            "mean": 32.04868323930105,
+            "p95": 50.684783935546875
+          },
+          "delta_mean": 1.514182192822311,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 931 steps of sustained ~1.989 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 931 sustained steps at |I| ~ 1.989 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_11_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 930 steps of sustained ~1.991 A load, temperature shifted by -44.767 C (dT/dt = -0.0482 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 929,
+          "duration_steps": 930,
+          "magnitude": -44.7665638923645,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.767 C, dT/dt = -0.0482 C/step over 930 steps at |I| ~ 1.991 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_11_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_12",
+      "prediction": 0.8986652493476868,
+      "delta_pred": 0.022546052932739258,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.022545993328094482,
+        "proximity": 0.11150291814192906,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.393096923828125,
+        "hasMinTemperature": 45.884464263916016,
+        "hasMeanTemperature": 47.15000203119168,
+        "hasMaxChargeCurrentInSeries": 3.5984249114990234,
+        "hasMaxDischargeCurrent": 0.37516823410987854,
+        "hasMeanDischargeCurrent": 0.18938644320393602,
+        "hasMeanCurrentSigned": 1.797391258977043,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.39 C (-3.36 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.393096923828125,
+            "delta": -3.3619613647460938
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.60 A (-0.40 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5984249114990234,
+            "delta": -0.4017601013183594
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.37516823410987854,
+            "max": 3.5984249114990234,
+            "mean": 1.797391258977043,
+            "p95": 2.28033812046051
+          },
+          "delta_mean": -0.6586504751572022,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.393096923828125,
+            "mean": 31.9156855357488,
+            "p95": 50.660861015319824
+          },
+          "delta_mean": 1.381184489270062,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 933 steps of sustained ~2.139 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 932,
+          "duration_steps": 933,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 933 sustained steps at |I| ~ 2.139 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_12_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 931 steps of sustained ~2.143 A load, temperature shifted by -44.597 C (dT/dt = -0.0480 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": -44.59672975540161,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.597 C, dT/dt = -0.0480 C/step over 931 steps at |I| ~ 2.143 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_12_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_13",
+      "prediction": 0.8980568647384644,
+      "delta_pred": 0.021937668323516846,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.02193760871887207,
+        "proximity": 0.10994875917246784,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.86097717285156,
+        "hasMinTemperature": 46.13723373413086,
+        "hasMeanTemperature": 47.63443899413532,
+        "hasMaxChargeCurrentInSeries": 3.5983705520629883,
+        "hasMaxDischargeCurrent": 0.3752225339412689,
+        "hasMeanDischargeCurrent": 0.189441678331544,
+        "hasMeanCurrentSigned": 1.7973710525653634,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.86 C (-2.89 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.86097717285156,
+            "delta": -2.8940811157226562
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.60 A (-0.40 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5983705520629883,
+            "delta": -0.40181446075439453
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.3752225339412689,
+            "max": 3.5983705520629883,
+            "mean": 1.7973710525653634,
+            "p95": 2.2803047537803645
+          },
+          "delta_mean": -0.6586706815688819,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.86097717285156,
+            "mean": 32.213129830996195,
+            "p95": 51.12332992553711
+          },
+          "delta_mean": 1.678628784517457,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 933 steps of sustained ~2.139 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 932,
+          "duration_steps": 933,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 933 sustained steps at |I| ~ 2.139 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_13_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 931 steps of sustained ~2.143 A load, temperature shifted by -45.140 C (dT/dt = -0.0485 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": -45.13959550857544,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -45.140 C, dT/dt = -0.0485 C/step over 931 steps at |I| ~ 2.143 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_13_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_14",
+      "prediction": 0.8980672955513,
+      "delta_pred": 0.02194809913635254,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.021948039531707764,
+        "proximity": 0.10998983074882153,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.847991943359375,
+        "hasMinTemperature": 46.127315521240234,
+        "hasMeanTemperature": 47.619727098462896,
+        "hasMaxChargeCurrentInSeries": 3.598628044128418,
+        "hasMaxDischargeCurrent": 0.37496504187583923,
+        "hasMeanDischargeCurrent": 0.18917776808763545,
+        "hasMeanCurrentSigned": 1.7975306574984764,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.85 C (-2.91 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.847991943359375,
+            "delta": -2.9070663452148438
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.60 A (-0.40 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.598628044128418,
+            "delta": -0.40155696868896484
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.37496504187583923,
+            "max": 3.598628044128418,
+            "mean": 1.7975306574984764,
+            "p95": 2.2804712533950804
+          },
+          "delta_mean": -0.6585110766357689,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.847991943359375,
+            "mean": 32.204096727053326,
+            "p95": 51.108760070800784
+          },
+          "delta_mean": 1.669595680574588,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 933 steps of sustained ~2.139 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 932,
+          "duration_steps": 933,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 933 sustained steps at |I| ~ 2.139 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_14_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 931 steps of sustained ~2.143 A load, temperature shifted by -45.127 C (dT/dt = -0.0485 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": -45.12664079666138,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -45.127 C, dT/dt = -0.0485 C/step over 931 steps at |I| ~ 2.143 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_14_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_15",
+      "prediction": 0.8980662226676941,
+      "delta_pred": 0.021947026252746582,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.021946966648101807,
+        "proximity": 0.1099845066555905,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.88132095336914,
+        "hasMinTemperature": 46.1057014465332,
+        "hasMeanTemperature": 47.618908963943795,
+        "hasMaxChargeCurrentInSeries": 3.5982916355133057,
+        "hasMaxDischargeCurrent": 0.37530311942100525,
+        "hasMeanDischargeCurrent": 0.18952294945095977,
+        "hasMeanCurrentSigned": 1.7972916419298077,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.88 C (-2.87 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.88132095336914,
+            "delta": -2.873737335205078
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.60 A (-0.40 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5982916355133057,
+            "delta": -0.40189337730407715
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.37530311942100525,
+            "max": 3.5982916355133057,
+            "mean": 1.7972916419298077,
+            "p95": 2.280254054069519
+          },
+          "delta_mean": -0.6587500922044376,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.88132095336914,
+            "mean": 32.2035943924586,
+            "p95": 51.14217739105224
+          },
+          "delta_mean": 1.66909334597986,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 933 steps of sustained ~2.139 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 932,
+          "duration_steps": 933,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 933 sustained steps at |I| ~ 2.139 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_15_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 931 steps of sustained ~2.143 A load, temperature shifted by -45.160 C (dT/dt = -0.0486 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": -45.15996217727661,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -45.160 C, dT/dt = -0.0486 C/step over 931 steps at |I| ~ 2.143 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_15_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_16",
+      "prediction": 0.8980705142021179,
+      "delta_pred": 0.02195131778717041,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.021951258182525635,
+        "proximity": 0.11002609002728815,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.854515075683594,
+        "hasMinTemperature": 46.10193634033203,
+        "hasMeanTemperature": 47.60500901063801,
+        "hasMaxChargeCurrentInSeries": 3.5983266830444336,
+        "hasMaxDischargeCurrent": 0.37526631355285645,
+        "hasMeanDischargeCurrent": 0.18948698205252487,
+        "hasMeanCurrentSigned": 1.7973189120901127,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.85 C (-2.90 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.854515075683594,
+            "delta": -2.900543212890625
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.60 A (-0.40 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.5983266830444336,
+            "delta": -0.4018583297729492
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.37526631355285645,
+            "max": 3.5983266830444336,
+            "mean": 1.7973189120901127,
+            "p95": 2.280280196666717
+          },
+          "delta_mean": -0.6587228220441326,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.854515075683594,
+            "mean": 32.195059821128844,
+            "p95": 51.11540546417236
+          },
+          "delta_mean": 1.6605587746501058,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 933 steps of sustained ~2.139 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 932,
+          "duration_steps": 933,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 933 sustained steps at |I| ~ 2.139 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_16_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 931 steps of sustained ~2.143 A load, temperature shifted by -45.133 C (dT/dt = -0.0485 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 930,
+          "duration_steps": 931,
+          "magnitude": -45.133156299591064,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -45.133 C, dT/dt = -0.0485 C/step over 931 steps at |I| ~ 2.143 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_16_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_17",
+      "prediction": 0.8998754024505615,
+      "delta_pred": 0.023756206035614014,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.02375614643096924,
+        "proximity": 0.11015286599895102,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 52.71404266357422,
+        "hasMinTemperature": 46.06808853149414,
+        "hasMeanTemperature": 47.43428196529094,
+        "hasMaxChargeCurrentInSeries": 3.623800039291382,
+        "hasMaxDischargeCurrent": 0.35424208641052246,
+        "hasMeanDischargeCurrent": 0.17719537737395832,
+        "hasMeanCurrentSigned": 1.852070475883161,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 52.71 C (-3.04 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 52.71404266357422,
+            "delta": -3.041015625
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.62 A (-0.38 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.623800039291382,
+            "delta": -0.376384973526001
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.35424208641052246,
+            "max": 3.623800039291382,
+            "mean": 1.852070475883161,
+            "p95": 2.4570527911186213
+          },
+          "delta_mean": -0.6039712582510843,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 52.71404266357422,
+            "mean": 32.090233415285745,
+            "p95": 51.105003356933594
+          },
+          "delta_mean": 1.555732368807007,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 935 steps of sustained ~2.257 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 934,
+          "duration_steps": 935,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 935 sustained steps at |I| ~ 2.257 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_17_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 932 steps of sustained ~2.264 A load, temperature shifted by -44.994 C (dT/dt = -0.0483 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 931,
+          "duration_steps": 932,
+          "magnitude": -44.993752002716064,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -44.994 C, dT/dt = -0.0483 C/step over 932 steps at |I| ~ 2.264 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_17_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_18",
+      "prediction": 0.899631142616272,
+      "delta_pred": 0.023511946201324463,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.023511886596679688,
+        "proximity": 0.10901003410413199,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 53.12091827392578,
+        "hasMinTemperature": 46.298580169677734,
+        "hasMeanTemperature": 47.821158517843735,
+        "hasMaxChargeCurrentInSeries": 3.623749256134033,
+        "hasMaxDischargeCurrent": 0.3542911410331726,
+        "hasMeanDischargeCurrent": 0.17724730421597248,
+        "hasMeanCurrentSigned": 1.8520522103859889,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 53.12 C (-2.63 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 53.12091827392578,
+            "delta": -2.6341400146484375
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.62 A (-0.38 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.623749256134033,
+            "delta": -0.3764357566833496
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.3542911410331726,
+            "max": 3.623749256134033,
+            "mean": 1.8520522103859889,
+            "p95": 2.457022905349731
+          },
+          "delta_mean": -0.6039895237482564,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 53.12091827392578,
+            "mean": 32.32777561855316,
+            "p95": 51.398535537719724
+          },
+          "delta_mean": 1.7932745720744236,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 935 steps of sustained ~2.257 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 934,
+          "duration_steps": 935,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 935 sustained steps at |I| ~ 2.257 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_18_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 932 steps of sustained ~2.264 A load, temperature shifted by -45.400 C (dT/dt = -0.0488 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 931,
+          "duration_steps": 932,
+          "magnitude": -45.40008592605591,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -45.400 C, dT/dt = -0.0488 C/step over 932 steps at |I| ~ 2.264 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_18_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223203_19",
+      "prediction": 0.8996290564537048,
+      "delta_pred": 0.023509860038757324,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.02350980043411255,
+        "proximity": 0.10904202842139886,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.5932860374450684,
+        "hasMinVoltage": 2.752842903137207,
+        "hasMeanVoltage": 3.3852411771312467,
+        "hasMaxTemperature": 53.11061477661133,
+        "hasMinTemperature": 46.289791107177734,
+        "hasMeanTemperature": 47.80888910117548,
+        "hasMaxChargeCurrentInSeries": 3.623992681503296,
+        "hasMaxDischargeCurrent": 0.354049414396286,
+        "hasMeanDischargeCurrent": 0.17699889122398899,
+        "hasMeanCurrentSigned": 1.8521923640685467,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Peak temperature lowered 55.76 C -> 53.11 C (-2.64 C). A lower peak temperature slows the Arrhenius-driven SEI growth / thermal aging (Waldmann 2014; Wang 2022, ACS Omega) \u2014 a direct SOH-recovery lever.",
+          "change": {
+            "query": 55.75505828857422,
+            "cf": 53.11061477661133,
+            "delta": -2.6444435119628906
+          }
+        },
+        {
+          "individual": "Phenomenon_LithiumPlating",
+          "label": "Lithium Plating",
+          "evidence": "Peak charge current lowered 4.00 A -> 3.62 A (-0.38 A). A gentler charge rate reduces anode polarization / lithium-plating stress (Yang et al., PNAS 2018) \u2014 an SOH-recovery lever.",
+          "change": {
+            "query": 4.000185012817383,
+            "cf": 3.623992681503296,
+            "delta": -0.3761923313140869
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": -0.354049414396286,
+            "max": 3.623992681503296,
+            "mean": 1.8521923640685467,
+            "p95": 2.457173669338226
+          },
+          "delta_mean": -0.6038493700656986,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.3221741318702698,
+            "max": 3.5932860374450684,
+            "mean": 2.2028972976605097,
+            "p95": 3.4673159599304197
+          },
+          "delta_mean": 0.12435924020352118,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 7.682860851287842,
+            "max": 53.11061477661133,
+            "mean": 32.32024219671885,
+            "p95": 51.3871768951416
+          },
+          "delta_mean": 1.7857411502401135,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 935 steps of sustained ~2.257 A: |dV/dt| peaks at 3.2711 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 934,
+          "duration_steps": 935,
+          "magnitude": 3.2711119055747986,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 3.2711 V/step, mean = 0.0044 V/step over 935 sustained steps at |I| ~ 2.257 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_19_0"
+        },
+        {
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 932 steps of sustained ~2.264 A load, temperature shifted by -45.390 C (dT/dt = -0.0488 C/step). Elevated heating under the same current flags grown internal dissipation.",
+          "start_step": 0,
+          "end_step": 931,
+          "duration_steps": 932,
+          "magnitude": -45.38980150222778,
+          "magnitude_unit": "C",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_TemperatureRiseUnderLoad"
+          ],
+          "detector_id": "soh_temp_rise",
+          "observed_signal": "dT = -45.390 C, dT/dt = -0.0488 C/step over 932 steps at |I| ~ 2.264 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223203_CF_encoderlstm_1_1_qi0_20260605_223203_19_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    }
+  ]
+}

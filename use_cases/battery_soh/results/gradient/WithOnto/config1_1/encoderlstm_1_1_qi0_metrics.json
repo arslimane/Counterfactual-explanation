@@ -1,0 +1,533 @@
+{
+  "query_id": "encoderlstm_1_1_qi0",
+  "method": "gradient",
+  "target_kind": "SOH",
+  "datasheet_name": "A123 LFP 18650 (300749-006)",
+  "original_pred": 0.8761191964149475,
+  "thresholds": {
+    "validity": 0.005,
+    "proximity": 0.5,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.5
+  },
+  "total_seconds": 2.447208800120279,
+  "n_iter_run": 1,
+  "converged": false,
+  "final_realistic_count": 20,
+  "topup_stopped_reason": "reached_target",
+  "iterations": [
+    {
+      "iteration": 1,
+      "generator_seconds": 0.7081871000118554,
+      "n_generated": 20,
+      "n_valid": 20,
+      "n_realistic": 20,
+      "converged": false,
+      "validation": {
+        "n_candidates": 20,
+        "n_realistic": 20,
+        "n_unrealistic": 0,
+        "injection_seconds": 0.21489530010148883,
+        "reasoner_seconds": 1.5031950999982655,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 0,
+          "ViolatesPhysicalLaw": 0
+        },
+        "violations_by_rule": {},
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000070",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000071",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000072",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000073",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              },
+              {
+                "relation": "Relation_DODAging",
+                "relation_label": "Relation_DODAging",
+                "cause": "Feature_VoltageWindow",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_CapacityFade"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000074",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000075",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              },
+              {
+                "relation": "Relation_DODAging",
+                "relation_label": "Relation_DODAging",
+                "cause": "Feature_VoltageWindow",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_CapacityFade"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000076",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000077",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000078",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000079",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              },
+              {
+                "relation": "Relation_DODAging",
+                "relation_label": "Relation_DODAging",
+                "cause": "Feature_VoltageWindow",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_CapacityFade"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000080",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              },
+              {
+                "relation": "Relation_DODAging",
+                "relation_label": "Relation_DODAging",
+                "cause": "Feature_VoltageWindow",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_CapacityFade"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000081",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              },
+              {
+                "relation": "Relation_DODAging",
+                "relation_label": "Relation_DODAging",
+                "cause": "Feature_VoltageWindow",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_CapacityFade"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000082",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              },
+              {
+                "relation": "Relation_DODAging",
+                "relation_label": "Relation_DODAging",
+                "cause": "Feature_VoltageWindow",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_CapacityFade"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000083",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000084",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000085",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000086",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              },
+              {
+                "relation": "Relation_DODAging",
+                "relation_label": "Relation_DODAging",
+                "cause": "Feature_VoltageWindow",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_CapacityFade"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000087",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              },
+              {
+                "relation": "Relation_DODAging",
+                "relation_label": "Relation_DODAging",
+                "cause": "Feature_VoltageWindow",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_CapacityFade"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000088",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000089",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_LowTempPlating",
+                "relation_label": "Relation_LowTempPlating",
+                "cause": "Feature_MinTemperature",
+                "effect": "Quantity_StateOfHealth",
+                "phenomena": [
+                  "Phenomenon_LithiumPlating",
+                  "Phenomenon_LowTempDegradation"
+                ],
+                "models": [],
+                "laws": []
+              }
+            ]
+          }
+        ]
+      },
+      "applied_hints": null
+    }
+  ]
+}

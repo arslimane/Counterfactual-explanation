@@ -1,0 +1,2697 @@
+{
+  "metadata": {
+    "use_case": "battery_soh",
+    "target_kind": "SOH",
+    "direction": "greater",
+    "method": "gradient",
+    "model": "SOH ENCODERLSTM Model (25_25)",
+    "run_id": "encoderlstm_25_25_qi0_20260605_081046",
+    "generated": "2026-06-05T08:10:48.626481",
+    "owl_file": "E:\\Counterfactual-explanation\\Data\\Ontologies\\Energetic\\battery_xai_ontology.owl"
+  },
+  "cell": {
+    "name": "A123 LFP 18650 (300749-006)",
+    "individual": "Cell_A123_LFP_18650__300749_006__encoderlstm_25_25_qi0_20260605_081046",
+    "spec_iri": "http://www.semanticweb.org/battery-xai-ontology#Spec_A123_LFP_18650__300749_006__encoderlstm_25_25_qi0_20260605_081046",
+    "nominal_v": 3.3,
+    "nominal_capacity_ah": 1.2,
+    "charge_cutoff_v": 3.65,
+    "discharge_cutoff_v": 1.95,
+    "max_operating_temp": 55.0,
+    "min_operating_temp": -30.0,
+    "max_continuous_current": 30.0,
+    "max_charge_current": 10.0,
+    "part_number": "300749-006"
+  },
+  "prediction": {
+    "original_value": 0.6999163031578064,
+    "target_kind": "SOH",
+    "direction": "greater"
+  },
+  "query_statistics": {
+    "Current": {
+      "min": -5.927648771830718e-07,
+      "max": 4.000477313995361,
+      "mean": 1.7958423402672656,
+      "std": 1.8730865445249223,
+      "p95": 4.0002970695495605,
+      "p05": -5.927648771830718e-07,
+      "unit": "A"
+    },
+    "Voltage": {
+      "min": -6.5548178440622e-08,
+      "max": 3.599524974822998,
+      "mean": 1.7690108674110903,
+      "std": 1.6881488515191212,
+      "p95": 3.4687550544738768,
+      "p05": -6.5548178440622e-08,
+      "unit": "V"
+    },
+    "Temperature": {
+      "min": 2.6677966502575146e-07,
+      "max": 53.59067916870117,
+      "mean": 25.649823710070198,
+      "std": 24.476009318226062,
+      "p95": 51.19972095489502,
+      "p05": 2.6677966502575146e-07,
+      "unit": "C"
+    }
+  },
+  "query_aggregates": {
+    "hasMaxVoltage": 3.599524974822998,
+    "hasMinVoltage": -6.5548178440622e-08,
+    "hasMeanVoltage": 1.7690108674110903,
+    "hasMaxTemperature": 53.59067916870117,
+    "hasMinTemperature": 2.6677966502575146e-07,
+    "hasMeanTemperature": 25.649823710070198,
+    "hasMaxChargeCurrentInSeries": 4.000477313995361,
+    "hasMaxDischargeCurrent": 5.927648771830718e-07,
+    "hasMeanDischargeCurrent": 5.927648771830718e-07,
+    "hasMeanCurrentSigned": 1.7958423402672656,
+    "hasTimeAboveChargeCutoff": 0
+  },
+  "thresholds": {
+    "validity": 0.03,
+    "proximity": 0.1,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.5
+  },
+  "operating_episodes": [
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 684 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0291 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 0,
+      "end_step": 683,
+      "duration_steps": 684,
+      "magnitude": 0.02914714813232422,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0291 V/step, mean = 0.0011 V/step over 684 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_0"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 702 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0486 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 1500,
+      "end_step": 2201,
+      "duration_steps": 702,
+      "magnitude": 0.04860711097717285,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0486 V/step, mean = 0.0013 V/step over 702 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_1"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 701 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0522 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 3000,
+      "end_step": 3700,
+      "duration_steps": 701,
+      "magnitude": 0.05216097831726074,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0522 V/step, mean = 0.0013 V/step over 701 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_2"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 682 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0292 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 4500,
+      "end_step": 5181,
+      "duration_steps": 682,
+      "magnitude": 0.029199838638305664,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0292 V/step, mean = 0.0011 V/step over 682 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_3"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 700 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0499 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 6000,
+      "end_step": 6699,
+      "duration_steps": 700,
+      "magnitude": 0.04990386962890625,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0499 V/step, mean = 0.0013 V/step over 700 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_4"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 2200 steps of sustained ~2.296 A: |dV/dt| peaks at 0.7295 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 7500,
+      "end_step": 9699,
+      "duration_steps": 2200,
+      "magnitude": 0.729499101638794,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.7295 V/step, mean = 0.0011 V/step over 2200 sustained steps at |I| ~ 2.296 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_5"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 680 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0293 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 10500,
+      "end_step": 11179,
+      "duration_steps": 680,
+      "magnitude": 0.02930307388305664,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0293 V/step, mean = 0.0011 V/step over 680 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_6"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 698 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0510 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 12000,
+      "end_step": 12697,
+      "duration_steps": 698,
+      "magnitude": 0.050978899002075195,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0510 V/step, mean = 0.0013 V/step over 698 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_7"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 696 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0510 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 13500,
+      "end_step": 14195,
+      "duration_steps": 696,
+      "magnitude": 0.05097198486328125,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0510 V/step, mean = 0.0013 V/step over 696 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_8"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 678 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0294 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 15000,
+      "end_step": 15677,
+      "duration_steps": 678,
+      "magnitude": 0.029427051544189453,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0294 V/step, mean = 0.0011 V/step over 678 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_9"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 696 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0526 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 16500,
+      "end_step": 17195,
+      "duration_steps": 696,
+      "magnitude": 0.05260586738586426,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0526 V/step, mean = 0.0013 V/step over 696 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_10"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 2196 steps of sustained ~2.293 A: |dV/dt| peaks at 0.7275 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 18000,
+      "end_step": 20195,
+      "duration_steps": 2196,
+      "magnitude": 0.7275159358978271,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.7275 V/step, mean = 0.0011 V/step over 2196 sustained steps at |I| ~ 2.293 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_11"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 676 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0296 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 21000,
+      "end_step": 21675,
+      "duration_steps": 676,
+      "magnitude": 0.02958512306213379,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0296 V/step, mean = 0.0011 V/step over 676 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_12"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 694 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0545 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 22500,
+      "end_step": 23193,
+      "duration_steps": 694,
+      "magnitude": 0.05451393127441406,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0545 V/step, mean = 0.0013 V/step over 694 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_13"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 690 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0476 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 24000,
+      "end_step": 24689,
+      "duration_steps": 690,
+      "magnitude": 0.047621965408325195,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0476 V/step, mean = 0.0013 V/step over 690 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_14"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 674 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0299 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 25500,
+      "end_step": 26173,
+      "duration_steps": 674,
+      "magnitude": 0.029851913452148438,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0299 V/step, mean = 0.0011 V/step over 674 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_15"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 692 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0570 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 27000,
+      "end_step": 27691,
+      "duration_steps": 692,
+      "magnitude": 0.057019948959350586,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0570 V/step, mean = 0.0014 V/step over 692 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_16"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 2191 steps of sustained ~2.289 A: |dV/dt| peaks at 0.7255 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 28500,
+      "end_step": 30690,
+      "duration_steps": 2191,
+      "magnitude": 0.7255330085754395,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.7255 V/step, mean = 0.0011 V/step over 2191 sustained steps at |I| ~ 2.289 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_17"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 672 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0297 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 31500,
+      "end_step": 32171,
+      "duration_steps": 672,
+      "magnitude": 0.029719829559326172,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0297 V/step, mean = 0.0011 V/step over 672 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_18"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 691 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0603 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 33000,
+      "end_step": 33690,
+      "duration_steps": 691,
+      "magnitude": 0.060324907302856445,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0603 V/step, mean = 0.0014 V/step over 691 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_19"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 685 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0458 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 34500,
+      "end_step": 35184,
+      "duration_steps": 685,
+      "magnitude": 0.0458071231842041,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0458 V/step, mean = 0.0013 V/step over 685 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_20"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 670 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0299 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 36000,
+      "end_step": 36669,
+      "duration_steps": 670,
+      "magnitude": 0.029870033264160156,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0299 V/step, mean = 0.0011 V/step over 670 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_081046_21"
+    },
+    {
+      "class": "SOHInternalResistanceGrowthEpisode",
+      "label": "Internal Resistance Growth",
+      "narrative": "At 46 current step transition(s) the cell's effective dV/dI sat at a median of 0.8990 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+      "start_step": 683,
+      "end_step": 36669,
+      "duration_steps": 35987,
+      "magnitude": 0.8989702064756253,
+      "magnitude_unit": "Ohm",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_InternalResistanceGrowth"
+      ],
+      "detector_id": "soh_resistance",
+      "observed_signal": "|dV/dI| across 46 current step(s): median = 0.8990 Ohm, max = 1.7594 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+      "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_25_25_qi0_20260605_081046_22"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 684 steps of sustained ~4.000 A load, temperature shifted by -4.114 C (dT/dt = -0.0060 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 0,
+      "end_step": 683,
+      "duration_steps": 684,
+      "magnitude": -4.113639831542969,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.114 C, dT/dt = -0.0060 C/step over 684 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_23"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 702 steps of sustained ~4.000 A load, temperature shifted by -4.071 C (dT/dt = -0.0058 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 1500,
+      "end_step": 2201,
+      "duration_steps": 702,
+      "magnitude": -4.071159362792969,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.071 C, dT/dt = -0.0058 C/step over 702 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_24"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 701 steps of sustained ~4.000 A load, temperature shifted by -3.289 C (dT/dt = -0.0047 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 3000,
+      "end_step": 3700,
+      "duration_steps": 701,
+      "magnitude": -3.288990020751953,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.289 C, dT/dt = -0.0047 C/step over 701 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_25"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 682 steps of sustained ~4.000 A load, temperature shifted by -4.052 C (dT/dt = -0.0059 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 4500,
+      "end_step": 5181,
+      "duration_steps": 682,
+      "magnitude": -4.051868438720703,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.052 C, dT/dt = -0.0059 C/step over 682 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_26"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 700 steps of sustained ~4.000 A load, temperature shifted by -4.114 C (dT/dt = -0.0059 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 6000,
+      "end_step": 6699,
+      "duration_steps": 700,
+      "magnitude": -4.114009857177734,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.114 C, dT/dt = -0.0059 C/step over 700 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_27"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 2200 steps of sustained ~2.296 A load, temperature shifted by -3.404 C (dT/dt = -0.0015 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 7500,
+      "end_step": 9699,
+      "duration_steps": 2200,
+      "magnitude": -3.403980255126953,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.404 C, dT/dt = -0.0015 C/step over 2200 steps at |I| ~ 2.296 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_28"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 680 steps of sustained ~4.000 A load, temperature shifted by -4.038 C (dT/dt = -0.0059 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 10500,
+      "end_step": 11179,
+      "duration_steps": 680,
+      "magnitude": -4.0375518798828125,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.038 C, dT/dt = -0.0059 C/step over 680 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_29"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 698 steps of sustained ~4.000 A load, temperature shifted by -4.154 C (dT/dt = -0.0060 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 12000,
+      "end_step": 12697,
+      "duration_steps": 698,
+      "magnitude": -4.153919219970703,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.154 C, dT/dt = -0.0060 C/step over 698 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_30"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 696 steps of sustained ~4.000 A load, temperature shifted by -3.321 C (dT/dt = -0.0048 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 13500,
+      "end_step": 14195,
+      "duration_steps": 696,
+      "magnitude": -3.3214378356933594,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.321 C, dT/dt = -0.0048 C/step over 696 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_31"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 678 steps of sustained ~4.000 A load, temperature shifted by -3.958 C (dT/dt = -0.0058 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 15000,
+      "end_step": 15677,
+      "duration_steps": 678,
+      "magnitude": -3.9584197998046875,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.958 C, dT/dt = -0.0058 C/step over 678 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_32"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 696 steps of sustained ~4.000 A load, temperature shifted by -4.221 C (dT/dt = -0.0061 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 16500,
+      "end_step": 17195,
+      "duration_steps": 696,
+      "magnitude": -4.220722198486328,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.221 C, dT/dt = -0.0061 C/step over 696 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_33"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 2196 steps of sustained ~2.293 A load, temperature shifted by -3.469 C (dT/dt = -0.0016 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 18000,
+      "end_step": 20195,
+      "duration_steps": 2196,
+      "magnitude": -3.469371795654297,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.469 C, dT/dt = -0.0016 C/step over 2196 steps at |I| ~ 2.293 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_34"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 676 steps of sustained ~4.000 A load, temperature shifted by -3.972 C (dT/dt = -0.0059 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 21000,
+      "end_step": 21675,
+      "duration_steps": 676,
+      "magnitude": -3.9721298217773438,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.972 C, dT/dt = -0.0059 C/step over 676 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_35"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 694 steps of sustained ~4.000 A load, temperature shifted by -4.281 C (dT/dt = -0.0062 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 22500,
+      "end_step": 23193,
+      "duration_steps": 694,
+      "magnitude": -4.281341552734375,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.281 C, dT/dt = -0.0062 C/step over 694 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_36"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 690 steps of sustained ~4.000 A load, temperature shifted by -3.275 C (dT/dt = -0.0048 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 24000,
+      "end_step": 24689,
+      "duration_steps": 690,
+      "magnitude": -3.274768829345703,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.275 C, dT/dt = -0.0048 C/step over 690 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_37"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 674 steps of sustained ~4.000 A load, temperature shifted by -3.905 C (dT/dt = -0.0058 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 25500,
+      "end_step": 26173,
+      "duration_steps": 674,
+      "magnitude": -3.9052886962890625,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.905 C, dT/dt = -0.0058 C/step over 674 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_38"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 692 steps of sustained ~4.000 A load, temperature shifted by -4.351 C (dT/dt = -0.0063 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 27000,
+      "end_step": 27691,
+      "duration_steps": 692,
+      "magnitude": -4.351448059082031,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.351 C, dT/dt = -0.0063 C/step over 692 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_39"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 2191 steps of sustained ~2.289 A load, temperature shifted by -3.426 C (dT/dt = -0.0016 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 28500,
+      "end_step": 30690,
+      "duration_steps": 2191,
+      "magnitude": -3.4261398315429688,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.426 C, dT/dt = -0.0016 C/step over 2191 steps at |I| ~ 2.289 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_40"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 672 steps of sustained ~4.000 A load, temperature shifted by -3.858 C (dT/dt = -0.0057 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 31500,
+      "end_step": 32171,
+      "duration_steps": 672,
+      "magnitude": -3.857769012451172,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.858 C, dT/dt = -0.0057 C/step over 672 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_41"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 691 steps of sustained ~4.000 A load, temperature shifted by -4.371 C (dT/dt = -0.0063 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 33000,
+      "end_step": 33690,
+      "duration_steps": 691,
+      "magnitude": -4.3714599609375,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.371 C, dT/dt = -0.0063 C/step over 691 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_42"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 685 steps of sustained ~4.000 A load, temperature shifted by -3.298 C (dT/dt = -0.0048 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 34500,
+      "end_step": 35184,
+      "duration_steps": 685,
+      "magnitude": -3.297840118408203,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.298 C, dT/dt = -0.0048 C/step over 685 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_43"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 670 steps of sustained ~4.000 A load, temperature shifted by -3.802 C (dT/dt = -0.0057 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 36000,
+      "end_step": 36669,
+      "duration_steps": 670,
+      "magnitude": -3.8018226623535156,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.802 C, dT/dt = -0.0057 C/step over 670 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_081046_44"
+    }
+  ],
+  "counterfactuals": [
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_0",
+      "prediction": 0.7451798319816589,
+      "delta_pred": 0.04526352882385254,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.04526335000991821,
+        "proximity": 0.2469899763828521,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.1554394195302327,
+        "hasMaxTemperature": 51.754798889160156,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 32.23402190775553,
+        "hasMaxChargeCurrentInSeries": 4.021885395050049,
+        "hasMaxDischargeCurrent": 0.013965948484838009,
+        "hasMeanDischargeCurrent": 0.0032237519941396863,
+        "hasMeanCurrentSigned": 1.795951429394945,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": -0.013965948484838009,
+            "max": 4.021885395050049,
+            "mean": 1.795951429394945,
+            "p95": 4.006509780883789
+          },
+          "delta_mean": 0.00010908912767937373,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.1554394195302327,
+            "p95": 3.4849026679992674
+          },
+          "delta_mean": 0.3864285521191424,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 51.754798889160156,
+            "mean": 32.23402190775553,
+            "p95": 49.95089836120606
+          },
+          "delta_mean": 6.584198197685335,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_1",
+      "prediction": 0.7450306415557861,
+      "delta_pred": 0.045114338397979736,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.04511415958404541,
+        "proximity": 0.2469733714672477,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.1554394195302327,
+        "hasMaxTemperature": 51.584102630615234,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 32.261268911743166,
+        "hasMaxChargeCurrentInSeries": 4.019503116607666,
+        "hasMaxDischargeCurrent": 0.016388384625315666,
+        "hasMeanDischargeCurrent": 0.0036279942829715818,
+        "hasMeanCurrentSigned": 1.7958427784118658,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": -0.016388384625315666,
+            "max": 4.019503116607666,
+            "mean": 1.7958427784118658,
+            "p95": 4.006459307670593
+          },
+          "delta_mean": 4.381446001566758e-07,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.1554394195302327,
+            "p95": 3.4849026679992674
+          },
+          "delta_mean": 0.3864285521191424,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 51.584102630615234,
+            "mean": 32.261268911743166,
+            "p95": 49.94193668365478
+          },
+          "delta_mean": 6.611445201672968,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_2",
+      "prediction": 0.7450021505355835,
+      "delta_pred": 0.0450858473777771,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.04508566856384277,
+        "proximity": 0.24697330322786853,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.1554394195302327,
+        "hasMaxTemperature": 51.901851654052734,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 32.279346083068845,
+        "hasMaxChargeCurrentInSeries": 4.019303321838379,
+        "hasMaxDischargeCurrent": 0.014666581526398659,
+        "hasMeanDischargeCurrent": 0.0034454404106797534,
+        "hasMeanCurrentSigned": 1.79570841031224,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": -0.014666581526398659,
+            "max": 4.019303321838379,
+            "mean": 1.79570841031224,
+            "p95": 4.006147384643555
+          },
+          "delta_mean": -0.00013392995502559124,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.1554394195302327,
+            "p95": 3.4849026679992674
+          },
+          "delta_mean": 0.3864285521191424,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 51.901851654052734,
+            "mean": 32.279346083068845,
+            "p95": 50.001399230957034
+          },
+          "delta_mean": 6.629522372998647,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_3",
+      "prediction": 0.7449615001678467,
+      "delta_pred": 0.04504519701004028,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.04504501819610596,
+        "proximity": 0.24697773878751628,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.1554394195302327,
+        "hasMaxTemperature": 51.81583786010742,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 32.26593588195801,
+        "hasMaxChargeCurrentInSeries": 4.019443511962891,
+        "hasMaxDischargeCurrent": 0.013440473936498165,
+        "hasMeanDischargeCurrent": 0.003318695242462915,
+        "hasMeanCurrentSigned": 1.7958250381071994,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": -0.013440473936498165,
+            "max": 4.019443511962891,
+            "mean": 1.7958250381071994,
+            "p95": 4.006457424163818
+          },
+          "delta_mean": -1.7302160066234862e-05,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.1554394195302327,
+            "p95": 3.4849026679992674
+          },
+          "delta_mean": 0.3864285521191424,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 51.81583786010742,
+            "mean": 32.26593588195801,
+            "p95": 49.9661714553833
+          },
+          "delta_mean": 6.61611217188781,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_4",
+      "prediction": 0.744886040687561,
+      "delta_pred": 0.04496973752975464,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.04496955871582031,
+        "proximity": 0.24697848942068742,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.1554394195302327,
+        "hasMaxTemperature": 51.797271728515625,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 32.253723731689455,
+        "hasMaxChargeCurrentInSeries": 4.021198749542236,
+        "hasMaxDischargeCurrent": 0.015554632991552353,
+        "hasMeanDischargeCurrent": 0.003336421981652695,
+        "hasMeanCurrentSigned": 1.7957206463531952,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": -0.015554632991552353,
+            "max": 4.021198749542236,
+            "mean": 1.7957206463531952,
+            "p95": 4.006301403045654
+          },
+          "delta_mean": -0.00012169391407046426,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.1554394195302327,
+            "p95": 3.4849026679992674
+          },
+          "delta_mean": 0.3864285521191424,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 51.797271728515625,
+            "mean": 32.253723731689455,
+            "p95": 49.897939109802245
+          },
+          "delta_mean": 6.603900021619257,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_5",
+      "prediction": 0.7507584095001221,
+      "delta_pred": 0.050842106342315674,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.05084192752838135,
+        "proximity": 0.2676449673819225,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2941219806671143,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.99393311571757,
+        "hasMaxTemperature": 45.38075637817383,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 29.142670727132163,
+        "hasMaxChargeCurrentInSeries": 3.9829161167144775,
+        "hasMaxDischargeCurrent": 0.061057206243276596,
+        "hasMeanDischargeCurrent": 0.03839853120775346,
+        "hasMeanCurrentSigned": 1.7570107253362734,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": -0.061057206243276596,
+            "max": 3.9829161167144775,
+            "mean": 1.7570107253362734,
+            "p95": 3.957309901714325
+          },
+          "delta_mean": -0.038831614930992187,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2941219806671143,
+            "mean": 1.99393311571757,
+            "p95": 3.1766486763954163
+          },
+          "delta_mean": 0.22492224830647967,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 45.38075637817383,
+            "mean": 29.142670727132163,
+            "p95": 43.77042560577392
+          },
+          "delta_mean": 3.4928470170619654,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_6",
+      "prediction": 0.7506124973297119,
+      "delta_pred": 0.05069619417190552,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.05069601535797119,
+        "proximity": 0.2674858786425565,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2941219806671143,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.99393311571757,
+        "hasMaxTemperature": 45.712303161621094,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 29.171767676289875,
+        "hasMaxChargeCurrentInSeries": 3.977691173553467,
+        "hasMaxDischargeCurrent": 0.05850515142083168,
+        "hasMeanDischargeCurrent": 0.03818336245066518,
+        "hasMeanCurrentSigned": 1.7570545638353625,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": -0.05850515142083168,
+            "max": 3.977691173553467,
+            "mean": 1.7570545638353625,
+            "p95": 3.957174777984619
+          },
+          "delta_mean": -0.03878777643190312,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2941219806671143,
+            "mean": 1.99393311571757,
+            "p95": 3.1766486763954163
+          },
+          "delta_mean": 0.22492224830647967,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 45.712303161621094,
+            "mean": 29.171767676289875,
+            "p95": 43.83793087005615
+          },
+          "delta_mean": 3.521943966219677,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_7",
+      "prediction": 0.7187584638595581,
+      "delta_pred": 0.01884216070175171,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.018841981887817383,
+        "proximity": 0.26658357207790545,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.5002154615275,
+        "hasMaxChargeCurrentInSeries": 4.062835693359375,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8346444430753588,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.0182193536311388,
+            "max": 4.062835693359375,
+            "mean": 1.8346444430753588,
+            "p95": 4.055633068084717
+          },
+          "delta_mean": 0.03880210280809315,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.5002154615275,
+            "p95": 56.9160041809082
+          },
+          "delta_mean": 9.850391751457305,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_8",
+      "prediction": 0.7187139987945557,
+      "delta_pred": 0.018797695636749268,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.01879751682281494,
+        "proximity": 0.26660659149515425,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.50540012919108,
+        "hasMaxChargeCurrentInSeries": 4.0716142654418945,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8346009604971112,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.016916178166866302,
+            "max": 4.0716142654418945,
+            "mean": 1.8346009604971112,
+            "p95": 4.055452346801758
+          },
+          "delta_mean": 0.03875862022984555,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.50540012919108,
+            "p95": 56.91618480682373
+          },
+          "delta_mean": 9.855576419120883,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_9",
+      "prediction": 0.7188014984130859,
+      "delta_pred": 0.01888519525527954,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.018885016441345215,
+        "proximity": 0.26657540609886166,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.49958070800781,
+        "hasMaxChargeCurrentInSeries": 4.064306735992432,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.834714054521968,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.017888303846120834,
+            "max": 4.064306735992432,
+            "mean": 1.834714054521968,
+            "p95": 4.055899238586425
+          },
+          "delta_mean": 0.03887171425470237,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.49958070800781,
+            "p95": 56.91704635620117
+          },
+          "delta_mean": 9.849756997937614,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_10",
+      "prediction": 0.7187774181365967,
+      "delta_pred": 0.018861114978790283,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.018860936164855957,
+        "proximity": 0.26657463271923076,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.49913723378499,
+        "hasMaxChargeCurrentInSeries": 4.063947677612305,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.834778095637411,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.02255626767873764,
+            "max": 4.063947677612305,
+            "mean": 1.834778095637411,
+            "p95": 4.055713820457458
+          },
+          "delta_mean": 0.038935755370145264,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.49913723378499,
+            "p95": 56.91797428131103
+          },
+          "delta_mean": 9.849313523714795,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_11",
+      "prediction": 0.7186682224273682,
+      "delta_pred": 0.018751919269561768,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.01875174045562744,
+        "proximity": 0.26665724786097755,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.51594392506917,
+        "hasMaxChargeCurrentInSeries": 4.063443183898926,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8346251360312105,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.01982029899954796,
+            "max": 4.063443183898926,
+            "mean": 1.8346251360312105,
+            "p95": 4.0552825927734375
+          },
+          "delta_mean": 0.03878279576394483,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.51594392506917,
+            "p95": 56.91821804046631
+          },
+          "delta_mean": 9.866120214998976,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_12",
+      "prediction": 0.7188333868980408,
+      "delta_pred": 0.018917083740234375,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.01891690492630005,
+        "proximity": 0.26657349539624414,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.49932914957682,
+        "hasMaxChargeCurrentInSeries": 4.063247203826904,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8347160854600866,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.019850075244903564,
+            "max": 4.063247203826904,
+            "mean": 1.8347160854600866,
+            "p95": 4.055776596069336
+          },
+          "delta_mean": 0.03887374519282094,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.49932914957682,
+            "p95": 56.91810474395752
+          },
+          "delta_mean": 9.849505439506625,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_13",
+      "prediction": 0.7187004685401917,
+      "delta_pred": 0.018784165382385254,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.018783986568450928,
+        "proximity": 0.26662419725498687,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.509334406433105,
+        "hasMaxChargeCurrentInSeries": 4.063597202301025,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8347039314022164,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.016872387379407883,
+            "max": 4.063597202301025,
+            "mean": 1.8347039314022164,
+            "p95": 4.055799746513367
+          },
+          "delta_mean": 0.0388615911349508,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.509334406433105,
+            "p95": 56.91849575042725
+          },
+          "delta_mean": 9.859510696362907,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_14",
+      "prediction": 0.7187349796295166,
+      "delta_pred": 0.018818676471710205,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.01881849765777588,
+        "proximity": 0.2665849596119491,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.501533033650716,
+        "hasMaxChargeCurrentInSeries": 4.062932014465332,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.834831095656256,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.019881604239344597,
+            "max": 4.062932014465332,
+            "mean": 1.834831095656256,
+            "p95": 4.055739974975586
+          },
+          "delta_mean": 0.03898875538899027,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.501533033650716,
+            "p95": 56.91758766174316
+          },
+          "delta_mean": 9.851709323580518,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_15",
+      "prediction": 0.7187303900718689,
+      "delta_pred": 0.0188140869140625,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.018813908100128174,
+        "proximity": 0.2665590968872337,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.49606662333171,
+        "hasMaxChargeCurrentInSeries": 4.066098690032959,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.834684819739734,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.014921125955879688,
+            "max": 4.066098690032959,
+            "mean": 1.834684819739734,
+            "p95": 4.055836200714111
+          },
+          "delta_mean": 0.03884247947246844,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.49606662333171,
+            "p95": 56.9160041809082
+          },
+          "delta_mean": 9.84624291326151,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_16",
+      "prediction": 0.718762993812561,
+      "delta_pred": 0.01884669065475464,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.018846511840820312,
+        "proximity": 0.2665788408142812,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.50040563690185,
+        "hasMaxChargeCurrentInSeries": 4.063897132873535,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8347293914622564,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.016262836754322052,
+            "max": 4.063897132873535,
+            "mean": 1.8347293914622564,
+            "p95": 4.055795669555664
+          },
+          "delta_mean": 0.03888705119499081,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.50040563690185,
+            "p95": 56.91733303070068
+          },
+          "delta_mean": 9.850581926831655,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_17",
+      "prediction": 0.7187584042549133,
+      "delta_pred": 0.018842101097106934,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.018841922283172607,
+        "proximity": 0.2666800625600888,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.51979252716065,
+        "hasMaxChargeCurrentInSeries": 4.0641350746154785,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8346361896757284,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.016651688143610954,
+            "max": 4.0641350746154785,
+            "mean": 1.8346361896757284,
+            "p95": 4.055675029754639
+          },
+          "delta_mean": 0.038793849408462755,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.51979252716065,
+            "p95": 56.918325424194336
+          },
+          "delta_mean": 9.869968817090449,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_18",
+      "prediction": 0.7187982201576233,
+      "delta_pred": 0.018881916999816895,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.01888173818588257,
+        "proximity": 0.2665542518913108,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.49465571777344,
+        "hasMaxChargeCurrentInSeries": 4.0640740394592285,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8347685529146591,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.020107557997107506,
+            "max": 4.0640740394592285,
+            "mean": 1.8347685529146591,
+            "p95": 4.055575633049012
+          },
+          "delta_mean": 0.03892621264739349,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.49465571777344,
+            "p95": 56.917667388916016
+          },
+          "delta_mean": 9.844832007703243,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_081046_19",
+      "prediction": 0.7187777757644653,
+      "delta_pred": 0.018861472606658936,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.01886129379272461,
+        "proximity": 0.2665678542742306,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2934978008270264,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 1.986653933429718,
+        "hasMaxTemperature": 57.058650970458984,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 35.49832513336182,
+        "hasMaxChargeCurrentInSeries": 4.06765604019165,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8347328975116213,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000477313995361,
+            "mean": 1.7958423402672656,
+            "p95": 4.0002970695495605
+          },
+          "cf": {
+            "min": 0.021288122981786728,
+            "max": 4.06765604019165,
+            "mean": 1.8347328975116213,
+            "p95": 4.055857181549072
+          },
+          "delta_mean": 0.03889055724435564,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.599524974822998,
+            "mean": 1.7690108674110903,
+            "p95": 3.4687550544738768
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2934978008270264,
+            "mean": 1.986653933429718,
+            "p95": 3.1627278923988342
+          },
+          "delta_mean": 0.2176430660186277,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 53.59067916870117,
+            "mean": 25.649823710070198,
+            "p95": 51.19972095489502
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 57.058650970458984,
+            "mean": 35.49832513336182,
+            "p95": 56.91821727752686
+          },
+          "delta_mean": 9.84850142329162,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotConformToDatasheet",
+        "NotRespectingCFProperties"
+      ]
+    }
+  ]
+}

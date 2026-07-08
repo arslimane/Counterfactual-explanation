@@ -1,0 +1,185 @@
+{
+  "query_id": "encoderlstm_25_25_qi0",
+  "method": "gradient",
+  "target_kind": "SOH",
+  "datasheet_name": "A123 LFP 18650 (300749-006)",
+  "original_pred": 0.8797256350517273,
+  "thresholds": {
+    "validity": 0.005,
+    "proximity": 0.5,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.5
+  },
+  "total_seconds": 13.658767900196835,
+  "n_iter_run": 1,
+  "converged": false,
+  "final_realistic_count": 20,
+  "topup_stopped_reason": "reached_target",
+  "iterations": [
+    {
+      "iteration": 1,
+      "generator_seconds": 11.950344000011683,
+      "n_generated": 20,
+      "n_valid": 20,
+      "n_realistic": 20,
+      "converged": false,
+      "validation": {
+        "n_candidates": 20,
+        "n_realistic": 20,
+        "n_unrealistic": 0,
+        "injection_seconds": 0.1932405000552535,
+        "reasoner_seconds": 1.4904791000299156,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 0,
+          "ViolatesPhysicalLaw": 0
+        },
+        "violations_by_rule": {},
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000040",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000041",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000042",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000043",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000044",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000045",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000046",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000047",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000048",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000049",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000050",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000051",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000052",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000053",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000054",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000055",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000056",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000057",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000058",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000059",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": []
+          }
+        ]
+      },
+      "applied_hints": null
+    }
+  ]
+}

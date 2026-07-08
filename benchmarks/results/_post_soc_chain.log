@@ -1,0 +1,4 @@
+﻿[chain] started 06/02/2026 21:55:27; waiting for SOC sweep to finish...
+[chain] SOC clear at 06/03/2026 06:56:27 -> starting SOH (cell9-45, config 1_1)
+[chain] SOH done at 06/03/2026 07:06:09 -> starting Xquality
+[chain] ALL DONE at 06/03/2026 08:11:58

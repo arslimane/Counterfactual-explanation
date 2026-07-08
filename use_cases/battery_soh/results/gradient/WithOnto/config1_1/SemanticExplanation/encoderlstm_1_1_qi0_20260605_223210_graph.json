@@ -1,0 +1,2758 @@
+{
+  "metadata": {
+    "use_case": "battery_soh",
+    "target_kind": "SOH",
+    "direction": "greater",
+    "method": "gradient",
+    "model": "SOH ENCODERLSTM Model (1_1)",
+    "run_id": "encoderlstm_1_1_qi0_20260605_223210",
+    "generated": "2026-06-05T22:32:12.120276",
+    "owl_file": "E:\\Counterfactual-explanation\\Data\\Ontologies\\Energetic\\battery_xai_ontology.owl"
+  },
+  "cell": {
+    "name": "A123 LFP 18650 (300749-006)",
+    "individual": "Cell_A123_LFP_18650__300749_006__encoderlstm_1_1_qi0_20260605_223210",
+    "spec_iri": "http://www.semanticweb.org/battery-xai-ontology#Spec_A123_LFP_18650__300749_006__encoderlstm_1_1_qi0_20260605_223210",
+    "nominal_v": 3.3,
+    "nominal_capacity_ah": 1.2,
+    "charge_cutoff_v": 3.65,
+    "discharge_cutoff_v": 1.95,
+    "max_operating_temp": 55.0,
+    "min_operating_temp": -30.0,
+    "max_continuous_current": 30.0,
+    "max_charge_current": 10.0,
+    "part_number": "300749-006"
+  },
+  "prediction": {
+    "original_value": 0.8761191964149475,
+    "target_kind": "SOH",
+    "direction": "greater"
+  },
+  "query_statistics": {
+    "Current": {
+      "min": -5.927648771830718e-07,
+      "max": 4.000185012817383,
+      "mean": 2.4560417341342453,
+      "std": 1.9473558246002147,
+      "p95": 4.000125408172607,
+      "p05": -5.927648771830718e-07,
+      "unit": "A"
+    },
+    "Voltage": {
+      "min": -6.5548178440622e-08,
+      "max": 3.5932860374450684,
+      "mean": 2.0785380574569885,
+      "std": 1.6499158415719746,
+      "p95": 3.4673159599304197,
+      "p05": -6.5548178440622e-08,
+      "unit": "V"
+    },
+    "Temperature": {
+      "min": 2.6677966502575146e-07,
+      "max": 55.75505828857422,
+      "mean": 30.534501046478738,
+      "std": 24.256776068578315,
+      "p95": 53.37690620422363,
+      "p05": 2.6677966502575146e-07,
+      "unit": "C"
+    }
+  },
+  "query_aggregates": {
+    "hasMaxVoltage": 3.5932860374450684,
+    "hasMinVoltage": 2.752842903137207,
+    "hasMeanVoltage": 3.3852411771312467,
+    "hasMaxTemperature": 55.75505828857422,
+    "hasMinTemperature": 48.450130462646484,
+    "hasMeanTemperature": 49.7304575627065,
+    "hasMaxChargeCurrentInSeries": 4.000185012817383,
+    "hasMaxDischargeCurrent": 5.927648771830718e-07,
+    "hasMeanDischargeCurrent": 5.927648771830718e-07,
+    "hasMeanCurrentSigned": 2.4560417341342453,
+    "hasTimeAboveChargeCutoff": 0
+  },
+  "thresholds": {
+    "validity": 0.005,
+    "proximity": 0.5,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.5
+  },
+  "operating_episodes": [
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0326 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 0,
+      "end_step": 920,
+      "duration_steps": 921,
+      "magnitude": 0.03256106376647949,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0326 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_0"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 0,
+      "end_step": 920,
+      "duration_steps": 921,
+      "magnitude": -7.159069061279297,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -7.159 C, dT/dt = -0.0078 C/step over 921 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1"
+    }
+  ],
+  "counterfactuals": [
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_0",
+      "prediction": 0.9463149309158325,
+      "delta_pred": 0.07019573450088501,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07019567489624023,
+        "proximity": 0.255562957830645,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002538204193115,
+        "hasMinVoltage": 2.8462915420532227,
+        "hasMeanVoltage": 3.4028234298014355,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.022051811218262,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.473096683551868,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.02574940025806427,
+            "max": 4.022051811218262,
+            "mean": 2.473096683551868,
+            "p95": 4.000135993957519
+          },
+          "delta_mean": 0.017054949417622645,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002538204193115,
+            "mean": 2.3958164009253182,
+            "p95": 3.4834635853767395
+          },
+          "delta_mean": 0.3172783434683297,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0355 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.035491228103637695,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0355 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_0_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.7022 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.7022133466677944,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.7022 Ohm, max = 0.7022 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_0_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_1",
+      "prediction": 0.9462981820106506,
+      "delta_pred": 0.07017898559570312,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07017892599105835,
+        "proximity": 0.25554697844268326,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002538204193115,
+        "hasMinVoltage": 2.8225388526916504,
+        "hasMeanVoltage": 3.4024395688996125,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.024738788604736,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.472957000799477,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.028653521090745926,
+            "max": 4.024738788604736,
+            "mean": 2.472957000799477,
+            "p95": 4.000137805938721
+          },
+          "delta_mean": 0.016915266665231687,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002538204193115,
+            "mean": 2.395580710331599,
+            "p95": 3.4834635853767395
+          },
+          "delta_mean": 0.31704265287461064,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0325 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03252744674682617,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0325 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_1_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.7023 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.7022515042685112,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.7023 Ohm, max = 0.7023 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_1_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_2",
+      "prediction": 0.9463604688644409,
+      "delta_pred": 0.07024127244949341,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07024121284484863,
+        "proximity": 0.269461783986871,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.5095717906951904,
+        "hasMeanVoltage": 3.0804292710415058,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.031921863555908,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4816732608949144,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.037012066692113876,
+            "max": 4.031921863555908,
+            "mean": 2.4816732608949144,
+            "p95": 4.000141143798828
+          },
+          "delta_mean": 0.025631526760669043,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1978663874467212,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11932832998973275,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0323 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.032334327697753906,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0323 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_2_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6241 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.624109694612894,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6241 Ohm, max = 0.6241 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_2_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_3",
+      "prediction": 0.9463919997215271,
+      "delta_pred": 0.07027280330657959,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07027274370193481,
+        "proximity": 0.26941501157904696,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.5993196964263916,
+        "hasMeanVoltage": 3.0811923795362506,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.033412456512451,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.481567004447182,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03862176835536957,
+            "max": 4.033412456512451,
+            "mean": 2.481567004447182,
+            "p95": 4.000141143798828
+          },
+          "delta_mean": 0.0255252703129365,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.198334936062495,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11979687860550658,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0292 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.0291593074798584,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0292 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_3_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6241 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241283030718535,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6241 Ohm, max = 0.6241 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_3_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_4",
+      "prediction": 0.9463314414024353,
+      "delta_pred": 0.07021224498748779,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07021218538284302,
+        "proximity": 0.26953750126470405,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.4516208171844482,
+        "hasMeanVoltage": 3.0794974999111977,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.030107021331787,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4820264654954274,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03548644110560417,
+            "max": 4.030107021331787,
+            "mean": 2.4820264654954274,
+            "p95": 4.000139331817627
+          },
+          "delta_mean": 0.025984731361182067,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.197294279972712,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11875622251572349,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0317 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03173708915710449,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0317 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_4_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6242 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241548811090208,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6242 Ohm, max = 0.6242 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_4_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_5",
+      "prediction": 0.946378767490387,
+      "delta_pred": 0.07025957107543945,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07025951147079468,
+        "proximity": 0.26943545495973115,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.5534567832946777,
+        "hasMeanVoltage": 3.0808395182270956,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.025570392608643,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4818101692634325,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03014061413705349,
+            "max": 4.025570392608643,
+            "mean": 2.4818101692634325,
+            "p95": 4.000141143798828
+          },
+          "delta_mean": 0.02576843512918714,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1981182792186735,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11958022176168503,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0317 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03165483474731445,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0317 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_5_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6240 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.624028470419143,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6240 Ohm, max = 0.6240 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_5_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_6",
+      "prediction": 0.9463521242141724,
+      "delta_pred": 0.07023292779922485,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07023286819458008,
+        "proximity": 0.26948370588743775,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.5142221450805664,
+        "hasMeanVoltage": 3.080145457668491,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.032028675079346,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.481911472680668,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03726429492235184,
+            "max": 4.032028675079346,
+            "mean": 2.481911472680668,
+            "p95": 4.000139331817627
+          },
+          "delta_mean": 0.025869738546422827,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1976921260356903,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11915406857870181,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0308 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.030848026275634766,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0308 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_6_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6241 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241324133436716,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6241 Ohm, max = 0.6241 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_6_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_7",
+      "prediction": 0.9463394284248352,
+      "delta_pred": 0.0702202320098877,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07022017240524292,
+        "proximity": 0.26952587213716606,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.456002950668335,
+        "hasMeanVoltage": 3.0796410649141195,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.034232139587402,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4816126471832396,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.039847876876592636,
+            "max": 4.034232139587402,
+            "mean": 2.4816126471832396,
+            "p95": 4.000139236450195
+          },
+          "delta_mean": 0.02557091304899428,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1973824288845063,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.1188443714275178,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0350 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03502249717712402,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0350 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_7_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6242 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241918076341147,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6242 Ohm, max = 0.6242 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_7_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_8",
+      "prediction": 0.9463323950767517,
+      "delta_pred": 0.0702131986618042,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07021313905715942,
+        "proximity": 0.2695437565411304,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.4674510955810547,
+        "hasMeanVoltage": 3.0794241024539213,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.0321197509765625,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4819438056722283,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03737814724445343,
+            "max": 4.0321197509765625,
+            "mean": 2.4819438056722283,
+            "p95": 4.000139236450195
+          },
+          "delta_mean": 0.025902071537982962,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1972492139339446,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11871115647695607,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0325 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.032536983489990234,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0325 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_8_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6241 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241359718980015,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6241 Ohm, max = 0.6241 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_8_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_9",
+      "prediction": 0.9376260638237,
+      "delta_pred": 0.06150686740875244,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.061506807804107666,
+        "proximity": 0.26214191637894685,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002538204193115,
+        "hasMinVoltage": 3.132986307144165,
+        "hasMeanVoltage": 3.584595837370451,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.0150628089904785,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.464655507736529,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.011764776892960072,
+            "max": 4.0150628089904785,
+            "mean": 2.464655507736529,
+            "p95": 4.000133991241455
+          },
+          "delta_mean": 0.008613773602283548,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002538204193115,
+            "mean": 2.507424659172694,
+            "p95": 3.5990597724914553
+          },
+          "delta_mean": 0.4288866017157056,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0351 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.035089731216430664,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0351 V/step, mean = 0.0005 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_9_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.7020 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.7020253771574434,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.7020 Ohm, max = 0.7020 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_9_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_10",
+      "prediction": 0.9375995397567749,
+      "delta_pred": 0.06148034334182739,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.06148028373718262,
+        "proximity": 0.2621697807921186,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002538204193115,
+        "hasMinVoltage": 3.123769521713257,
+        "hasMeanVoltage": 3.584817114404436,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.0125651359558105,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4649578419029714,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.012235952541232109,
+            "max": 4.0125651359558105,
+            "mean": 2.4649578419029714,
+            "p95": 4.000133991241455
+          },
+          "delta_mean": 0.00891610776872609,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002538204193115,
+            "mean": 2.5075605232715605,
+            "p95": 3.5990597724914553
+          },
+          "delta_mean": 0.42902246581457204,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0377 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03766298294067383,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0377 V/step, mean = 0.0006 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_10_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.7019 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.7018835807278471,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.7019 Ohm, max = 0.7019 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_10_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_11",
+      "prediction": 0.9463818669319153,
+      "delta_pred": 0.07026267051696777,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.070262610912323,
+        "proximity": 0.26944017485012556,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.5850753784179688,
+        "hasMeanVoltage": 3.0808299483486676,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.029679775238037,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.481324111143748,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.034726254642009735,
+            "max": 4.029679775238037,
+            "mean": 2.481324111143748,
+            "p95": 4.000141143798828
+          },
+          "delta_mean": 0.025282377009502532,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.198112403313319,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11957434585633031,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0308 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03075242042541504,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0308 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_11_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6241 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241028638938304,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6241 Ohm, max = 0.6241 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_11_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_12",
+      "prediction": 0.9463781118392944,
+      "delta_pred": 0.07025891542434692,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07025885581970215,
+        "proximity": 0.26945473258435404,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.5714271068573,
+        "hasMeanVoltage": 3.080648837467488,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.031795501708984,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4814016835217676,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03704359382390976,
+            "max": 4.031795501708984,
+            "mean": 2.4814016835217676,
+            "p95": 4.000139236450195
+          },
+          "delta_mean": 0.025359949387522285,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1980012012322745,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.119463143775286,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0318 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03179430961608887,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0318 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_12_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6241 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241343619876306,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6241 Ohm, max = 0.6241 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_12_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_13",
+      "prediction": 0.9463595747947693,
+      "delta_pred": 0.07024037837982178,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.070240318775177,
+        "proximity": 0.2694756877603822,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.5021378993988037,
+        "hasMeanVoltage": 3.080270538112628,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.031440258026123,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.481580368404587,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03711365908384323,
+            "max": 4.031440258026123,
+            "mean": 2.481580368404587,
+            "p95": 4.000139236450195
+          },
+          "delta_mean": 0.025538634270341642,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1977689254283903,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11923086797140181,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0336 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03359675407409668,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0336 V/step, mean = 0.0009 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_13_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6242 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6242008187279806,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6242 Ohm, max = 0.6242 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_13_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_14",
+      "prediction": 0.9463568329811096,
+      "delta_pred": 0.07023763656616211,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07023757696151733,
+        "proximity": 0.26948396178510975,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.516451358795166,
+        "hasMeanVoltage": 3.0801628021670995,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.0314226150512695,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4814763141423466,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03665124252438545,
+            "max": 4.0314226150512695,
+            "mean": 2.4814763141423466,
+            "p95": 4.000141143798828
+          },
+          "delta_mean": 0.025434580008101282,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1977027755578358,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11916471810084728,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0315 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.031543731689453125,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0315 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_14_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6241 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241313208744694,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6241 Ohm, max = 0.6241 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_14_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_15",
+      "prediction": 0.9463514089584351,
+      "delta_pred": 0.07023221254348755,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07023215293884277,
+        "proximity": 0.26950252858286605,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.5115787982940674,
+        "hasMeanVoltage": 3.0799359273444558,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.027868747711182,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4816194007049006,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03272945061326027,
+            "max": 4.027868747711182,
+            "mean": 2.4816194007049006,
+            "p95": 4.000139236450195
+          },
+          "delta_mean": 0.0255776665706553,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1975634744167327,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11902541695974422,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0315 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.031516313552856445,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0315 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_15_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6241 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6240738427162809,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6241 Ohm, max = 0.6241 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_15_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_16",
+      "prediction": 0.9463696479797363,
+      "delta_pred": 0.07025045156478882,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07025039196014404,
+        "proximity": 0.2694590828447778,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.555546522140503,
+        "hasMeanVoltage": 3.0805174095493446,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.032890319824219,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.4813244064673783,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.038415081799030304,
+            "max": 4.032890319824219,
+            "mean": 2.4813244064673783,
+            "p95": 4.000139236450195
+          },
+          "delta_mean": 0.02528267233313297,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1979205044905346,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11938244703354606,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0307 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.030689239501953125,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0307 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_16_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6242 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241775914874251,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6242 Ohm, max = 0.6242 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_16_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_17",
+      "prediction": 0.9463691711425781,
+      "delta_pred": 0.07024997472763062,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07024991512298584,
+        "proximity": 0.2694607035300337,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.547633171081543,
+        "hasMeanVoltage": 3.080496769127447,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.030825138092041,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.481460971318185,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.03591733053326607,
+            "max": 4.030825138092041,
+            "mean": 2.481460971318185,
+            "p95": 4.000141143798828
+          },
+          "delta_mean": 0.025419237183939902,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1979078312714893,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11936977381450076,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0318 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03181314468383789,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0318 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_17_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6241 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241100053946712,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6241 Ohm, max = 0.6241 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_17_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_18",
+      "prediction": 0.9463597536087036,
+      "delta_pred": 0.0702405571937561,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07024049758911133,
+        "proximity": 0.269485298139619,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.509289026260376,
+        "hasMeanVoltage": 3.0801717028685163,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.032830715179443,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.481428360298276,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.038458872586488724,
+            "max": 4.032830715179443,
+            "mean": 2.481428360298276,
+            "p95": 4.000139331817627
+          },
+          "delta_mean": 0.025386626164030535,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.197708240588506,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.1191701831315175,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0344 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03435826301574707,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0344 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_18_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6242 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241937484989417,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6242 Ohm, max = 0.6242 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_18_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_1_1_qi0_20260605_223210_19",
+      "prediction": 0.9463579058647156,
+      "delta_pred": 0.07023870944976807,
+      "realistic": true,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07023864984512329,
+        "proximity": 0.269490472959208,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.2872588634490967,
+        "hasMinVoltage": 2.516171932220459,
+        "hasMeanVoltage": 3.0801100060424638,
+        "hasMaxTemperature": 54.23365020751953,
+        "hasMinTemperature": 54.06205749511719,
+        "hasMeanTemperature": 54.1178872422209,
+        "hasMaxChargeCurrentInSeries": 4.031328201293945,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 2.481335028409958,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -5.927648771830718e-07,
+            "max": 4.000185012817383,
+            "mean": 2.4560417341342453,
+            "p95": 4.000125408172607
+          },
+          "cf": {
+            "min": 0.036695029586553574,
+            "max": 4.031328201293945,
+            "mean": 2.481335028409958,
+            "p95": 4.000139331817627
+          },
+          "delta_mean": 0.025293294275712697,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.5932860374450684,
+            "mean": 2.0785380574569885,
+            "p95": 3.4673159599304197
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.2872588634490967,
+            "mean": 2.1976703587373096,
+            "p95": 3.161288797855377
+          },
+          "delta_mean": 0.11913230128032115,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 55.75505828857422,
+            "mean": 30.534501046478738,
+            "p95": 53.37690620422363
+          },
+          "cf": {
+            "min": 18.816204071044922,
+            "max": 54.23365020751953,
+            "mean": 40.491437538146975,
+            "p95": 54.22989673614502
+          },
+          "delta_mean": 9.956936491668237,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [
+        {
+          "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_1_1_qi0_20260605_223210_1",
+          "class": "SOHTemperatureRiseUnderLoadEpisode",
+          "label": "Temperature Rise Under Load",
+          "narrative": "Across 921 steps of sustained ~4.000 A load, temperature shifted by -7.159 C (dT/dt = -0.0078 C/step). Elevated heating under the same current flags grown internal dissipation."
+        }
+      ],
+      "cf_episodes": [
+        {
+          "class": "SOHPolarizationVoltageShiftEpisode",
+          "label": "Polarization-Driven Voltage Curve Shift",
+          "narrative": "Voltage curve flattens steeply during 921 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0330 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+          "start_step": 0,
+          "end_step": 920,
+          "duration_steps": 921,
+          "magnitude": 0.03301644325256348,
+          "magnitude_unit": "V/step",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_PolarizationVoltageShift"
+          ],
+          "detector_id": "soh_polarization",
+          "observed_signal": "max |dV/dt| = 0.0330 V/step, mean = 0.0008 V/step over 921 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+          "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_19_0"
+        },
+        {
+          "class": "SOHInternalResistanceGrowthEpisode",
+          "label": "Internal Resistance Growth",
+          "narrative": "At 1 current step transition(s) the cell's effective dV/dI sat at a median of 0.6242 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+          "start_step": 920,
+          "end_step": 920,
+          "duration_steps": 1,
+          "magnitude": 0.6241529137107344,
+          "magnitude_unit": "Ohm",
+          "severity": "high",
+          "phenomena": [
+            "Phenomenon_SOH_InternalResistanceGrowth"
+          ],
+          "detector_id": "soh_resistance",
+          "observed_signal": "|dV/dI| across 1 current step(s): median = 0.6242 Ohm, max = 0.6242 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+          "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_1_1_qi0_20260605_223210_CF_encoderlstm_1_1_qi0_20260605_223210_19_1"
+        }
+      ],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "RealisticCounterfactual"
+      ]
+    }
+  ]
+}

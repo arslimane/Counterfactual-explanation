@@ -1,0 +1,2452 @@
+{
+  "query_id": "qi0_greater",
+  "method": "gradient",
+  "target_kind": "SOC",
+  "datasheet_name": "A123 LFP 18650 (300749-006)",
+  "original_pred": 0.06759795546531677,
+  "thresholds": {
+    "validity": 0.01,
+    "proximity": 5.0,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.2
+  },
+  "total_seconds": 88.41259229998104,
+  "n_iter_run": 8,
+  "converged": false,
+  "final_realistic_count": 20,
+  "topup_stopped_reason": "reached_target",
+  "iterations": [
+    {
+      "iteration": 1,
+      "generator_seconds": 3.6017815000377595,
+      "n_generated": 20,
+      "n_valid": 20,
+      "n_realistic": 7,
+      "converged": false,
+      "validation": {
+        "n_candidates": 20,
+        "n_realistic": 7,
+        "n_unrealistic": 13,
+        "injection_seconds": 0.07293159980326891,
+        "reasoner_seconds": 1.527684399858117,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 13,
+          "ViolatesPhysicalLaw": 0
+        },
+        "violations_by_rule": {
+          "isChargeCurrentLimitRespected": 13
+        },
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000000",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.213412761688232,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000001",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000002",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.292311668395996,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000003",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.483545780181885,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000004",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.36110258102417,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000005",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.017955780029297,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000006",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.274654865264893,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000007",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.385370254516602,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000008",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000009",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000010",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.01165771484375,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000011",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.104173183441162,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000012",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000013",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.033843040466309,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000014",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000015",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.043478012084961,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000016",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000017",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000018",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.0057806968688965,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000019",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.031820297241211,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          }
+        ]
+      },
+      "applied_hints": null
+    },
+    {
+      "iteration": 2,
+      "generator_seconds": 5.369643100071698,
+      "n_generated": 20,
+      "n_valid": 20,
+      "n_realistic": 2,
+      "converged": false,
+      "validation": {
+        "n_candidates": 20,
+        "n_realistic": 2,
+        "n_unrealistic": 18,
+        "injection_seconds": 0.1191966999322176,
+        "reasoner_seconds": 1.6344757999759167,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 18,
+          "ViolatesPhysicalLaw": 0
+        },
+        "violations_by_rule": {
+          "isChargeCurrentLimitRespected": 18
+        },
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000020",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.272416591644287,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000021",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000022",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000023",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.360713005065918,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000024",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.401181221008301,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000025",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.546369552612305,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000026",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.145583152770996,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000027",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.14131498336792,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000028",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.287301540374756,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000029",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.421369552612305,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000030",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.4203410148620605,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000031",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.470602989196777,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000032",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.251955032348633,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000033",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.249173641204834,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000034",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.302068710327148,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000035",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.086370944976807,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000036",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.138267517089844,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000037",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.22924280166626,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000038",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.117331504821777,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000039",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.069401264190674,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          }
+        ]
+      },
+      "applied_hints": {
+        "noise_scale_mult": 0.675,
+        "sparsity_lambda_mult": 1.0,
+        "shape_blend_mult": 1.0,
+        "trend_align_mult": 1.0,
+        "freq_cutoff_mult": 1.0,
+        "mutation_prob_mult": 1.0,
+        "feature_bounds": {},
+        "n_refine_seeds": 0,
+        "reason": {
+          "isChargeCurrentLimitRespected": 0.65,
+          "family_B_any": 0.65
+        }
+      }
+    },
+    {
+      "iteration": 3,
+      "generator_seconds": 17.812115600099787,
+      "n_generated": 0,
+      "n_valid": 0,
+      "n_realistic": 0,
+      "converged": false,
+      "validation": {
+        "n_candidates": 0,
+        "n_realistic": 0,
+        "n_unrealistic": 0,
+        "injection_seconds": 0.0,
+        "reasoner_seconds": 0.0,
+        "unrealistic_breakdown": {},
+        "violations_by_rule": {},
+        "per_cf": []
+      },
+      "applied_hints": {
+        "noise_scale_mult": 0.55,
+        "sparsity_lambda_mult": 1.0,
+        "shape_blend_mult": 1.0,
+        "trend_align_mult": 1.0,
+        "freq_cutoff_mult": 1.0,
+        "mutation_prob_mult": 1.0,
+        "feature_bounds": {},
+        "n_refine_seeds": 0,
+        "reason": {
+          "isChargeCurrentLimitRespected": 0.9,
+          "family_B_any": 0.9
+        }
+      }
+    },
+    {
+      "iteration": 4,
+      "generator_seconds": 3.1737490999512374,
+      "n_generated": 20,
+      "n_valid": 20,
+      "n_realistic": 6,
+      "converged": false,
+      "validation": {
+        "n_candidates": 20,
+        "n_realistic": 6,
+        "n_unrealistic": 14,
+        "injection_seconds": 0.16228100005537271,
+        "reasoner_seconds": 1.4501682999543846,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 14,
+          "ViolatesPhysicalLaw": 0
+        },
+        "violations_by_rule": {
+          "isChargeCurrentLimitRespected": 14
+        },
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000040",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.2181291580200195,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000041",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000042",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.051541328430176,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000043",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000044",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000045",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.143904209136963,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000046",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.165699005126953,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000047",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000048",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.298822402954102,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000049",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.514824390411377,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000050",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.305297374725342,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000051",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.269174098968506,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000052",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.497782230377197,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000053",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.4074225425720215,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000054",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.279959678649902,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000055",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.226222515106201,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000056",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.1264424324035645,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000057",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.206146240234375,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000058",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000059",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "applied_hints": {
+        "noise_scale_mult": 1.0,
+        "sparsity_lambda_mult": 1.0,
+        "shape_blend_mult": 1.0,
+        "trend_align_mult": 1.0,
+        "freq_cutoff_mult": 1.0,
+        "mutation_prob_mult": 1.0,
+        "feature_bounds": {},
+        "n_refine_seeds": 0,
+        "reason": {}
+      }
+    },
+    {
+      "iteration": 5,
+      "generator_seconds": 10.464981199940667,
+      "n_generated": 20,
+      "n_valid": 20,
+      "n_realistic": 3,
+      "converged": false,
+      "validation": {
+        "n_candidates": 20,
+        "n_realistic": 3,
+        "n_unrealistic": 17,
+        "injection_seconds": 0.20794270001351833,
+        "reasoner_seconds": 1.4503730998840183,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 17,
+          "ViolatesPhysicalLaw": 0
+        },
+        "violations_by_rule": {
+          "isChargeCurrentLimitRespected": 17
+        },
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000060",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000061",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000062",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000063",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.024628162384033,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000064",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.26786994934082,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000065",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.001496315002441,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000066",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.4293670654296875,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000067",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.265005111694336,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000068",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.076670169830322,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000069",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.577922344207764,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000070",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.0499587059021,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000071",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.208944320678711,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000072",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.197086334228516,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000073",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.438730239868164,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000074",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.370358943939209,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000075",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.382410526275635,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000076",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.337412357330322,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000077",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.330999374389648,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000078",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.147462368011475,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000079",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.1728129386901855,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          }
+        ]
+      },
+      "applied_hints": {
+        "noise_scale_mult": 0.65,
+        "sparsity_lambda_mult": 1.0,
+        "shape_blend_mult": 1.0,
+        "trend_align_mult": 1.0,
+        "freq_cutoff_mult": 1.0,
+        "mutation_prob_mult": 1.0,
+        "feature_bounds": {},
+        "n_refine_seeds": 0,
+        "reason": {
+          "isChargeCurrentLimitRespected": 0.7,
+          "family_B_any": 0.7
+        }
+      }
+    },
+    {
+      "iteration": 6,
+      "generator_seconds": 17.705299800029024,
+      "n_generated": 8,
+      "n_valid": 8,
+      "n_realistic": 1,
+      "converged": false,
+      "validation": {
+        "n_candidates": 8,
+        "n_realistic": 1,
+        "n_unrealistic": 7,
+        "injection_seconds": 0.07329520001076162,
+        "reasoner_seconds": 1.3244272998999804,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 7,
+          "ViolatesPhysicalLaw": 0
+        },
+        "violations_by_rule": {
+          "isChargeCurrentLimitRespected": 7
+        },
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000080",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000081",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.096274375915527,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000082",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.358022212982178,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000083",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.385802268981934,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000084",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.174561977386475,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000085",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.264557838439941,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000086",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.330139636993408,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000087",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.264641284942627,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          }
+        ]
+      },
+      "applied_hints": {
+        "noise_scale_mult": 0.575,
+        "sparsity_lambda_mult": 1.0,
+        "shape_blend_mult": 1.0,
+        "trend_align_mult": 1.0,
+        "freq_cutoff_mult": 1.0,
+        "mutation_prob_mult": 1.0,
+        "feature_bounds": {},
+        "n_refine_seeds": 0,
+        "reason": {
+          "isChargeCurrentLimitRespected": 0.85,
+          "family_B_any": 0.85
+        }
+      }
+    },
+    {
+      "iteration": 7,
+      "generator_seconds": 17.60032910015434,
+      "n_generated": 0,
+      "n_valid": 0,
+      "n_realistic": 0,
+      "converged": false,
+      "validation": {
+        "n_candidates": 0,
+        "n_realistic": 0,
+        "n_unrealistic": 0,
+        "injection_seconds": 0.0,
+        "reasoner_seconds": 0.0,
+        "unrealistic_breakdown": {},
+        "violations_by_rule": {},
+        "per_cf": []
+      },
+      "applied_hints": {
+        "noise_scale_mult": 0.5625,
+        "sparsity_lambda_mult": 1.0,
+        "shape_blend_mult": 1.0,
+        "trend_align_mult": 1.0,
+        "freq_cutoff_mult": 1.0,
+        "mutation_prob_mult": 1.0,
+        "feature_bounds": {},
+        "n_refine_seeds": 0,
+        "reason": {
+          "isChargeCurrentLimitRespected": 0.875,
+          "family_B_any": 0.875
+        }
+      }
+    },
+    {
+      "iteration": 8,
+      "generator_seconds": 2.8375148000195622,
+      "n_generated": 20,
+      "n_valid": 20,
+      "n_realistic": 6,
+      "converged": false,
+      "validation": {
+        "n_candidates": 20,
+        "n_realistic": 6,
+        "n_unrealistic": 14,
+        "injection_seconds": 0.18423100002110004,
+        "reasoner_seconds": 1.4687616999726743,
+        "unrealistic_breakdown": {
+          "NotRespectingCFProperties": 0,
+          "NotConformToDatasheet": 14,
+          "ViolatesPhysicalLaw": 0
+        },
+        "violations_by_rule": {
+          "isChargeCurrentLimitRespected": 14
+        },
+        "per_cf": [
+          {
+            "cf_id": "CF_cand_0000088",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.2670512199401855,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000089",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000090",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.1834821701049805,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000091",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.116236686706543,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000092",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000093",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.077425956726074,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000094",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.250787734985352,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000095",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.335519790649414,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000096",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000097",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.35426139831543,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000098",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.515718936920166,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000099",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.04002046585083,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000100",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000101",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000102",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.137138843536377,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000103",
+            "realistic": true,
+            "unrealistic_tags": [],
+            "violations": [],
+            "causal_summary": [
+              {
+                "relation": "Relation_OCVSOCEndpoint",
+                "relation_label": "Relation_OCVSOCEndpoint",
+                "cause": "Feature_MaxVoltage",
+                "effect": "Quantity_StateOfCharge",
+                "phenomena": [
+                  "Phenomenon_OCV_SOC"
+                ],
+                "models": [
+                  "Model_OCVCurve"
+                ],
+                "laws": [
+                  "Law_NernstEquation"
+                ]
+              }
+            ]
+          },
+          {
+            "cf_id": "CF_cand_0000104",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.052420616149902,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000105",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.0264892578125,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000106",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.064347267150879,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          },
+          {
+            "cf_id": "CF_cand_0000107",
+            "realistic": false,
+            "unrealistic_tags": [
+              "NotConformToDatasheet"
+            ],
+            "violations": [
+              {
+                "rule": "isChargeCurrentLimitRespected",
+                "family": "B",
+                "description": "Charge current exceeds max charge rating.",
+                "cf_property": "hasMaxChargeCurrentInSeries",
+                "cf_value": 4.077159881591797,
+                "limit_property": "hasMaxChargeCurrent",
+                "limit_value": 4.0
+              }
+            ],
+            "causal_summary": []
+          }
+        ]
+      },
+      "applied_hints": {
+        "noise_scale_mult": 1.0,
+        "sparsity_lambda_mult": 1.0,
+        "shape_blend_mult": 1.0,
+        "trend_align_mult": 1.0,
+        "freq_cutoff_mult": 1.0,
+        "mutation_prob_mult": 1.0,
+        "feature_bounds": {},
+        "n_refine_seeds": 0,
+        "reason": {}
+      }
+    }
+  ]
+}

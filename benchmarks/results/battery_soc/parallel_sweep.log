@@ -1,0 +1,19 @@
+
+Launching 4 parallel SOC sweeps (max_workers=4, total_cf=1-30)
+Per-query logs: benchmarks/results/battery_soc/qi*/parallel.log
+
+  [start] qi0_greater  log=E:\Counterfactual-explanation\benchmarks\results\battery_soc\qi0_greater\parallel.log
+  [start] qi130_greater  log=E:\Counterfactual-explanation\benchmarks\results\battery_soc\qi130_greater\parallel.log
+  [start] qi477_less  log=E:\Counterfactual-explanation\benchmarks\results\battery_soc\qi477_less\parallel.log
+  [start] qi690_less  log=E:\Counterfactual-explanation\benchmarks\results\battery_soc\qi690_less\parallel.log
+  [done ] qi477_less  ok  (75.0 min)
+  [done ] qi130_greater  ok  (77.0 min)
+  [done ] qi690_less  ok  (93.7 min)
+  [done ] qi0_greater  ok  (97.6 min)
+
+All 4 queries finished in 97.6 min (1.63 h)
+Status:
+  qi0_greater: OK  (97.6 min)
+  qi130_greater: OK  (77.0 min)
+  qi477_less: OK  (75.0 min)
+  qi690_less: OK  (93.7 min)

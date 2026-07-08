@@ -1,0 +1,2871 @@
+{
+  "metadata": {
+    "use_case": "battery_soh",
+    "target_kind": "SOH",
+    "direction": "greater",
+    "method": "gradient",
+    "model": "SOH ENCODERLSTM Model (25_25)",
+    "run_id": "encoderlstm_25_25_qi0_20260605_082211",
+    "generated": "2026-06-05T08:22:13.670970",
+    "owl_file": "E:\\Counterfactual-explanation\\Data\\Ontologies\\Energetic\\battery_xai_ontology.owl"
+  },
+  "cell": {
+    "name": "A123 LFP 18650 (300749-006)",
+    "individual": "Cell_A123_LFP_18650__300749_006__encoderlstm_25_25_qi0_20260605_082211",
+    "spec_iri": "http://www.semanticweb.org/battery-xai-ontology#Spec_A123_LFP_18650__300749_006__encoderlstm_25_25_qi0_20260605_082211",
+    "nominal_v": 3.3,
+    "nominal_capacity_ah": 1.2,
+    "charge_cutoff_v": 3.65,
+    "discharge_cutoff_v": 1.95,
+    "max_operating_temp": 55.0,
+    "min_operating_temp": -30.0,
+    "max_continuous_current": 30.0,
+    "max_charge_current": 10.0,
+    "part_number": "300749-006"
+  },
+  "prediction": {
+    "original_value": 0.6589864492416382,
+    "target_kind": "SOH",
+    "direction": "greater"
+  },
+  "query_statistics": {
+    "Current": {
+      "min": -0.006148642394691706,
+      "max": 4.000482559204102,
+      "mean": 1.7694396793713691,
+      "std": 1.8028691578061462,
+      "p95": 4.000216484069824,
+      "p05": -5.927648771830718e-07,
+      "unit": "A"
+    },
+    "Voltage": {
+      "min": -6.5548178440622e-08,
+      "max": 3.6000449657440186,
+      "mean": 2.020267911338695,
+      "std": 1.6749111151013127,
+      "p95": 3.599988031387329,
+      "p05": -6.5548178440622e-08,
+      "unit": "V"
+    },
+    "Temperature": {
+      "min": 2.6677966502575146e-07,
+      "max": 46.89738082885742,
+      "mean": 24.08075539266809,
+      "std": 19.98922491548918,
+      "p95": 43.67140102386474,
+      "p05": 2.6677966502575146e-07,
+      "unit": "C"
+    }
+  },
+  "query_aggregates": {
+    "hasMaxVoltage": 3.6000449657440186,
+    "hasMinVoltage": -6.5548178440622e-08,
+    "hasMeanVoltage": 2.020267911338695,
+    "hasMaxTemperature": 46.89738082885742,
+    "hasMinTemperature": 2.6677966502575146e-07,
+    "hasMeanTemperature": 24.08075539266809,
+    "hasMaxChargeCurrentInSeries": 4.000482559204102,
+    "hasMaxDischargeCurrent": 0.006148642394691706,
+    "hasMeanDischargeCurrent": 6.392879662718626e-06,
+    "hasMeanCurrentSigned": 1.7694396793713691,
+    "hasTimeAboveChargeCutoff": 0
+  },
+  "thresholds": {
+    "validity": 0.03,
+    "proximity": 0.1,
+    "sparsity": 3.0,
+    "actionability": 1.0,
+    "plausibility": 0.5
+  },
+  "operating_episodes": [
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 673 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0467 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 0,
+      "end_step": 672,
+      "duration_steps": 673,
+      "magnitude": 0.046704769134521484,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0467 V/step, mean = 0.0013 V/step over 673 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_0"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 959 steps of sustained ~2.995 A: |dV/dt| peaks at 0.0283 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 1500,
+      "end_step": 2458,
+      "duration_steps": 959,
+      "magnitude": 0.02825617790222168,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0283 V/step, mean = 0.0008 V/step over 959 sustained steps at |I| ~ 2.995 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_1"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 673 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0470 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 3000,
+      "end_step": 3672,
+      "duration_steps": 673,
+      "magnitude": 0.04700493812561035,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0470 V/step, mean = 0.0013 V/step over 673 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_2"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 2542 steps of sustained ~2.068 A: |dV/dt| peaks at 0.7096 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 4500,
+      "end_step": 7041,
+      "duration_steps": 2542,
+      "magnitude": 0.7096209526062012,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.7096 V/step, mean = 0.0009 V/step over 2542 sustained steps at |I| ~ 2.068 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_3"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 957 steps of sustained ~2.997 A: |dV/dt| peaks at 0.0283 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 7500,
+      "end_step": 8456,
+      "duration_steps": 957,
+      "magnitude": 0.028337955474853516,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0283 V/step, mean = 0.0008 V/step over 957 sustained steps at |I| ~ 2.997 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_4"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 672 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0483 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 9000,
+      "end_step": 9671,
+      "duration_steps": 672,
+      "magnitude": 0.04825305938720703,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0483 V/step, mean = 0.0014 V/step over 672 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_5"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 669 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0456 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 10500,
+      "end_step": 11168,
+      "duration_steps": 669,
+      "magnitude": 0.04564809799194336,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0456 V/step, mean = 0.0013 V/step over 669 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_6"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 647 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0284 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 12000,
+      "end_step": 12646,
+      "duration_steps": 647,
+      "magnitude": 0.028387069702148438,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0284 V/step, mean = 0.0011 V/step over 647 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_7"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 671 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0500 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 13500,
+      "end_step": 14170,
+      "duration_steps": 671,
+      "magnitude": 0.04999113082885742,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0500 V/step, mean = 0.0014 V/step over 671 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_8"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 2539 steps of sustained ~2.066 A: |dV/dt| peaks at 0.7099 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 15000,
+      "end_step": 17538,
+      "duration_steps": 2539,
+      "magnitude": 0.709935188293457,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.7099 V/step, mean = 0.0009 V/step over 2539 sustained steps at |I| ~ 2.066 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_9"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 646 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0284 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 18000,
+      "end_step": 18645,
+      "duration_steps": 646,
+      "magnitude": 0.028371095657348633,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0284 V/step, mean = 0.0011 V/step over 646 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_10"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 670 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0513 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 19500,
+      "end_step": 20169,
+      "duration_steps": 670,
+      "magnitude": 0.05129408836364746,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0513 V/step, mean = 0.0014 V/step over 670 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_11"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 665 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0435 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 21000,
+      "end_step": 21664,
+      "duration_steps": 665,
+      "magnitude": 0.04345393180847168,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0435 V/step, mean = 0.0013 V/step over 665 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_12"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 644 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0286 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 22500,
+      "end_step": 23143,
+      "duration_steps": 644,
+      "magnitude": 0.028569936752319336,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0286 V/step, mean = 0.0011 V/step over 644 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_13"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 669 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0536 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 24000,
+      "end_step": 24668,
+      "duration_steps": 669,
+      "magnitude": 0.05360293388366699,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0536 V/step, mean = 0.0014 V/step over 669 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_14"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 2535 steps of sustained ~2.064 A: |dV/dt| peaks at 0.7101 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 25500,
+      "end_step": 28034,
+      "duration_steps": 2535,
+      "magnitude": 0.7101140022277832,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.7101 V/step, mean = 0.0009 V/step over 2535 sustained steps at |I| ~ 2.064 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_15"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 643 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0286 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 28500,
+      "end_step": 29142,
+      "duration_steps": 643,
+      "magnitude": 0.028553009033203125,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0286 V/step, mean = 0.0011 V/step over 643 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_16"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 668 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0552 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 30000,
+      "end_step": 30667,
+      "duration_steps": 668,
+      "magnitude": 0.05523514747619629,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0552 V/step, mean = 0.0014 V/step over 668 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_17"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 1015 steps of sustained ~2.897 A: |dV/dt| peaks at 0.0373 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 31500,
+      "end_step": 32514,
+      "duration_steps": 1015,
+      "magnitude": 0.037255048751831055,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0373 V/step, mean = 0.0008 V/step over 1015 sustained steps at |I| ~ 2.897 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_18"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 642 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0286 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 33000,
+      "end_step": 33641,
+      "duration_steps": 642,
+      "magnitude": 0.028584957122802734,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0286 V/step, mean = 0.0011 V/step over 642 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_19"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 667 steps of sustained ~4.000 A: |dV/dt| peaks at 0.0581 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 34500,
+      "end_step": 35166,
+      "duration_steps": 667,
+      "magnitude": 0.058087825775146484,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0581 V/step, mean = 0.0014 V/step over 667 sustained steps at |I| ~ 4.000 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_20"
+    },
+    {
+      "class": "SOHPolarizationVoltageShiftEpisode",
+      "label": "Polarization-Driven Voltage Curve Shift",
+      "narrative": "Voltage curve flattens steeply during 1500 steps of sustained ~1.500 A: |dV/dt| peaks at 0.0219 V/step (healthy 1C baseline ~ 0.001 V/step). The polarization overpotential has grown.",
+      "start_step": 36000,
+      "end_step": 37499,
+      "duration_steps": 1500,
+      "magnitude": 0.02186298370361328,
+      "magnitude_unit": "V/step",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_PolarizationVoltageShift"
+      ],
+      "detector_id": "soh_polarization",
+      "observed_signal": "max |dV/dt| = 0.0219 V/step, mean = 0.0005 V/step over 1500 sustained steps at |I| ~ 1.500 A (threshold 0.0050 V/step)",
+      "individual": "SOHPolarizationVoltageShiftEpisode_encoderlstm_25_25_qi0_20260605_082211_21"
+    },
+    {
+      "class": "SOHInternalResistanceGrowthEpisode",
+      "label": "Internal Resistance Growth",
+      "narrative": "At 73 current step transition(s) the cell's effective dV/dI sat at a median of 0.2841 Ohm (threshold 0.0500 Ohm). This is the direct ohmic + interface resistance signature of an aged cell.",
+      "start_step": 672,
+      "end_step": 35999,
+      "duration_steps": 35328,
+      "magnitude": 0.2840937456689886,
+      "magnitude_unit": "Ohm",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_InternalResistanceGrowth"
+      ],
+      "detector_id": "soh_resistance",
+      "observed_signal": "|dV/dI| across 73 current step(s): median = 0.2841 Ohm, max = 1.8083 Ohm (threshold 0.0500 Ohm; fresh 18650 ~ 0.03 Ohm)",
+      "individual": "SOHInternalResistanceGrowthEpisode_encoderlstm_25_25_qi0_20260605_082211_22"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 673 steps of sustained ~4.000 A load, temperature shifted by -4.056 C (dT/dt = -0.0060 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 0,
+      "end_step": 672,
+      "duration_steps": 673,
+      "magnitude": -4.055850982666016,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.056 C, dT/dt = -0.0060 C/step over 673 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_23"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 872 steps of sustained ~3.285 A load, temperature shifted by -5.750 C (dT/dt = -0.0066 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 1500,
+      "end_step": 2371,
+      "duration_steps": 872,
+      "magnitude": -5.749549865722656,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.750 C, dT/dt = -0.0066 C/step over 872 steps at |I| ~ 3.285 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_24"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 673 steps of sustained ~4.000 A load, temperature shifted by -5.354 C (dT/dt = -0.0080 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 3000,
+      "end_step": 3672,
+      "duration_steps": 673,
+      "magnitude": -5.354473114013672,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.354 C, dT/dt = -0.0080 C/step over 673 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_25"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 2449 steps of sustained ~2.144 A load, temperature shifted by -5.982 C (dT/dt = -0.0024 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 4500,
+      "end_step": 6948,
+      "duration_steps": 2449,
+      "magnitude": -5.9820709228515625,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.982 C, dT/dt = -0.0024 C/step over 2449 steps at |I| ~ 2.144 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_26"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 872 steps of sustained ~3.281 A load, temperature shifted by -5.754 C (dT/dt = -0.0066 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 7500,
+      "end_step": 8371,
+      "duration_steps": 872,
+      "magnitude": -5.754421234130859,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.754 C, dT/dt = -0.0066 C/step over 872 steps at |I| ~ 3.281 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_27"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 672 steps of sustained ~4.000 A load, temperature shifted by -5.420 C (dT/dt = -0.0081 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 9000,
+      "end_step": 9671,
+      "duration_steps": 672,
+      "magnitude": -5.420158386230469,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.420 C, dT/dt = -0.0081 C/step over 672 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_28"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 669 steps of sustained ~4.000 A load, temperature shifted by -4.106 C (dT/dt = -0.0061 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 10500,
+      "end_step": 11168,
+      "duration_steps": 669,
+      "magnitude": -4.105792999267578,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.106 C, dT/dt = -0.0061 C/step over 669 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_29"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 647 steps of sustained ~4.000 A load, temperature shifted by -4.153 C (dT/dt = -0.0064 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 12000,
+      "end_step": 12646,
+      "duration_steps": 647,
+      "magnitude": -4.153297424316406,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.153 C, dT/dt = -0.0064 C/step over 647 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_30"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 671 steps of sustained ~4.000 A load, temperature shifted by -5.427 C (dT/dt = -0.0081 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 13500,
+      "end_step": 14170,
+      "duration_steps": 671,
+      "magnitude": -5.427089691162109,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.427 C, dT/dt = -0.0081 C/step over 671 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_31"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 2445 steps of sustained ~2.142 A load, temperature shifted by -5.911 C (dT/dt = -0.0024 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 15000,
+      "end_step": 17444,
+      "duration_steps": 2445,
+      "magnitude": -5.911491394042969,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.911 C, dT/dt = -0.0024 C/step over 2445 steps at |I| ~ 2.142 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_32"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 646 steps of sustained ~4.000 A load, temperature shifted by -4.186 C (dT/dt = -0.0065 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 18000,
+      "end_step": 18645,
+      "duration_steps": 646,
+      "magnitude": -4.185539245605469,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.186 C, dT/dt = -0.0065 C/step over 646 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_33"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 670 steps of sustained ~4.000 A load, temperature shifted by -5.478 C (dT/dt = -0.0082 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 19500,
+      "end_step": 20169,
+      "duration_steps": 670,
+      "magnitude": -5.477863311767578,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.478 C, dT/dt = -0.0082 C/step over 670 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_34"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 665 steps of sustained ~4.000 A load, temperature shifted by -3.984 C (dT/dt = -0.0060 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 21000,
+      "end_step": 21664,
+      "duration_steps": 665,
+      "magnitude": -3.983562469482422,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -3.984 C, dT/dt = -0.0060 C/step over 665 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_35"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 644 steps of sustained ~4.000 A load, temperature shifted by -4.112 C (dT/dt = -0.0064 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 22500,
+      "end_step": 23143,
+      "duration_steps": 644,
+      "magnitude": -4.1119384765625,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.112 C, dT/dt = -0.0064 C/step over 644 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_36"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 669 steps of sustained ~4.000 A load, temperature shifted by -5.619 C (dT/dt = -0.0084 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 24000,
+      "end_step": 24668,
+      "duration_steps": 669,
+      "magnitude": -5.619499206542969,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.619 C, dT/dt = -0.0084 C/step over 669 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_37"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 2442 steps of sustained ~2.139 A load, temperature shifted by -5.853 C (dT/dt = -0.0024 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 25500,
+      "end_step": 27941,
+      "duration_steps": 2442,
+      "magnitude": -5.853336334228516,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.853 C, dT/dt = -0.0024 C/step over 2442 steps at |I| ~ 2.139 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_38"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 643 steps of sustained ~4.000 A load, temperature shifted by -4.113 C (dT/dt = -0.0064 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 28500,
+      "end_step": 29142,
+      "duration_steps": 643,
+      "magnitude": -4.113437652587891,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.113 C, dT/dt = -0.0064 C/step over 643 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_39"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 668 steps of sustained ~4.000 A load, temperature shifted by -5.675 C (dT/dt = -0.0085 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 30000,
+      "end_step": 30667,
+      "duration_steps": 668,
+      "magnitude": -5.674579620361328,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.675 C, dT/dt = -0.0085 C/step over 668 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_40"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 925 steps of sustained ~3.170 A load, temperature shifted by -5.574 C (dT/dt = -0.0060 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 31500,
+      "end_step": 32424,
+      "duration_steps": 925,
+      "magnitude": -5.574352264404297,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.574 C, dT/dt = -0.0060 C/step over 925 steps at |I| ~ 3.170 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_41"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 642 steps of sustained ~4.000 A load, temperature shifted by -4.032 C (dT/dt = -0.0063 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 33000,
+      "end_step": 33641,
+      "duration_steps": 642,
+      "magnitude": -4.031620025634766,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -4.032 C, dT/dt = -0.0063 C/step over 642 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_42"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 667 steps of sustained ~4.000 A load, temperature shifted by -5.823 C (dT/dt = -0.0087 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 34500,
+      "end_step": 35166,
+      "duration_steps": 667,
+      "magnitude": -5.823200225830078,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -5.823 C, dT/dt = -0.0087 C/step over 667 steps at |I| ~ 4.000 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_43"
+    },
+    {
+      "class": "SOHTemperatureRiseUnderLoadEpisode",
+      "label": "Temperature Rise Under Load",
+      "narrative": "Across 1500 steps of sustained ~1.500 A load, temperature shifted by -6.923 C (dT/dt = -0.0046 C/step). Elevated heating under the same current flags grown internal dissipation.",
+      "start_step": 36000,
+      "end_step": 37499,
+      "duration_steps": 1500,
+      "magnitude": -6.9231719970703125,
+      "magnitude_unit": "C",
+      "severity": "high",
+      "phenomena": [
+        "Phenomenon_SOH_TemperatureRiseUnderLoad"
+      ],
+      "detector_id": "soh_temp_rise",
+      "observed_signal": "dT = -6.923 C, dT/dt = -0.0046 C/step over 1500 steps at |I| ~ 1.500 A (thresholds dT/dt=0.05 C/step, |dT|=1.0 C)",
+      "individual": "SOHTemperatureRiseUnderLoadEpisode_encoderlstm_25_25_qi0_20260605_082211_44"
+    }
+  ],
+  "counterfactuals": [
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_0",
+      "prediction": 0.7061599493026733,
+      "delta_pred": 0.047173500061035156,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.04717361927032471,
+        "proximity": 0.2468063214669755,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.453661098276774,
+        "hasMaxTemperature": 38.8494987487793,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 26.196873606669108,
+        "hasMaxChargeCurrentInSeries": 4.018739223480225,
+        "hasMaxDischargeCurrent": 0.015566893853247166,
+        "hasMeanDischargeCurrent": 0.0034310410285166735,
+        "hasMeanCurrentSigned": 1.7694846081625166,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 26.20 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 26.196873606669108,
+            "delta": 2.116118214001016
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.015566893853247166,
+            "max": 4.018739223480225,
+            "mean": 1.7694846081625166,
+            "p95": 4.006224894523621
+          },
+          "delta_mean": 4.4928791147480496e-05,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.453661098276774,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.43339318693807893,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 38.8494987487793,
+            "mean": 26.196873606669108,
+            "p95": 36.13437728881836
+          },
+          "delta_mean": 2.116118214001016,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_1",
+      "prediction": 0.7058781385421753,
+      "delta_pred": 0.04689168930053711,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.04689180850982666,
+        "proximity": 0.24678255141655553,
+        "sparsity": 2.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4536753800900777,
+        "hasMaxTemperature": 38.95779037475586,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 26.202458858439126,
+        "hasMaxChargeCurrentInSeries": 4.017952919006348,
+        "hasMaxDischargeCurrent": 0.019730402156710625,
+        "hasMeanDischargeCurrent": 0.0032376699045204445,
+        "hasMeanCurrentSigned": 1.769271714158272,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 26.20 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 26.202458858439126,
+            "delta": 2.1217034657710343
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.019730402156710625,
+            "max": 4.017952919006348,
+            "mean": 1.769271714158272,
+            "p95": 4.006266665458679
+          },
+          "delta_mean": -0.0001679652130972542,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4536753800900777,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.4334074687513825,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 38.95779037475586,
+            "mean": 26.202458858439126,
+            "p95": 36.14635677337646
+          },
+          "delta_mean": 2.1217034657710343,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_2",
+      "prediction": 0.7028805017471313,
+      "delta_pred": 0.043894052505493164,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.043894171714782715,
+        "proximity": 0.25724615035789744,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.454111434764862,
+        "hasMaxTemperature": 36.06489562988281,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 24.68899628845215,
+        "hasMaxChargeCurrentInSeries": 4.079895973205566,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8072947839897375,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": 0.015194373205304146,
+            "max": 4.079895973205566,
+            "mean": 1.8072947839897375,
+            "p95": 4.058968234062195
+          },
+          "delta_mean": 0.037855104618368385,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.454111434764862,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.43384352342616683,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 36.06489562988281,
+            "mean": 24.68899628845215,
+            "p95": 33.331694984436034
+          },
+          "delta_mean": 0.608240895784057,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_3",
+      "prediction": 0.7026121020317078,
+      "delta_pred": 0.04362565279006958,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.04362577199935913,
+        "proximity": 0.25719760941282926,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.454111429653168,
+        "hasMaxTemperature": 36.20672607421875,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 24.695059297027587,
+        "hasMaxChargeCurrentInSeries": 4.0759077072143555,
+        "hasMaxDischargeCurrent": 0.0,
+        "hasMeanDischargeCurrent": 0.0,
+        "hasMeanCurrentSigned": 1.8069283797204494,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": 0.01752747967839241,
+            "max": 4.0759077072143555,
+            "mean": 1.8069283797204494,
+            "p95": 4.0590239524841305
+          },
+          "delta_mean": 0.03748870034908025,
+          "direction": "+"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.454111429653168,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.43384351831447265,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 36.20672607421875,
+            "mean": 24.695059297027587,
+            "p95": 33.35503730773926
+          },
+          "delta_mean": 0.6143039043594953,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "ViolatesPhysicalLaw",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_4",
+      "prediction": 0.7303505539894104,
+      "delta_pred": 0.07136410474777222,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07136422395706177,
+        "proximity": 0.2374882342377398,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.448003621826172,
+        "hasMaxTemperature": 42.975563049316406,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.002254483235678,
+        "hasMaxChargeCurrentInSeries": 3.970597267150879,
+        "hasMaxDischargeCurrent": 0.05401584878563881,
+        "hasMeanDischargeCurrent": 0.03876898296202216,
+        "hasMeanCurrentSigned": 1.731676047768773,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.002254483235678,
+            "delta": 3.921499090567586
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05401584878563881,
+            "max": 3.970597267150879,
+            "mean": 1.731676047768773,
+            "p95": 3.953170955181122
+          },
+          "delta_mean": -0.037763631602596215,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.448003621826172,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.4277357104874766,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.975563049316406,
+            "mean": 28.002254483235678,
+            "p95": 39.65184936523437
+          },
+          "delta_mean": 3.921499090567586,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_5",
+      "prediction": 0.7307031154632568,
+      "delta_pred": 0.07171666622161865,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.0717167854309082,
+        "proximity": 0.2374900767009781,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4480013061650596,
+        "hasMaxTemperature": 42.64449691772461,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.001326121317547,
+        "hasMaxChargeCurrentInSeries": 3.9739794731140137,
+        "hasMaxDischargeCurrent": 0.05266713351011276,
+        "hasMeanDischargeCurrent": 0.039080204261404544,
+        "hasMeanCurrentSigned": 1.7314946996988667,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.001326121317547,
+            "delta": 3.920570728649455
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05266713351011276,
+            "max": 3.9739794731140137,
+            "mean": 1.7314946996988667,
+            "p95": 3.95294326543808
+          },
+          "delta_mean": -0.03794497967250243,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4480013061650596,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.4277333948263644,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.64449691772461,
+            "mean": 28.001326121317547,
+            "p95": 39.72854671478271
+          },
+          "delta_mean": 3.920570728649455,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_6",
+      "prediction": 0.7302605509757996,
+      "delta_pred": 0.07127410173416138,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07127422094345093,
+        "proximity": 0.23746930918324272,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4479992045021057,
+        "hasMaxTemperature": 43.02695083618164,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.007526663716636,
+        "hasMaxChargeCurrentInSeries": 3.9740355014801025,
+        "hasMaxDischargeCurrent": 0.05102590098977089,
+        "hasMeanDischargeCurrent": 0.03898330649698881,
+        "hasMeanCurrentSigned": 1.7313867634126359,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.01 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.007526663716636,
+            "delta": 3.926771271048544
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05102590098977089,
+            "max": 3.9740355014801025,
+            "mean": 1.7313867634126359,
+            "p95": 3.952412450313568
+          },
+          "delta_mean": -0.03805291595873328,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4479992045021057,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.4277312931634105,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 43.02695083618164,
+            "mean": 28.007526663716636,
+            "p95": 39.66431674957275
+          },
+          "delta_mean": 3.926771271048544,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_7",
+      "prediction": 0.730618417263031,
+      "delta_pred": 0.07163196802139282,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07163208723068237,
+        "proximity": 0.23749430754248826,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.44800251803716,
+        "hasMaxTemperature": 43.110958099365234,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 27.999499861653646,
+        "hasMaxChargeCurrentInSeries": 3.9750304222106934,
+        "hasMaxDischargeCurrent": 0.051307905465364456,
+        "hasMeanDischargeCurrent": 0.03898674247908599,
+        "hasMeanCurrentSigned": 1.731448392314737,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 27.999499861653646,
+            "delta": 3.9187444689855546
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.051307905465364456,
+            "max": 3.9750304222106934,
+            "mean": 1.731448392314737,
+            "p95": 3.9527941703796388
+          },
+          "delta_mean": -0.03799128705663213,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.44800251803716,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.42773460669846486,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 43.110958099365234,
+            "mean": 27.999499861653646,
+            "p95": 39.70963058471679
+          },
+          "delta_mean": 3.9187444689855546,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_8",
+      "prediction": 0.7300914525985718,
+      "delta_pred": 0.0711050033569336,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07110512256622314,
+        "proximity": 0.2374663066505581,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4480020446014406,
+        "hasMaxTemperature": 42.8664665222168,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.007795991923015,
+        "hasMaxChargeCurrentInSeries": 3.9708354473114014,
+        "hasMaxDischargeCurrent": 0.051819365471601486,
+        "hasMeanDischargeCurrent": 0.03913417204879069,
+        "hasMeanCurrentSigned": 1.731426079918233,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.01 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.007795991923015,
+            "delta": 3.927040599254923
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.051819365471601486,
+            "max": 3.9708354473114014,
+            "mean": 1.731426079918233,
+            "p95": 3.9528626799583435
+          },
+          "delta_mean": -0.03801359945313609,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4480020446014406,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.42773413326274534,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.8664665222168,
+            "mean": 28.007795991923015,
+            "p95": 39.69098205566405
+          },
+          "delta_mean": 3.927040599254923,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_9",
+      "prediction": 0.7304688096046448,
+      "delta_pred": 0.07148236036300659,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07148247957229614,
+        "proximity": 0.23746933192970246,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.447991120961507,
+        "hasMaxTemperature": 42.87688446044922,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.006658784586588,
+        "hasMaxChargeCurrentInSeries": 3.9747555255889893,
+        "hasMaxDischargeCurrent": 0.05291936174035072,
+        "hasMeanDischargeCurrent": 0.03903552954403077,
+        "hasMeanCurrentSigned": 1.7313892672859568,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.01 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.006658784586588,
+            "delta": 3.925903391918496
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05291936174035072,
+            "max": 3.9747555255889893,
+            "mean": 1.7313892672859568,
+            "p95": 3.952608585357666
+          },
+          "delta_mean": -0.03805041208541238,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.447991120961507,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.42772320962281185,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.87688446044922,
+            "mean": 28.006658784586588,
+            "p95": 39.71132907867431
+          },
+          "delta_mean": 3.925903391918496,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_10",
+      "prediction": 0.7308307886123657,
+      "delta_pred": 0.07184433937072754,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07184445858001709,
+        "proximity": 0.23750820562938454,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.447984986419678,
+        "hasMaxTemperature": 42.17190170288086,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 27.994328533833823,
+        "hasMaxChargeCurrentInSeries": 3.974855422973633,
+        "hasMaxDischargeCurrent": 0.05307525023818016,
+        "hasMeanDischargeCurrent": 0.03918127497422991,
+        "hasMeanCurrentSigned": 1.7314316842908786,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 27.99 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 27.994328533833823,
+            "delta": 3.913573141165731
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05307525023818016,
+            "max": 3.974855422973633,
+            "mean": 1.7314316842908786,
+            "p95": 3.9529974460601807
+          },
+          "delta_mean": -0.038007995080490575,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.447984986419678,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.42771707508098267,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.17190170288086,
+            "mean": 27.994328533833823,
+            "p95": 39.701830291748045
+          },
+          "delta_mean": 3.913573141165731,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_11",
+      "prediction": 0.7307177782058716,
+      "delta_pred": 0.0717313289642334,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07173144817352295,
+        "proximity": 0.2375044069706093,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4480011945851645,
+        "hasMaxTemperature": 42.60310745239258,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 27.996924322916666,
+        "hasMaxChargeCurrentInSeries": 3.9709038734436035,
+        "hasMaxDischargeCurrent": 0.05002925172448158,
+        "hasMeanDischargeCurrent": 0.03901082074456599,
+        "hasMeanCurrentSigned": 1.73152403579964,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 27.996924322916666,
+            "delta": 3.916168930248574
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05002925172448158,
+            "max": 3.9709038734436035,
+            "mean": 1.73152403579964,
+            "p95": 3.9528467655181885
+          },
+          "delta_mean": -0.03791564357172916,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4480011945851645,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.4277332832464693,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.60310745239258,
+            "mean": 27.996924322916666,
+            "p95": 39.71008033752441
+          },
+          "delta_mean": 3.916168930248574,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_12",
+      "prediction": 0.7304796576499939,
+      "delta_pred": 0.07149320840835571,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07149332761764526,
+        "proximity": 0.23748975825054183,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4480036022377014,
+        "hasMaxTemperature": 42.93360137939453,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.001466293640135,
+        "hasMaxChargeCurrentInSeries": 3.9703571796417236,
+        "hasMaxDischargeCurrent": 0.05060902610421181,
+        "hasMeanDischargeCurrent": 0.038974347712751524,
+        "hasMeanCurrentSigned": 1.7314853007969446,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.001466293640135,
+            "delta": 3.9207109009720433
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05060902610421181,
+            "max": 3.9703571796417236,
+            "mean": 1.7314853007969446,
+            "p95": 3.9528311133384704
+          },
+          "delta_mean": -0.03795437857442452,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4480036022377014,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.4277356908990062,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.93360137939453,
+            "mean": 28.001466293640135,
+            "p95": 39.697357940673825
+          },
+          "delta_mean": 3.9207109009720433,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_13",
+      "prediction": 0.7307203412055969,
+      "delta_pred": 0.07173389196395874,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07173401117324829,
+        "proximity": 0.23750906999485435,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4480004410362244,
+        "hasMaxTemperature": 42.86357879638672,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 27.994272702026368,
+        "hasMaxChargeCurrentInSeries": 3.9747676849365234,
+        "hasMaxDischargeCurrent": 0.051567140966653824,
+        "hasMeanDischargeCurrent": 0.03892204177824384,
+        "hasMeanCurrentSigned": 1.73154712920097,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 27.99 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 27.994272702026368,
+            "delta": 3.9135173093582765
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.051567140966653824,
+            "max": 3.9747676849365234,
+            "mean": 1.73154712920097,
+            "p95": 3.953000783920288
+          },
+          "delta_mean": -0.03789255017039905,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4480004410362244,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.4277325296975292,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.86357879638672,
+            "mean": 27.994272702026368,
+            "p95": 39.661444664001465
+          },
+          "delta_mean": 3.9135173093582765,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_14",
+      "prediction": 0.7306801080703735,
+      "delta_pred": 0.07169365882873535,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.0716937780380249,
+        "proximity": 0.23748211544007186,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.447985666395823,
+        "hasMaxTemperature": 43.084434509277344,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.001673027648927,
+        "hasMaxChargeCurrentInSeries": 3.970839023590088,
+        "hasMaxDischargeCurrent": 0.05378288775682449,
+        "hasMeanDischargeCurrent": 0.0388433730950987,
+        "hasMeanCurrentSigned": 1.731544678757973,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.001673027648927,
+            "delta": 3.9209176349808352
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05378288775682449,
+            "max": 3.970839023590088,
+            "mean": 1.731544678757973,
+            "p95": 3.952909803390503
+          },
+          "delta_mean": -0.037895000613396235,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.447985666395823,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.42771775505712784,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 43.084434509277344,
+            "mean": 28.001673027648927,
+            "p95": 39.7149751663208
+          },
+          "delta_mean": 3.9209176349808352,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_15",
+      "prediction": 0.7307276129722595,
+      "delta_pred": 0.07174116373062134,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07174128293991089,
+        "proximity": 0.2374894398001056,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4479952000808716,
+        "hasMaxTemperature": 42.8276481628418,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 27.99993326385498,
+        "hasMaxChargeCurrentInSeries": 3.967118501663208,
+        "hasMaxDischargeCurrent": 0.05269515886902809,
+        "hasMeanDischargeCurrent": 0.03900247086783977,
+        "hasMeanCurrentSigned": 1.7315279295773183,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 27.99993326385498,
+            "delta": 3.919177871186889
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05269515886902809,
+            "max": 3.967118501663208,
+            "mean": 1.7315279295773183,
+            "p95": 3.9529467463493346
+          },
+          "delta_mean": -0.037911749794050875,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4479952000808716,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.42772728874217636,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.8276481628418,
+            "mean": 27.99993326385498,
+            "p95": 39.71001148223876
+          },
+          "delta_mean": 3.919177871186889,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_16",
+      "prediction": 0.7306567430496216,
+      "delta_pred": 0.0716702938079834,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.07167041301727295,
+        "proximity": 0.23749876584859572,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4480036279424033,
+        "hasMaxTemperature": 43.002655029296875,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 27.99813646677653,
+        "hasMaxChargeCurrentInSeries": 3.9675285816192627,
+        "hasMaxDischargeCurrent": 0.056524112820625305,
+        "hasMeanDischargeCurrent": 0.03911593564509979,
+        "hasMeanCurrentSigned": 1.7314448667925597,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 27.99813646677653,
+            "delta": 3.9173810741084374
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.056524112820625305,
+            "max": 3.9675285816192627,
+            "mean": 1.7314448667925597,
+            "p95": 3.9530060291290283
+          },
+          "delta_mean": -0.037994812578809434,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4480036279424033,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.4277357166037081,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 43.002655029296875,
+            "mean": 27.99813646677653,
+            "p95": 39.68252353668212
+          },
+          "delta_mean": 3.9173810741084374,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_17",
+      "prediction": 0.7305275201797485,
+      "delta_pred": 0.07154107093811035,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.0715411901473999,
+        "proximity": 0.23749367064161575,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.448002818107605,
+        "hasMaxTemperature": 42.51594543457031,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.000133698120116,
+        "hasMaxChargeCurrentInSeries": 3.9689769744873047,
+        "hasMaxDischargeCurrent": 0.050896283239126205,
+        "hasMeanDischargeCurrent": 0.038964506749514544,
+        "hasMeanCurrentSigned": 1.7315042429383347,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.000133698120116,
+            "delta": 3.9193783054520246
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.050896283239126205,
+            "max": 3.9689769744873047,
+            "mean": 1.7315042429383347,
+            "p95": 3.9529290199279785
+          },
+          "delta_mean": -0.03793543643303443,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.448002818107605,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.4277349067689098,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.51594543457031,
+            "mean": 28.000133698120116,
+            "p95": 39.66160278320312
+          },
+          "delta_mean": 3.9193783054520246,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_18",
+      "prediction": 0.7303206920623779,
+      "delta_pred": 0.07133424282073975,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.0713343620300293,
+        "proximity": 0.2374746773477395,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4479921376927694,
+        "hasMaxTemperature": 42.88719940185547,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.004967705485026,
+        "hasMaxChargeCurrentInSeries": 3.9734559059143066,
+        "hasMaxDischargeCurrent": 0.052863311022520065,
+        "hasMeanDischargeCurrent": 0.03912023918070795,
+        "hasMeanCurrentSigned": 1.7314388432725147,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.004967705485026,
+            "delta": 3.924212312816934
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.052863311022520065,
+            "max": 3.9734559059143066,
+            "mean": 1.7314388432725147,
+            "p95": 3.952839708328247
+          },
+          "delta_mean": -0.03800083609885441,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4479921376927694,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.42772422635407414,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.88719940185547,
+            "mean": 28.004967705485026,
+            "p95": 39.72300415039062
+          },
+          "delta_mean": 3.924212312816934,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    },
+    {
+      "id": "CF_encoderlstm_25_25_qi0_20260605_082211_19",
+      "prediction": 0.7302976846694946,
+      "delta_pred": 0.07131123542785645,
+      "realistic": false,
+      "violations": [],
+      "property_scores": {
+        "validity": 0.071311354637146,
+        "proximity": 0.23747476833357842,
+        "sparsity": 3.0,
+        "actionability": 1.0,
+        "plausibility": 0.5
+      },
+      "aggregates": {
+        "hasMaxVoltage": 3.6002540588378906,
+        "hasMinVoltage": 0.7939969301223755,
+        "hasMeanVoltage": 2.4479990128644307,
+        "hasMaxTemperature": 42.6351203918457,
+        "hasMinTemperature": 14.402987480163574,
+        "hasMeanTemperature": 28.00479798400879,
+        "hasMaxChargeCurrentInSeries": 3.9718549251556396,
+        "hasMaxDischargeCurrent": 0.05082271620631218,
+        "hasMeanDischargeCurrent": 0.039152943758733114,
+        "hasMeanCurrentSigned": 1.7313643855818361,
+        "hasTimeAboveChargeCutoff": 0
+      },
+      "phenomena": [
+        {
+          "individual": "Phenomenon_AcceleratedSEIGrowth",
+          "label": "Accelerated SEI Growth",
+          "evidence": "Mean temperature rose 24.08 C -> 28.00 C and crossed the 25 C boundary above which Waldmann et al. (2014) identify Arrhenius-driven SEI growth as the dominant aging mode.",
+          "change": {
+            "query": 24.08075539266809,
+            "cf": 28.00479798400879,
+            "delta": 3.9240425913406973
+          }
+        }
+      ],
+      "feature_changes": [
+        {
+          "feature": "Current",
+          "unit": "A",
+          "query": {
+            "min": -0.006148642394691706,
+            "max": 4.000482559204102,
+            "mean": 1.7694396793713691,
+            "p95": 4.000216484069824
+          },
+          "cf": {
+            "min": -0.05082271620631218,
+            "max": 3.9718549251556396,
+            "mean": 1.7313643855818361,
+            "p95": 3.9525630474090576
+          },
+          "delta_mean": -0.038075293789533005,
+          "direction": "-"
+        },
+        {
+          "feature": "Voltage",
+          "unit": "V",
+          "query": {
+            "min": -6.5548178440622e-08,
+            "max": 3.6000449657440186,
+            "mean": 2.020267911338695,
+            "p95": 3.599988031387329
+          },
+          "cf": {
+            "min": 0.7939969301223755,
+            "max": 3.6002540588378906,
+            "mean": 2.4479990128644307,
+            "p95": 3.6002540588378906
+          },
+          "delta_mean": 0.42773110152573546,
+          "direction": "+"
+        },
+        {
+          "feature": "Temperature",
+          "unit": "C",
+          "query": {
+            "min": 2.6677966502575146e-07,
+            "max": 46.89738082885742,
+            "mean": 24.08075539266809,
+            "p95": 43.67140102386474
+          },
+          "cf": {
+            "min": 14.402987480163574,
+            "max": 42.6351203918457,
+            "mean": 28.00479798400879,
+            "p95": 39.75108623504638
+          },
+          "delta_mean": 3.9240425913406973,
+          "direction": "+"
+        }
+      ],
+      "resolved_episodes": [],
+      "cf_episodes": [],
+      "inferred_classes": [
+        "CounterfactualExplanation",
+        "UnrealisticCounterfactual",
+        "NotRespectingCFProperties"
+      ]
+    }
+  ]
+}
