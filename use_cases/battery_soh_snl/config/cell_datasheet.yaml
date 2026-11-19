@@ -1,0 +1,38 @@
+# Cell datasheet for the LG INR18650HG2 (NMC) use cases.
+# Shared by battery_soc_lghg2 (McMaster drive-cycle data) and
+# battery_soh_snl (Sandia cycling data); both test the same cell model.
+# Sources: McMaster "Technical Information and Experimental Test Results for
+# LG 18650HG2" (shipped with Mendeley dataset cp3473x7xv) and the LG
+# INR18650HG2 product specification.
+name: "LG INR18650HG2 (H-NMC / graphite+SiO, 3.0 Ah)"
+
+# --- Core electrochemistry (used by SWRL Family-B rules) -----------
+charge_cutoff_v: 4.2                # CC-CV charge voltage
+discharge_cutoff_v: 1.95            # rated 2.0 V end voltage (McMaster spec). The Sandia
+                                    # cycler stops just below it (measured window minima
+                                    # 1.985-1.998 V in 98-99% of windows), so the rated value
+                                    # would reject the measured queries; 1.95 V absorbs that
+                                    # dip, as in the MIT SOH datasheet (rated 2.0 -> 1.95).
+nominal_v: 3.6
+nominal_capacity_ah: 3.0
+
+max_operating_temp: 75.0            # degC, discharge (cell surface)
+min_operating_temp: -20.0           # degC, discharge (cell surface)
+
+max_continuous_current: 20.0        # A, continuous discharge
+max_peak_discharge_current: 20.0    # A, no separate pulse rating published
+max_charge_current: 6.0             # rated 4.0 A continuous charge. The McMaster
+                                    # drive cycles contain regenerative pulses up
+                                    # to 6.0 A, so the rated value would reject the
+                                    # recorded queries themselves; 6.0 A is the
+                                    # protocol envelope (same practice as the MIT
+                                    # SOH datasheet in use_cases/battery_soh).
+
+# --- Informational (not attached to the ontology) ------------------
+recommended_charge_voltage: 4.2
+recommended_charge_current: 1.5     # A, normal CC-CV (50 mA end current)
+max_pulse_charge_current: 6.0       # A, observed regen pulses in the data
+terminate_charge_current_ma: 50.0
+charge_temp_min: 0.0
+charge_temp_max: 50.0
+part_number: "INR18650HG2"

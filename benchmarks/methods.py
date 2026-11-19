@@ -152,8 +152,13 @@ def run_method(
     use_ontology: bool,
     query_idx: int = 1,
     seed: int = 42,
+    teach: bool = True,
 ) -> RunResult:
     """Dispatch ``name`` and time its top-level call.
+
+    ``teach`` only matters when ``use_ontology`` is True: True is the
+    published filter-plus-feedback loop, False keeps the same refiner and
+    round budget but never feeds hints back (filter-only ablation).
 
     Returns a :class:`RunResult` with status:
       - ``"ok"``        — at least one CF returned
@@ -189,14 +194,14 @@ def run_method(
                                        query=query, use_ontology=use_ontology)
             cf_set = _invoke_our_generator(
                 generator, adapter, query, original_pred, use_ontology,
-                uses_initial_pop=True, total_cf=total_cf,
+                uses_initial_pop=True, total_cf=total_cf, teach=teach,
             )
         elif name == "gradient":
             generator = _build_gradient(adapter, total_cf,
                                         query=query, use_ontology=use_ontology)
             cf_set = _invoke_our_generator(
                 generator, adapter, query, original_pred, use_ontology,
-                uses_initial_pop=False, total_cf=total_cf,
+                uses_initial_pop=False, total_cf=total_cf, teach=teach,
             )
         elif name == "ab-cf":
             from competitors.ab_cf import generate as ng_generate
@@ -240,7 +245,15 @@ def run_method(
 
         # The refiner attaches its run_metrics to the generator instance; capture it.
         if use_ontology and hasattr(generator, "_last_refiner"):
-            run_metrics = getattr(generator, "_last_refiner").run_metrics
+            refiner = getattr(generator, "_last_refiner")
+            run_metrics = refiner.run_metrics
+            # Rejected candidates with the rules they violated (revision
+            # scripts: rule replay, Pellet-agreement check).
+            extra["rejected"] = [
+                (np.asarray(cf.data, np.float32), list(getattr(cf, "violations", []) or []),
+                 float(np.squeeze(cf.prediction)))
+                for cf in refiner.rejected_pool
+            ]
 
     except Exception as exc:
         elapsed = time.perf_counter() - t_start
@@ -276,6 +289,7 @@ def _invoke_our_generator(
     use_ontology: bool,
     uses_initial_pop: bool,
     total_cf: int,
+    teach: bool = True,
 ) -> CounterfactualSet:
     """Run one of our generators, with or without the ontology refiner."""
     init_pop = adapter.reference_population if uses_initial_pop else None
@@ -287,6 +301,7 @@ def _invoke_our_generator(
             max_outer_iter=5,
             stall_patience=3,
             verbose=False,
+            teach=teach,
             target_cfs=total_cf,
         )
         cf_set = refiner.refine(

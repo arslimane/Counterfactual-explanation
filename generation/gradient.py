@@ -150,6 +150,12 @@ class GradientCFGenerator(CFGenerator):
         # vanishes regardless of noise_level. This floor keeps the
         # perturbation alive on low-variance queries.
         std_floor: float = 1e-8,
+        # ── ablation switches (defaults keep the published behaviour) ──
+        # use_gaussian_smoothing=False skips both Gaussian passes (gradient
+        # step 4 and delta polish 8b); use_query_matched_noise=False replaces
+        # the phase-randomised query spectrum by white Gaussian noise.
+        use_gaussian_smoothing: bool = True,
+        use_query_matched_noise: bool = True,
     ):
         super().__init__(
             model=model,
@@ -179,6 +185,8 @@ class GradientCFGenerator(CFGenerator):
         self.structured_noise_weight = structured_noise_weight
         self.query_deviation_clip = query_deviation_clip
         self.std_floor = float(std_floor)
+        self.use_gaussian_smoothing = bool(use_gaussian_smoothing)
+        self.use_query_matched_noise = bool(use_query_matched_noise)
 
         # Map runtime knobs to ConstraintHints multiplier field names so
         # `_apply_hints()` can rescale them for one generate() call.
@@ -382,6 +390,8 @@ class GradientCFGenerator(CFGenerator):
             if self.smooth_sigma > 0
             else (max(3.0, T / 50.0) if is_ts else 0.0)
         )
+        if not self.use_gaussian_smoothing:
+            sigma = 0.0
 
         # ── 1. Gradient (analytic via GradientTape, or numerical fallback) ──
         raw_grad = self._compute_gradient(data)
@@ -453,7 +463,7 @@ class GradientCFGenerator(CFGenerator):
         std = np.maximum(std, float(self.std_floor)) + 1e-8
         direction = 1.0 if self.problem_config.direction == "greater" else -1.0
 
-        if is_ts and use_freq:
+        if is_ts and use_freq and self.use_query_matched_noise:
             structured_noise = self._query_matched_noise(
                 query_instance, T, self.freq_cutoff, sigma
             )

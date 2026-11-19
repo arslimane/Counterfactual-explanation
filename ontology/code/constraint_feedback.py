@@ -254,6 +254,61 @@ def _family_fraction(metrics: ValidationMetrics, family: str) -> int:
     return count
 
 
+# Family-B rule -> (channel index in [I, V, T], side, datasheet field, sign).
+# Current is signed (positive = charge), so discharge limits bound it below.
+_B_RULE_BOUNDS = {
+    "isVoltageUpperLimitRespected":          (1, "hi", "charge_cutoff_v", +1.0),
+    "isVoltageLowerLimitRespected":          (1, "lo", "discharge_cutoff_v", +1.0),
+    "isMaxTemperatureRespected":             (2, "hi", "max_operating_temp", +1.0),
+    "isMinTemperatureRespected":             (2, "lo", "min_operating_temp", +1.0),
+    "isChargeCurrentLimitRespected":         (0, "hi", "max_charge_current", +1.0),
+    "isPeakDischargeCurrentRespected":       (0, "lo", "max_peak_discharge_current", -1.0),
+    "isContinuousDischargeCurrentRespected": (0, "lo", "max_continuous_current", -1.0),
+}
+
+
+def datasheet_bounds_from_violations(
+    metrics: ValidationMetrics,
+    datasheet,
+    denorm_fn,
+    query_norm: np.ndarray,
+    margin: float = 0.005,
+) -> Dict[int, Tuple[float, float]]:
+    """Family-B feedback: clamp each channel whose datasheet limit was
+    violated to the admissible side of that limit, in normalised units.
+
+    The limit is mapped through the validator's own (linear) normalisation,
+    moved ``margin`` of the channel range inside the admissible region, and
+    returned as a (lo, hi) pair with the open side at -inf / +inf. A lower
+    bound is skipped when the query itself lies below it on some step (the
+    zero padding of SOH charge windows), so padding is never moved.
+    """
+    rules = {v.get("rule") for pc in (metrics.per_cf or []) for v in (pc.violations or [])
+             if v.get("family") == "B"}
+    if not rules or denorm_fn is None:
+        return {}
+    n_f = np.asarray(query_norm).shape[-1]
+    lo_phys = np.asarray(denorm_fn(np.zeros((1, n_f), np.float32)), np.float64)[0]
+    hi_phys = np.asarray(denorm_fn(np.ones((1, n_f), np.float32)), np.float64)[0]
+    span = hi_phys - lo_phys
+    q_min = np.asarray(query_norm, np.float64).min(axis=0)
+    out: Dict[int, Tuple[float, float]] = {}
+    for rule in rules:
+        if rule not in _B_RULE_BOUNDS:
+            continue
+        ch, side, field_name, sign = _B_RULE_BOUNDS[rule]
+        x = (sign * float(getattr(datasheet, field_name)) - lo_phys[ch]) / span[ch]
+        lo, hi = out.get(ch, (-np.inf, np.inf))
+        if side == "hi":
+            hi = min(hi, x - margin)
+        else:
+            if q_min[ch] < x:   # query already below the limit (padding): skip
+                continue
+            lo = max(lo, x + margin)
+        out[ch] = (lo, hi)
+    return out
+
+
 def _bounds_from_family_b(
     metrics: ValidationMetrics,
 ) -> Dict[int, Tuple[float, float]]:

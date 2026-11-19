@@ -8,6 +8,8 @@ __pycache__/
 .myvenvUp/
 .venv/
 venv/
+Results/
+
 
 # LaTeX build artifacts
 *.aux

@@ -85,6 +85,10 @@ class UseCaseAdapter:
     ontology_permitted_gradient: Optional[List[int]] = None
     ontology_genetic_kwargs: Optional[dict] = None
     ontology_gradient_kwargs: Optional[dict] = None
+    # normalised -> physical [I, V, T]; used by the revision scripts
+    # (rule replay, PyBaMM re-simulation).
+    denorm_fn: Optional[Callable] = None
+    datasheet_path: Optional[Path] = None
 
 
 # ---------------------------------------------------------------------------
@@ -316,6 +320,8 @@ def make_soc_adapter(
 
     return UseCaseAdapter(
         name="battery_soc",
+        denorm_fn=denorm_fn,
+        datasheet_path=datasheet_path,
         query_instance=query_instance,
         query_instance_2=query_instance_2,
         reference_population=reference_population,
@@ -519,6 +525,8 @@ def make_soh_adapter(
 
     return UseCaseAdapter(
         name="battery_soh",
+        denorm_fn=denorm_fn,
+        datasheet_path=datasheet_path,
         query_instance=query_instance,
         query_instance_2=query_instance_2,
         reference_population=reference_population,
@@ -782,6 +790,9 @@ _ADAPTER_FACTORIES = {
 
 
 def make_adapter(use_case: str, **kwargs) -> UseCaseAdapter:
+    if use_case not in _ADAPTER_FACTORIES:
+        from benchmarks.adapters_revision import FACTORIES as _REV
+        _ADAPTER_FACTORIES.update(_REV)
     if use_case not in _ADAPTER_FACTORIES:
         raise ValueError(
             f"Unknown use case '{use_case}'. Choose from: {list(_ADAPTER_FACTORIES)}"

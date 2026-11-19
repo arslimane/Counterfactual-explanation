@@ -36,7 +36,9 @@ from generation.base import CFGenerator
 from generation.genetic import GeneticCFGenerator
 from generation.gradient import GradientCFGenerator
 
-from .constraint_feedback import ConstraintHints, hints_from_metrics
+from .constraint_feedback import (
+    ConstraintHints, datasheet_bounds_from_violations, hints_from_metrics,
+)
 from .ontology_validator import OntologyValidator
 from .run_metrics import IterationMetrics, RunMetrics
 
@@ -116,6 +118,9 @@ class OntologyRefiner:
         stall_count = 0
         # Hints fed INTO the current iteration (None on the very first).
         current_hints: Optional[ConstraintHints] = None
+        # Family-B feedback: per-channel datasheet clamps learned so far
+        # (intersected over iterations, never relaxed within a run).
+        learned_bounds: dict = {}
         # Hints built FROM the current iteration — used for stall check.
         prev_built_hints: Optional[ConstraintHints] = None
 
@@ -186,6 +191,22 @@ class OntologyRefiner:
                 hints_from_metrics(val_metrics)
                 if self.teach else ConstraintHints()
             )
+            if self.teach:
+                new_b = datasheet_bounds_from_violations(
+                    val_metrics, self.validator.datasheet,
+                    getattr(self.validator, "denorm_fn", None), query_instance)
+                for ch, (lo, hi) in new_b.items():
+                    olo, ohi = learned_bounds.get(ch, (-np.inf, np.inf))
+                    learned_bounds[ch] = (max(olo, lo), min(ohi, hi))
+                if learned_bounds:
+                    fixed = dict(getattr(self.generator, "_fixed_feature_bounds", None) or {})
+                    merged = {}
+                    for ch, (lo, hi) in learned_bounds.items():
+                        flo, fhi = fixed.get(ch, (0.0, 1.0))
+                        lo2, hi2 = max(flo, lo), min(fhi, hi)
+                        if lo2 < hi2:
+                            merged[ch] = (float(lo2), float(hi2))
+                    built_hints.feature_bounds = merged
             hints_converged = (
                 prev_built_hints is not None
                 and built_hints.approx_equal(prev_built_hints)
