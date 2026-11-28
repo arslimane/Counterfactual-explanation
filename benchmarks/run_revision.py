@@ -39,7 +39,7 @@ if str(ROOT) not in sys.path:
 
 from benchmarks.adapters import make_adapter  # noqa: E402
 from benchmarks.methods import (  # noqa: E402
-    RunResult, _build_genetic, _build_gradient, run_method,
+    RunResult, _build_genetic, _build_gradient, frozen_steps_for, run_method,
 )
 from benchmarks.run_sweep import (  # noqa: E402
     CSV_COLUMNS, _evaluate_metrics, _instability, _row_from_runs,
@@ -114,10 +114,12 @@ def _run_plain_cal(name, adapter, total_cf, query_idx, seed):
         if name in ("geno-topsis", "nsga-ii"):
             sel = "GENO-TOPSIS" if name == "geno-topsis" else "NSGA-II"
             gen = _build_genetic(adapter, sel, total_cf, query=query, use_ontology=True)
+            gen.frozen_steps = frozen_steps_for(adapter, query_idx)
             cf_set = gen.generate(query_instance=query,
                                   initial_population=adapter.reference_population)
         else:
             gen = _build_gradient(adapter, total_cf, query=query, use_ontology=True)
+            gen.frozen_steps = frozen_steps_for(adapter, query_idx)
             cf_set = gen.generate(query_instance=query, initial_population=None)
     except Exception as exc:
         return RunResult(CounterfactualSet([], query, adapter.model),
@@ -238,7 +240,11 @@ def main(argv=None):
     ap.add_argument("--save-dir", default=None)
     ap.add_argument("--audit", action="store_true")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--fitness-weights", nargs=2, type=float, default=[1.0, 1.0],
+                    metavar=("W1", "W2"), help="fitness weights (w1, w2); default (1, 1)")
     a = ap.parse_args(argv)
+    import core.counterfactual as _cfmod
+    _cfmod.FITNESS_WEIGHTS[:] = a.fitness_weights
 
     kw = json.loads(a.adapter_kwargs)
     # JSON object keys are strings; feature-bound dicts are keyed by channel.

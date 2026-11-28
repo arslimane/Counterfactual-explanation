@@ -373,6 +373,8 @@ _SOH_CODE_DIR = _SOH_USE_CASE_DIR / "code"
 # SOH fraction below which a battery window is "at-risk" — the benchmark picks
 # its query just below this (recoverable band). Mirrors use_cases/battery_soh.
 SOH_AT_RISK_THRESHOLD = 0.88
+# Minimum share of recorded (non-padded) steps for a window to be a query.
+MIN_REAL_FRACTION = 0.5
 
 
 def make_soh_adapter(
@@ -457,11 +459,22 @@ def make_soh_adapter(
     # improve yet needs only a small, physically-plausible change, so a CF can
     # satisfy the ontology's proximity + physical-law rules. Falls back to the
     # lowest-SOH scored window when this cell never drops below the threshold.
-    below = np.where(scores < SOH_AT_RISK_THRESHOLD)[0]
+    # Only windows whose charge segment is mostly recorded are eligible: a
+    # window that is mostly zero padding (an empty or truncated charge record)
+    # has nothing to explain, and a counterfactual on it can only edit padding.
+    real_frac = np.zeros(len(x_score))
+    for i_w, w in enumerate(x_score):
+        m_w = _soh_pad_mask(w, data["denorm_fn"])
+        real_frac[i_w] = float(m_w.mean()) if m_w is not None else 0.0
+    eligible = real_frac >= MIN_REAL_FRACTION
+    if not eligible.any():
+        raise ValueError("no SOH window with enough recorded charge steps")
+    below = np.where((scores < SOH_AT_RISK_THRESHOLD) & eligible)[0]
     if len(below):
         local = int(below[np.argmax(scores[below])])
     else:
-        local = int(np.argmin(scores))
+        cand = np.where(eligible)[0]
+        local = int(cand[np.argmin(scores[cand])])
     qi_idx = int(score_idx[local])
     query_instance = x_test[qi_idx].astype(np.float32).copy()
 
@@ -471,7 +484,9 @@ def make_soh_adapter(
     reference_population = _subsample_population(x_score, 50, seed=seed)
 
     # Second query: nearest neighbour among scored windows excluding the chosen one.
-    pool_without_q = np.delete(x_score, local, axis=0)
+    keep = eligible.copy()
+    keep[local] = False
+    pool_without_q = x_score[keep]
     query_instance_2 = _nearest_neighbor(query_instance, pool_without_q)
 
     direction = "greater"

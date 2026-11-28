@@ -298,6 +298,7 @@ class GradientCFGenerator(CFGenerator):
                 current, _ = self._gradient_step_enhanced(
                     current, query_instance, noise_scale, use_freq=use_freq,
                 )
+                current = self._freeze_padding(current, query_instance)
 
             perturbed = current
 
@@ -656,11 +657,14 @@ class GradientCFGenerator(CFGenerator):
                 self.model(np.expand_dims(data, 0).astype(np.float32))
             ))
 
+            # Perturb only the steps the generator may change (not the padding).
+            fz = self.frozen_steps
+            live = (~fz) if (fz is not None and len(fz) == T) else slice(None)
             for f in range(F):
                 x_plus  = data.copy().astype(np.float32)
                 x_minus = data.copy().astype(np.float32)
-                x_plus[:, f]  += eps
-                x_minus[:, f] -= eps
+                x_plus[live, f]  += eps
+                x_minus[live, f] -= eps
 
                 p_plus  = float(np.squeeze(
                     self.model(np.expand_dims(x_plus, 0))

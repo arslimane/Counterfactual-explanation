@@ -156,7 +156,7 @@ class GeneticCFGenerator(CFGenerator):
         data = self._apply_query_deviation_clip(
             data, query_instance, self.query_deviation_clip
         )
-        return data
+        return self._freeze_padding(data, query_instance)
 
     def _ensure_shape_scores(
         self,

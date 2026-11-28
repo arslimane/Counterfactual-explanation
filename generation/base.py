@@ -265,6 +265,19 @@ class CFGenerator(ABC):
                 setattr(self, attr, val)
             self._active_feature_bounds = saved_bounds
 
+    # Boolean (T,) mask of time steps that must keep the query's values (the
+    # zero padding of variable-length windows). Set by the caller; None = none.
+    frozen_steps: Optional[np.ndarray] = None
+
+    def _freeze_padding(self, data: np.ndarray, query_instance: np.ndarray) -> np.ndarray:
+        """Reset the frozen (padded) time steps of *data* to the query's values."""
+        fz = self.frozen_steps
+        if fz is None or data.ndim < 2 or data.shape[-2] != len(fz) or not fz.any():
+            return data
+        out = np.array(data, copy=True)
+        out[..., fz, :] = query_instance[fz, :]
+        return out
+
     def _wrap_counterfactual(
         self,
         data: np.ndarray,
@@ -272,6 +285,7 @@ class CFGenerator(ABC):
         population: List[Counterfactual],
     ) -> Counterfactual:
         """Convenience wrapper to construct a :class:`Counterfactual`."""
+        data = self._freeze_padding(data, query_instance)
         return Counterfactual(
             data=data,
             query_instance=query_instance,

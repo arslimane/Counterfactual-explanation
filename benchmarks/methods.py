@@ -42,6 +42,34 @@ class RunResult:
 # ---------------------------------------------------------------------------
 
 
+def frozen_steps_for(adapter: UseCaseAdapter, query_idx: int) -> Optional[np.ndarray]:
+    """Boolean (T,) mask of the padded steps of query 1 or 2, or None."""
+    query = adapter.query_instance_2 if query_idx == 2 else adapter.query_instance
+    real = adapter.pad_mask_2 if query_idx == 2 else adapter.pad_mask
+    if real is None or len(real) != query.shape[-2] or np.all(real):
+        return None
+    return ~np.asarray(real, bool)
+
+
+def _reset_frozen(x: np.ndarray, query: np.ndarray, frozen: Optional[np.ndarray]) -> np.ndarray:
+    """Copy of *x* (T,F) or (B,T,F) with the frozen steps set to the query."""
+    if frozen is None:
+        return x
+    out = np.array(x, dtype=np.float32, copy=True)
+    out[..., frozen, :] = query[frozen, :]
+    return out
+
+
+def _frozen_model(model, query: np.ndarray, frozen: Optional[np.ndarray]):
+    """Model that ignores edits of the frozen steps (used for the competitors)."""
+    if frozen is None:
+        return model
+
+    def _f(X):
+        return model(_reset_frozen(np.asarray(X), query, frozen))
+    return _f
+
+
 def _wrap_arrays_as_cf_set(
     arrays: List[np.ndarray],
     adapter: UseCaseAdapter,
@@ -173,6 +201,8 @@ def run_method(
     np.random.seed(seed)
 
     query, original_pred, target_output = _choose_query(adapter, query_idx)
+    # Padded steps of the chosen query are frozen for every method.
+    frozen = frozen_steps_for(adapter, query_idx)
 
     # Competitors don't support ontology mode.
     if name in ("ab-cf", "comte-ga") and use_ontology:
@@ -192,6 +222,7 @@ def run_method(
             selection = "GENO-TOPSIS" if name == "geno-topsis" else "NSGA-II"
             generator = _build_genetic(adapter, selection, total_cf,
                                        query=query, use_ontology=use_ontology)
+            generator.frozen_steps = frozen
             cf_set = _invoke_our_generator(
                 generator, adapter, query, original_pred, use_ontology,
                 uses_initial_pop=True, total_cf=total_cf, teach=teach,
@@ -199,6 +230,7 @@ def run_method(
         elif name == "gradient":
             generator = _build_gradient(adapter, total_cf,
                                         query=query, use_ontology=use_ontology)
+            generator.frozen_steps = frozen
             cf_set = _invoke_our_generator(
                 generator, adapter, query, original_pred, use_ontology,
                 uses_initial_pop=False, total_cf=total_cf, teach=teach,
@@ -223,22 +255,24 @@ def run_method(
                 query_instance=query,
                 X_train=adapter.nun_pool_X,
                 y_train=adapter.nun_pool_y,
-                model=adapter.model,
+                model=_frozen_model(adapter.model, query, frozen),
                 direction=adapter.direction,
                 total_cf=total_cf,
                 target=abcf_target,
             )
+            arrays = [None if a is None else _reset_frozen(a, query, frozen) for a in arrays]
             cf_set = _wrap_arrays_as_cf_set(arrays, adapter, query)
         elif name == "comte-ga":
             from competitors.comte_ga import generate as ga_generate
             arrays = ga_generate(
                 query_instance=query,
                 X_train=adapter.nun_pool_X,
-                model=adapter.model,
+                model=_frozen_model(adapter.model, query, frozen),
                 direction=adapter.direction,
                 total_cf=total_cf,
                 target_output=target_output,
             )
+            arrays = [None if a is None else _reset_frozen(a, query, frozen) for a in arrays]
             cf_set = _wrap_arrays_as_cf_set(arrays, adapter, query)
         else:  # pragma: no cover
             raise AssertionError(f"unreachable: {name}")
