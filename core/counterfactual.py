@@ -14,6 +14,11 @@ from typing import Callable, Iterator, List, Optional
 
 from .problem import ProblemConfig
 
+# Fitness weights (w1: validity-proximity term, w2: sparsity-diversity term).
+# (1, 1) is the setting of every reported experiment; the weight-sensitivity
+# study overrides it through run_revision --fitness-weights.
+FITNESS_WEIGHTS = [1.0, 1.0]
+
 
 class Counterfactual:
     """
@@ -138,17 +143,21 @@ class Counterfactual:
         self.sparsity = self._compute_sparsity()
 
         if self.validity > 0:
-            diversity_safe = max(float(self.diversity), 1e-9)
-            self.fitness = (self.proximity / self.validity) + (self.sparsity / diversity_safe)
+            self.fitness = self._weighted_fitness()
         else:
             self.fitness = np.inf
+
+    def _weighted_fitness(self) -> float:
+        """w1 * proximity / validity + w2 * sparsity / diversity (Eq. fitness)."""
+        w1, w2 = FITNESS_WEIGHTS
+        diversity_safe = max(float(self.diversity), 1e-9)
+        return w1 * (self.proximity / self.validity) + w2 * (self.sparsity / diversity_safe)
 
     def update_diversity(self, population: list) -> None:
         """Recompute only the diversity metric (cheap operation)."""
         self.diversity = self._compute_diversity(population)
         if self.validity > 0:
-            diversity_safe = max(float(self.diversity), 1e-9)
-            self.fitness = (self.proximity / self.validity) + (self.sparsity / diversity_safe)
+            self.fitness = self._weighted_fitness()
 
     def is_valid(self) -> bool:
         """True when the CF has finite fitness (validity > 0)."""

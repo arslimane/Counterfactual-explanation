@@ -18,6 +18,7 @@ KS = ["1", "5", "10", "20", "30"]
 ALL_METHODS = ["gradient", "geno-topsis", "nsga-ii", "ab-cf", "comte-ga"]
 
 SOC_A123 = [(0, "greater"), (130, "greater"), (477, "less"), (690, "less")]
+WEIGHTS = [(1, 1), (0.5, 1), (2, 1), (1, 0.5), (1, 2)]
 
 
 def _mit_kwargs(cell, cfg):
@@ -70,13 +71,13 @@ def _kw(spec):
 
 
 def job(name, setting, phase, seeds, methods, modes, ks, variants=("full",),
-        scenarios=("all",), audit=True, save=True):
+        scenarios=("all",), audit=True, save=True, extra=()):
     uc, spec, kind = SETTINGS[setting]
     args = ["--use-case", uc, "--adapter-kwargs", json.dumps(_kw(spec)),
             "--methods", *methods, "--modes", *modes, "--total-cf", *ks,
             "--seeds", *map(str, seeds), "--variants", *variants,
             "--scenarios", *scenarios, "--tag", setting,
-            "--out", f"{RES}/{phase}/csv/{name}.csv"]
+            "--out", f"{RES}/{phase}/csv/{name}.csv", *extra]
     if audit:
         args.append("--audit")
     if save:
@@ -146,6 +147,16 @@ def build(phase):
                 jobs.append(job(f"{s}_s{seed}", s, "scenarios", [seed],
                                 ["gradient", "geno-topsis", "nsga-ii"], ["plain", "feedback"],
                                 ["5", "10", "20"], scenarios=("current", "current_temp")))
+    elif phase == "weights":
+        # Sensitivity of the results to the fitness weights (w1, w2).
+        for s in ([x for x in SETTINGS if x.startswith("soc_a123")]
+                  + ["soc_lg_cnn_25C_greater", "soh_mit945_11"]):
+            for w1, w2 in WEIGHTS:
+                for seed in SEEDS5[:3]:
+                    jobs.append(job(f"{s}_w{w1}-{w2}_s{seed}", s, "weights", [seed],
+                                    ["gradient", "geno-topsis", "nsga-ii"], ["plain"], ["5"],
+                                    audit=True, save=False,
+                                    extra=["--fitness-weights", str(w1), str(w2)]))
     else:
         raise SystemExit(f"unknown phase {phase}")
     return jobs

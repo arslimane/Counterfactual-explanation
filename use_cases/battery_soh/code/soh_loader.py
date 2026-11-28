@@ -483,9 +483,18 @@ def _load_snn(models_dir: Path, config: str, in_steps: int, out_steps: int):
             "snntorch is required for the SNN model: pip install snntorch"
         ) from exc
 
-    num_inputs  = in_steps * 1500 * 3   # flattened input size
-    num_hidden  = 256
+    # Matches E:\SNN\Jobs\TrainSNN.py (SpikeSOH): the normalised window (T, 3) is
+    # delta-encoded into T-1 binary spikes per channel (|x_t - x_{t-1}| >= 2e-4 for
+    # current and voltage, >= 2e-3 for temperature), flattened, then fed to a
+    # 1000-neuron LIF layer.
+    num_inputs  = 3 * (in_steps * 1500 - 1)
+    num_hidden  = 1000
     num_outputs = out_steps
+    spike_thr   = torch.tensor([0.0002, 0.0002, 0.002])
+
+    def _delta_encode(x):
+        d = torch.abs(torch.diff(x, dim=1))          # (N, T-1, 3)
+        return (d >= spike_thr.to(x.device)).float()
 
     class Net(nn.Module):
         def __init__(self, num_hidden, num_outputs, num_inputs):
@@ -504,7 +513,7 @@ def _load_snn(models_dir: Path, config: str, in_steps: int, out_steps: int):
             mem2 = self.lif2.init_leaky()
             spk2_rec, mem2_rec = [], []
             for _ in range(1):
-                cur1 = self.fc1(x.flatten(1))
+                cur1 = self.fc1(_delta_encode(x).flatten(1))
                 spk1, mem1 = self.lif1(cur1, mem1)
                 cur2 = self.fc2(spk1)
                 spk2, mem2 = self.lif2(cur2, mem2)
@@ -678,7 +687,11 @@ def _build_eol_transformer_from_weights(transformer_idx: int = 1):
 
     # ------------------------------------------------------------------ build
     inputs = tf.keras.Input(shape=(25, 64), name="input_9")
-    x = inputs  # TFOpLambda was x + zeros → identity
+    # The stored TFOpLambda (tf.__operators__.add_5) adds a CONSTANT vector to every
+    # time step: 0 on the first 32 embedding dims, 1 on the last 32 (read from the
+    # H5 model_config). It is not an identity.
+    pos_const = tf.constant([0.0] * 32 + [1.0] * 32, dtype=tf.float32)
+    x = tf.keras.layers.Lambda(lambda t: t + pos_const, name="tf_operators_add_5")(inputs)
 
     def transformer_block(x, mha_name, ln1_name, d1_name, d2_name, ln2_name):
         attn = tf.keras.layers.MultiHeadAttention(
@@ -687,11 +700,11 @@ def _build_eol_transformer_from_weights(transformer_idx: int = 1):
             name=mha_name,
         )(x, x)
         x = tf.keras.layers.Add()([ x, attn])
-        x = tf.keras.layers.LayerNormalization(name=ln1_name)(x)
+        x = tf.keras.layers.LayerNormalization(epsilon=1e-6, name=ln1_name)(x)   # stored epsilon
         ffn = tf.keras.layers.Dense(32, activation="relu",  name=d1_name)(x)
         ffn = tf.keras.layers.Dense(64, activation="linear", name=d2_name)(ffn)
         x = tf.keras.layers.Add()([x, ffn])
-        x = tf.keras.layers.LayerNormalization(name=ln2_name)(x)
+        x = tf.keras.layers.LayerNormalization(epsilon=1e-6, name=ln2_name)(x)
         return x
 
     x = transformer_block(x,

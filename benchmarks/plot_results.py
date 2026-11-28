@@ -35,6 +35,44 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 
 
+# --------------------------------------------------------------------------
+# Typography for print.
+#
+# These figures are authored wide (ontology_delta is 14.9 in across) and then
+# included in an A4 document at a 17 cm text width, which scales them to about
+# 0.45. At that scale an 8 pt legend lands at roughly 3.6 pt on the page.
+# FONT_SCALE compensates, so the rendered result sits near 10 pt. It is the
+# single knob to turn if the text comes out too small or too large.
+# --------------------------------------------------------------------------
+FONT_SCALE = 2.2
+
+plt.rcParams.update({
+    "font.size":        round(10 * FONT_SCALE),
+    "axes.labelsize":   round(10 * FONT_SCALE),
+    "axes.titlesize":   round(11 * FONT_SCALE),
+    "xtick.labelsize":  round(9 * FONT_SCALE),
+    "ytick.labelsize":  round(9 * FONT_SCALE),
+    "legend.fontsize":  round(9 * FONT_SCALE),
+    "figure.titlesize": round(12 * FONT_SCALE),
+    "font.family":      "serif",
+    "font.serif":       ["DejaVu Serif", "Times New Roman", "serif"],
+    "mathtext.fontset": "dejavuserif",
+    "font.weight":      "normal",
+    "axes.titleweight": "normal",
+    "axes.labelweight": "normal",
+    "pdf.fonttype":     42,   # embed TrueType so the PDF carries real text
+})
+
+
+def _save(fig, out_dir: Path, stem: str) -> None:
+    """Write *fig* as a vector PDF (used by the manuscript) and as a PNG.
+
+    The PNG is kept so existing consumers of these outputs keep working.
+    """
+    fig.savefig(out_dir / f"{stem}.pdf", bbox_inches="tight")
+    fig.savefig(out_dir / f"{stem}.png", dpi=130, bbox_inches="tight")
+
+
 # Okabe-Ito colour-blind-safe palette + distinct markers per method.
 METHOD_STYLE = {
     "geno-topsis":  {"color": "#0072B2", "marker": "o"},   # blue / circle
@@ -179,7 +217,7 @@ def plot_metric_bars(df: pd.DataFrame, out_dir: Path) -> None:
         fontsize=12, y=1.02,
     )
     fig.tight_layout()
-    fig.savefig(out_dir / "bars_summary.png", dpi=130, bbox_inches="tight")
+    _save(fig, out_dir, "bars_summary")
     plt.close(fig)
 
 
@@ -227,7 +265,7 @@ def plot_metric_boxes(df: pd.DataFrame, out_dir: Path) -> None:
     fig.suptitle(f"{use_case} — distribution across total_cf 1..30",
                  fontsize=12, y=1.02)
     fig.tight_layout()
-    fig.savefig(out_dir / "boxplots_distribution.png", dpi=130, bbox_inches="tight")
+    _save(fig, out_dir, "boxplots_distribution")
     plt.close(fig)
 
 
@@ -325,7 +363,7 @@ def plot_heatmap(df: pd.DataFrame, out_dir: Path) -> None:
     fig.colorbar(im, ax=ax, fraction=0.025, pad=0.04,
                  label="rank in column (0=best)")
     fig.tight_layout()
-    fig.savefig(out_dir / "heatmap_summary.png", dpi=130, bbox_inches="tight")
+    _save(fig, out_dir, "heatmap_summary")
     plt.close(fig)
 
 
@@ -360,7 +398,7 @@ def plot_radar(df: pd.DataFrame, out_dir: Path) -> None:
     angles = np.linspace(0, 2 * np.pi, n_metrics, endpoint=False).tolist()
     angles += angles[:1]
 
-    fig, ax = plt.subplots(figsize=(8.5, 8.5), subplot_kw=dict(polar=True))
+    fig, ax = plt.subplots(figsize=(9.5, 9.5), subplot_kw=dict(polar=True))
     for i, (method, onto) in enumerate(groups):
         values = norm[i].tolist() + [norm[i, 0]]
         s = _style(method, onto)
@@ -373,19 +411,21 @@ def plot_radar(df: pd.DataFrame, out_dir: Path) -> None:
         ax.fill(angles, values, color=s["color"], alpha=0.08)
 
     ax.set_xticks(angles[:-1])
-    ax.set_xticklabels([m for m, _, _ in METRICS], fontsize=9)
+    ax.set_xticklabels([m for m, _, _ in METRICS], fontsize=round(9 * FONT_SCALE))
     ax.set_ylim(0, 1)
     ax.set_yticks([0.25, 0.5, 0.75, 1.0])
-    ax.set_yticklabels(["0.25", "0.50", "0.75", "1.0 best"], fontsize=8)
+    ax.set_yticklabels(["0.25", "0.50", "0.75", "1.0 best"], fontsize=round(8 * FONT_SCALE))
+    ax.set_rlabel_position(45)
     ax.grid(True, alpha=0.4)
     use_case = df["use_case"].iloc[0]
     ax.set_title(
         f"Method profiles — {use_case}\n(further from centre = better)",
-        fontsize=11, pad=20,
+        fontsize=round(11 * FONT_SCALE), pad=20,
     )
-    ax.legend(loc="upper right", bbox_to_anchor=(1.4, 1.1), fontsize=8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.06), ncol=2,
+              fontsize=round(8 * FONT_SCALE), frameon=False)
     fig.tight_layout()
-    fig.savefig(out_dir / "radar_profiles.png", dpi=130, bbox_inches="tight")
+    _save(fig, out_dir, "radar_profiles")
     plt.close(fig)
 
 
@@ -426,16 +466,19 @@ def plot_ontology_overhead(df: pd.DataFrame, out_dir: Path) -> None:
     totals = gen_vals + rea_vals + inj_vals
     for xi, t in zip(x, totals):
         if np.isfinite(t):
-            ax.text(xi, t * 1.02, f"{t:.2f}s", ha="center", fontsize=9)
+            ax.text(xi, t * 1.02, f"{t:.2f}s", ha="center", fontsize=round(9 * FONT_SCALE))
 
     ax.set_xticks(x)
     ax.set_xticklabels(methods, rotation=0)
     ax.set_ylabel("Seconds (q1 run)")
     ax.set_title("Ontology mode — wall-clock breakdown (mean over total_cf)")
-    ax.legend(loc="upper left", fontsize=9)
+    ax.legend(loc="upper left", fontsize=round(9 * FONT_SCALE))
+    finite_totals = [t for t in totals if np.isfinite(t)]
+    if finite_totals:
+        ax.set_ylim(top=max(finite_totals) * 1.22)
     ax.grid(True, axis="y", alpha=0.3)
     fig.tight_layout()
-    fig.savefig(out_dir / "ontology_overhead.png", dpi=130, bbox_inches="tight")
+    _save(fig, out_dir, "ontology_overhead")
     plt.close(fig)
 
 
@@ -444,7 +487,7 @@ def plot_ontology_delta(df: pd.DataFrame, out_dir: Path) -> None:
     if our.empty or our["with_ontology"].nunique() < 2:
         return
     metric_cols = ["dissimilarity", "implausibility", "instability"]
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+    fig, axes = plt.subplots(1, 3, figsize=(15, 6))
     for ax, metric in zip(axes, metric_cols):
         for method, sub in our.groupby("method"):
             # groupby (not set_index) so duplicate total_cf rows — e.g. a CSV
@@ -461,12 +504,13 @@ def plot_ontology_delta(df: pd.DataFrame, out_dir: Path) -> None:
                     markeredgecolor=s["markeredgecolor"])
         ax.axhline(0, color="grey", lw=0.8)
         ax.set_xlabel("Total_cf")
-        ax.set_ylabel(f"Δ {metric} (onto − plain)")
+        ax.set_ylabel(f"Δ {metric}")
         ax.grid(True, alpha=0.3)
-        ax.legend(fontsize=8)
-    fig.suptitle("Effect of ontology refinement — Δ vs total_cf")
+        ax.legend(fontsize=round(8 * FONT_SCALE))
+    # No suptitle: in the manuscript this figure carries a LaTeX caption
+    # saying the same thing (figures 6.14, 6.18 and 6.29).
     fig.tight_layout()
-    fig.savefig(out_dir / "ontology_delta.png", dpi=130, bbox_inches="tight")
+    _save(fig, out_dir, "ontology_delta")
     plt.close(fig)
 
 
@@ -542,7 +586,7 @@ def plot_cf_property_distribution(df: pd.DataFrame, out_dir: Path) -> None:
         fontsize=12, y=1.03,
     )
     fig.tight_layout()
-    fig.savefig(out_dir / "cf_property_distribution.png", dpi=130, bbox_inches="tight")
+    _save(fig, out_dir, "cf_property_distribution")
     plt.close(fig)
 
 

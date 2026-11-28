@@ -34,6 +34,35 @@ def _require_mpl() -> None:
         raise ImportError("matplotlib is required for CFVisualizer.")
 
 
+# ---------------------------------------------------------------------------
+# Typography for print.
+#
+# plot_time_series authors a 15 x 3 in figure that the manuscript includes at
+# 6.36 in (scale 0.42); plot_feature_changes authors 6 x 4 in included at
+# 3.28 in (scale 0.55). Authored sizes are therefore multiplied by FONT_SCALE
+# so the rendered text lands near 10 pt on the page. Single knob to retune.
+# ---------------------------------------------------------------------------
+FONT_SCALE = 2.2
+
+if _MPL_AVAILABLE:
+    plt.rcParams.update({
+        "font.size":        round(10 * FONT_SCALE),
+        "axes.labelsize":   round(10 * FONT_SCALE),
+        "axes.titlesize":   round(11 * FONT_SCALE),
+        "xtick.labelsize":  round(9 * FONT_SCALE),
+        "ytick.labelsize":  round(9 * FONT_SCALE),
+        "legend.fontsize":  round(9 * FONT_SCALE),
+        "figure.titlesize": round(12 * FONT_SCALE),
+        "font.family":      "serif",
+        "font.serif":       ["DejaVu Serif", "Times New Roman", "serif"],
+        "mathtext.fontset": "dejavuserif",
+        "font.weight":      "normal",
+        "axes.titleweight": "normal",
+        "axes.labelweight": "normal",
+        "pdf.fonttype":     42,   # embed TrueType so the PDF carries real text
+    })
+
+
 class CFVisualizer:
     """
     Visualisation hub for a :class:`~core.counterfactual.CounterfactualSet`.
@@ -246,7 +275,7 @@ class CFVisualizer:
         cols = min(3, n)
         rows = (n + cols - 1) // cols
 
-        fig, axes = plt.subplots(rows, cols, figsize=(5 * cols, 3 * rows), squeeze=False)
+        fig, axes = plt.subplots(rows, cols, figsize=(5 * cols, 3.2 * rows), squeeze=False)
         axes_flat = [ax for row in axes for ax in row]
 
         T = self.query_instance.shape[0]
@@ -265,7 +294,8 @@ class CFVisualizer:
                 ax.plot(
                     time_axis, cf_vals,
                     linestyle="--", color=cmap(cf_i % 10), lw=1.2,
-                    label=f"CF {cf_i}",
+                    label=(f"Counterfactuals (n={len(cfs)})"
+                           if cf_i == 0 else "_nolegend_"),
                     alpha=0.8,
                 )
             for j, xb in enumerate(cyc_bounds):
@@ -274,13 +304,17 @@ class CFVisualizer:
                                alpha=0.5, label="cycle boundary" if j == 0 else None)
             ax.set_title(self.feature_names[f_idx] if f_idx < len(self.feature_names) else f"Feature {f_idx}")
             ax.set_xlabel(x_label)
-            ax.legend(fontsize=7, loc="best")
+            if plot_idx == 0:
+                ax.legend(fontsize=round(7 * FONT_SCALE), loc="best",
+                          framealpha=0.9)
 
         # Hide unused subplots
         for ax in axes_flat[n:]:
             ax.set_visible(False)
 
-        fig.suptitle("Query Instance vs Counterfactuals", fontsize=13, y=1.01)
+        # No suptitle: in the manuscript each of these panels already sits
+        # under a LaTeX caption saying the same thing, and at the enlarged
+        # font it cost enough vertical space to overflow the landscape page.
         fig.tight_layout()
         return fig
 
@@ -340,7 +374,7 @@ class CFVisualizer:
         n = len(feature_idx)
         cols = min(3, n)
         rows = (n + cols - 1) // cols
-        fig, axes = plt.subplots(rows, cols, figsize=(5 * cols, 3 * rows), squeeze=False)
+        fig, axes = plt.subplots(rows, cols, figsize=(5 * cols, 3.2 * rows), squeeze=False)
         axes_flat = [ax for row in axes for ax in row]
         cmap = plt.get_cmap("tab10")
         for plot_idx, f_idx in enumerate(feature_idx):
@@ -350,7 +384,8 @@ class CFVisualizer:
             for cf_i, cf_disp in enumerate(cf_disps):
                 ax.plot(time_axis[lo:hi], cf_disp[lo:hi, f_idx],
                         linestyle="--", color=cmap(cf_i % 10), lw=1.3,
-                        label=f"CF {cf_i}", alpha=0.85)
+                        label=(f"Counterfactuals (n={len(cfs)})"
+                           if cf_i == 0 else "_nolegend_"), alpha=0.85)
             for j, xb in enumerate(cyc_bounds):
                 ax.axvline(time_axis[xb], color="grey", lw=0.6, ls=":",
                            alpha=0.5, label="cycle boundary" if j == 0 else None)
@@ -359,7 +394,9 @@ class CFVisualizer:
                 else f"Feature {f_idx}"
             )
             ax.set_xlabel(x_label)
-            ax.legend(fontsize=7, loc="best")
+            if plot_idx == 0:
+                ax.legend(fontsize=round(7 * FONT_SCALE), loc="best",
+                          framealpha=0.9)
 
         for ax in axes_flat[n:]:
             ax.set_visible(False)
@@ -390,13 +427,16 @@ class CFVisualizer:
             errors = [np.mean(np.abs(cf.data[:, f_idx] - qi_vals)) for cf in self._valid]
             maes.append(float(np.mean(errors)))
 
-        fig, ax = plt.subplots(figsize=(max(6, self._n_features * 0.6), 4))
+        fig, ax = plt.subplots(figsize=(max(7.5, self._n_features * 0.9), 6.8))
         bars = ax.bar(self.feature_names, maes, color="steelblue", alpha=0.8)
-        ax.bar_label(bars, fmt="%.3f", fontsize=8)
+        ax.bar_label(bars, fmt="%.3f", fontsize=round(8 * FONT_SCALE),
+                     padding=3)
+        if len(maes) and np.isfinite(np.max(maes)) and np.max(maes) > 0:
+            ax.set_ylim(top=float(np.max(maes)) * 1.20)
         ax.set_xlabel("Feature")
         ax.set_ylabel("Mean Absolute Change")
         ax.set_title("Feature Change Magnitude (Query → CF)")
-        plt.xticks(rotation=45, ha="right", fontsize=9)
+        plt.xticks(rotation=45, ha="right", fontsize=round(9 * FONT_SCALE))
         fig.tight_layout()
         return fig
 

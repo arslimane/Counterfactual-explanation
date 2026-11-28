@@ -52,7 +52,13 @@ def stats(df, keys, cols):
     return {k: g for k, g in s.groupby(keys)}
 
 
+NOTE = []
+
+
 def begin(caption, label, spec, head):
+    # a caption "title||note" puts the note under the table as an sn-jnl table footnote
+    caption, _, note = caption.partition("||")
+    NOTE[:] = [note] if note else []
     return [BS + "begin{table}[!ht]", BS + "caption{" + caption + "}" + BS + "label{" + label + "}",
             BS + "scriptsize", BS + "setlength{" + BS + "tabcolsep}{3pt}",
             BS + "begin{tabular*}{" + BS + "textwidth}{@{" + BS + "extracolsep" + BS + "fill}" + spec + "@{}}",
@@ -60,7 +66,8 @@ def begin(caption, label, spec, head):
 
 
 def end():
-    return [BS + "botrule", BS + "end{tabular*}", BS + "end{table}"]
+    notes = [BS + "footnotetext{" + n + "}" for n in NOTE]
+    return [BS + "botrule", BS + "end{tabular*}"] + notes + [BS + "end{table}"]
 
 
 def group(title, ncol):
@@ -92,13 +99,13 @@ def comparison_table(core, groups, path, caption, label):
 
 
 def coupling_table(core, groups, path, caption, label):
-    cols = ["dissimilarity", "yield", "generation_time", "rounds"]
+    cols = ["dissimilarity", "yield", "audit_pass", "generation_time", "rounds"]
     st = stats(core[core["method"].isin(OURS)], ["group", "method", "mode"], cols)
-    L = begin(caption, label, "llcccc", [
-        r"\textbf{Method} & \textbf{Mode} & \textbf{Dissim} & \textbf{Yield} & \textbf{Rounds} & \textbf{Time} \\",
-        r" & & ($\times10^{-2}$) & (\%) & & (s) \\"])
+    L = begin(caption, label, "llccccc", [
+        r"\textbf{Method} & \textbf{Mode} & \textbf{Dissim} & \textbf{Yield} & \textbf{Audit pass} & \textbf{Rounds} & \textbf{Time} \\",
+        r" & & ($\times10^{-2}$) & (\%) & (\%) & & (s) \\"])
     for gi, (g, title) in enumerate(groups):
-        L.append(group(title, 6))
+        L.append(group(title, 7))
         for m in OURS:
             first = True
             for md in ["plain", "plain_cal", "filter", "feedback"]:
@@ -106,8 +113,9 @@ def coupling_table(core, groups, path, caption, label):
                 if s is None:
                     continue
                 rounds = ms(s, "rounds", 1, 1, False) if md in ("filter", "feedback") else "--"
+                audit = ms(s, "audit_pass", 100, 0, False) if md in ("plain", "plain_cal") else "--"
                 L.append(" & ".join([NAMES[m] if first else "", MODES[md], ms(s, "dissimilarity", 100),
-                                     ms(s, "yield", 100, 0, False), rounds,
+                                     ms(s, "yield", 100, 0, False), audit, rounds,
                                      ms(s, "generation_time", 1, 1)]) + r" \\")
                 first = False
         if gi < len(groups) - 1:
@@ -138,25 +146,28 @@ def timing_table(core, groups, path, caption, label):
 
 
 def ablation_table(abl, groups, path, caption, label):
-    cols = ["yield", "dissimilarity", "hf_energy_q1", "roughness_q1", "audit_pass"]
+    cols = ["yield", "dissimilarity", "instability", "hf_energy_q1", "roughness_q1", "audit_pass",
+            "generation_time"]
     st = stats(abl, ["group", "variant"], cols)
     names = {"full": "full operator bank", "no_rmsprop": r"$-$ RMSProp",
              "no_fft": r"$-$ Fourier projection", "no_gauss": r"$-$ Gaussian smoothing",
              "no_trend": r"$-$ trend alignment", "no_anchor": r"$-$ shape anchor",
              "no_sg": r"$-$ Savitzky--Golay", "white_noise": "white noise",
              "plus_lasso": r"$+$ $\ell_1$ soft-threshold", "bare": "bare signed gradient"}
-    L = begin(caption, label, "lccccc", [
-        r"\textbf{Variant} & \textbf{Yield} & \textbf{Dissim} & \textbf{HF energy} & \textbf{Roughness} & \textbf{Audit pass} \\",
-        r" & (\%) & ($\times10^{-2}$) & (\%) & & (\%) \\"])
+    L = begin(caption, label, "lccccccc", [
+        r"\textbf{Variant} & \textbf{Yield} & \textbf{Dissim} & \textbf{Instab} & \textbf{HF} & \textbf{Rough-} & \textbf{Audit} & \textbf{Time} \\",
+        r" & (\%) & ($\times10^{-2}$) & ($\times10^{-2}$) & \textbf{energy} (\%) & \textbf{ness} & \textbf{pass} (\%) & (s) \\"])
     for gi, (g, title) in enumerate(groups):
-        L.append(group(title, 6))
+        L.append(group(title, 8))
         for v in names:
             s = st.get((g, v))
             if s is None:
                 continue
             L.append(" & ".join([names[v], ms(s, "yield", 100, 0, False), ms(s, "dissimilarity", 100),
+                                 ms(s, "instability", 100, 2, False),
                                  ms(s, "hf_energy_q1", 100, 1, False), ms(s, "roughness_q1", 1, 2, False),
-                                 ms(s, "audit_pass", 100, 0, False)]) + r" \\")
+                                 ms(s, "audit_pass", 100, 0, False),
+                                 ms(s, "generation_time", 1, 1, False)]) + r" \\")
         if gi < len(groups) - 1:
             L.append(BS + "midrule")
     write(path, L + end())
@@ -199,30 +210,30 @@ def main(root, out):
            ("NMC SOH (SNL 1/1)", "NMC, Sandia held-out cells, 1/1"),
            ("NMC SOH (SNL 25/25)", "NMC, Sandia held-out cells, 25/25")]
     comparison_table(core, soc, out / "tab_soc_compare.tex",
-                     r"State-of-charge generator comparison in plain mode (mean $\pm$ standard deviation over seeds for the distances, means for the other columns; lower is better except yield and audit pass). \emph{Audit pass}: share of the returned counterfactuals that the validator accepts when applied after generation",
+                     r"State-of-charge generator comparison (plain mode)||Mean $\pm$ standard deviation over seeds for the distances, means for the other columns; lower is better except for yield and audit pass. \emph{Audit pass}: share of the returned counterfactuals that the validator accepts when applied after generation.",
                      "tab:soc_compare")
     comparison_table(core, soh, out / "tab_soh_compare.tex",
-                     r"State-of-health generator comparison in plain mode (mean $\pm$ standard deviation over seeds for the distances, means for the other columns; lower is better except yield and audit pass)",
+                     r"State-of-health generator comparison (plain mode)||Mean $\pm$ standard deviation over seeds for the distances, means for the other columns; lower is better except for yield and audit pass.",
                      "tab:soh_compare")
-    coupling_table(core, soc + soh[:2] + soh[3:4], out / "tab_coupling.tex",
-                   r"Decomposition of the ontology coupling for the three proposed generators: generator alone (plain), with the rule-derived SOH constraints but no reasoner (constrained), with validation and re-generation (filter), and with hints (feedback); mean $\pm$ standard deviation over seeds",
+    coupling_table(core, soc + soh[:2] + soh[3:5], out / "tab_coupling.tex",
+                   r"Decomposition of the ontology coupling||Plain: generator alone; constrained: rule-derived SOH constraints without the reasoner; filter: validation and re-generation; feedback: filter with hints. Mean $\pm$ standard deviation over seeds.",
                    "tab:coupling")
     timing_table(core, soc + soh[:2] + soh[3:4], out / "tab_timing.tex",
-                 r"Cost of the feedback coupling per query: generator, injection of the candidates into the ontology, Pellet reasoning, and number of refinement rounds (means over seeds; standard deviation for the reasoner)",
+                 r"Cost of the feedback coupling per query||Time spent in the generator, in the injection of the candidates into the ontology and in Pellet reasoning, and number of refinement rounds. Means over seeds, with the standard deviation for the reasoner.",
                  "tab:timing")
     abl = load(root, "ablation")
     if len(abl):
         ablation_table(abl, [("LFP SOC (A123)", "LFP SOC"), ("NMC SOC (LG HG2, CNN)", "NMC SOC"),
                              ("LFP SOH (MIT 1/1)", "LFP SOH, MIT 1/1")],
                        out / "tab_ablation.tex",
-                       r"Ablation of the gradient operator bank in plain mode (mean $\pm$ standard deviation over five seeds for the dissimilarity, means for the other columns; $-$: operator removed). \emph{HF energy}: share of the perturbation energy above $15\%$ of the Nyquist frequency; \emph{roughness}: mean absolute second difference of the counterfactual relative to that of the query",
+                       r"Ablation of the gradient operator bank (plain mode)||Mean $\pm$ standard deviation over five seeds for the dissimilarity, means for the other columns; $-$: operator removed. \emph{Instab}: instability between the counterfactual sets of two neighbouring queries; \emph{HF energy}: share of the perturbation energy above $15\%$ of the Nyquist frequency; \emph{roughness}: mean absolute second difference of the counterfactual relative to that of the query; \emph{time}: wall-clock generation time per query, with several runs in parallel.",
                        "tab:ablation")
     sc = load(root, "scenarios")
     if len(sc):
         scenario_table(sc, core, [("LFP SOC (A123)", "LFP SOC"), ("NMC SOC (LG HG2, CNN)", "NMC SOC"),
                                   ("LFP SOH (MIT 1/1)", "LFP SOH, MIT 1/1"), ("NMC SOH (SNL 1/1)", "NMC SOH, 1/1")],
                        out / "tab_scenarios.tex",
-                       r"Restricted modification: counterfactuals that may change only the channels an operator controls (I: current; T: temperature, through the thermal set point) against all channels (three seeds, $k \in \{5, 10, 20\}$)",
+                       r"Restricted modification against all channels||Counterfactuals may change only the channels an operator controls (I: current; T: temperature, through the thermal set point). Three seeds, $k \in \{5, 10, 20\}$.",
                        "tab:scenarios")
     print("tables written to", out)
 
